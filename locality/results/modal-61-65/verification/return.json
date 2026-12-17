@@ -1,0 +1,24 @@
+{
+  "accepted": false,
+  "return_status": "invalid",
+  "reason": "Exact archived start comparison failed. Within-run scores are descriptive only.",
+  "within_run_score": "mean_sufficient",
+  "expected_starts": 5,
+  "archive_matches": 0,
+  "mismatched_seeds": [
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "within_batch_matched": 5,
+  "full_states_checked": 20,
+  "max_relative_mass_drift": 1.389493667850444e-14,
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "sources_checked": 14,
+  "files_checked": 34,
+  "study_app_seconds": 709.0,
+  "combined_app_seconds": 724.0,
+  "stopped": true
+}
