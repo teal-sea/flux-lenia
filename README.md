@@ -230,6 +230,14 @@ removing the penalty on feeding in thin patches turned two opposite landslides
 into close contests across five matched starts. Food also became nearly uniform in all ten runs without
 the penalty, so the experiment could not separate those effects.
 
+A [follow-up on local food readings](locality/results/modal-61-65/README.md)
+was **rejected**. It required each of its five starts to exactly match the
+earlier archive. That check failed at seed 61, and all five starts differ in
+their lowest bits. Within that batch, where the three runs of each start began
+identically, A lost all five without a signal but averaged at least
+90% of body mass over the closing samples in all five with either local
+readings or their map-wide average. These comparisons are descriptive only.
+
 A genome may now carry its own `W1f`; `scripts/food_selection.py` and
 `scripts/gpu_batch.py` then use it instead of drawing one. Genomes without
 one, which is all 30 committed species, run exactly as before.
