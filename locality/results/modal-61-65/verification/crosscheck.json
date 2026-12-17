@@ -1,0 +1,825 @@
+{
+  "diagnostic": "independent descriptive crosscheck, not a gate",
+  "threshold_rule": "binary64 samples compared exactly with rationals 9/10, 1/2, 19/20, 1/20; closing means are exact means of samples at steps 271000 to 300000",
+  "arms_new": [
+    "blind",
+    "local",
+    "mean"
+  ],
+  "arms_earlier": [
+    "normal_off",
+    "normal_on",
+    "free_off",
+    "free_on"
+  ],
+  "seeds": [
+    {
+      "seed": 61,
+      "start": {
+        "new_initial_sha256": "c08e70cd75161d74f01fe45ffe80d525f6691ffbd7854139a9a187bbe0958ee2",
+        "new_meta_initial_sha256": "c08e70cd75161d74f01fe45ffe80d525f6691ffbd7854139a9a187bbe0958ee2",
+        "new_hash_matches_meta": true,
+        "earlier_initial_sha256": "af155c77299ee9ca91625ee5c5e6a5abeb714560953cae6149439ca7adef9654",
+        "earlier_meta_initial_sha256": "af155c77299ee9ca91625ee5c5e6a5abeb714560953cae6149439ca7adef9654",
+        "earlier_hash_matches_meta": true,
+        "hashes_equal": false,
+        "exact_bytes_equal": false,
+        "fields": {
+          "A": {
+            "entries": 49152,
+            "differing_entries": 172,
+            "value_differing_entries": 172,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "G": {
+            "entries": 147456,
+            "differing_entries": 112,
+            "value_differing_entries": 112,
+            "max_abs_delta": 1.1102230246251565e-16,
+            "bytes_equal": false
+          },
+          "F": {
+            "entries": 16384,
+            "differing_entries": 0,
+            "value_differing_entries": 0,
+            "max_abs_delta": 0.0,
+            "bytes_equal": true
+          }
+        },
+        "max_abs_delta_any": 2.220446049250313e-16
+      },
+      "within_batch": {
+        "new": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "earlier": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "new_matched": true,
+        "earlier_matched": true
+      },
+      "initial_a_share": {
+        "new": 0.5004767425118248,
+        "earlier": 0.5004767425118248
+      },
+      "arms": {
+        "blind": {
+          "earliest_step_share_ge_90pct": null,
+          "stayed_ge_90pct_after_earliest": null,
+          "samples_share_ge_90pct": 0,
+          "closing_share_mean": 0.07888915522030976,
+          "closing_share_mean_exact": "56845627208601637/720575940379279360",
+          "closing_winner": "B",
+          "closing_cover_mean": 0.5290262858072917,
+          "closing_food_cv_mean": 0.041543769560015764,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.7344970703125,
+          "closing_low_food_cv_samples": 30,
+          "closing_flagged_samples": 30,
+          "habitat_flag": true
+        },
+        "local": {
+          "earliest_step_share_ge_90pct": 79000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 222,
+          "closing_share_mean": 0.9773517409726491,
+          "closing_share_mean_exact": "44016009364543281/45035996273704960",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.36599934895833336,
+          "closing_food_cv_mean": 0.12834431588167755,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.79046630859375,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "mean": {
+          "earliest_step_share_ge_90pct": 129000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 172,
+          "closing_share_mean": 0.9901975048591263,
+          "closing_share_mean_exact": "133783593417202673/135107988821114880",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.3763671875,
+          "closing_food_cv_mean": 0.2537534104968551,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.6812744140625,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        }
+      },
+      "local_minus_mean_earliest_90pct_step": -50000,
+      "controls": {
+        "normal_off_vs_blind": {
+          "earlier_end_sha256": "6a3edae5e8fb4473e367426ba42719d1579dbea73b3247256761499f09c4e2be",
+          "new_end_sha256": "a4ad6e430ab01d4e5123861ce9078198315f937730dc89792f4838777bca0b98",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 3.6654277075913373,
+          "peak_abs_share_diff_step": 138000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 4.5492217280508624,
+          "new_closing_share_points": 7.888915522030976,
+          "closing_new_minus_earlier_points": 3.3396937939801132,
+          "closing_new_minus_earlier_exact": "4512193117830119/135107988821114880",
+          "earlier_winner": "B",
+          "new_winner": "B",
+          "same_winner": true
+        },
+        "normal_on_vs_local": {
+          "earlier_end_sha256": "47f1b04b6999782e0b9da5e990651fc0687561be52c848de8b5015a4b9d91fff",
+          "new_end_sha256": "3467dad20a89f8d210f5abef0303325b113c0a050fd89b24cd82e95ecacb008c",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 11.05855134051943,
+          "peak_abs_share_diff_step": 61000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 97.59001816434211,
+          "new_closing_share_points": 97.73517409726492,
+          "closing_new_minus_earlier_points": 0.14515593292279472,
+          "closing_new_minus_earlier_exact": "130744841084343/90071992547409920",
+          "earlier_winner": "A",
+          "new_winner": "A",
+          "same_winner": true
+        }
+      }
+    },
+    {
+      "seed": 62,
+      "start": {
+        "new_initial_sha256": "82a9d19a8b82854a46950035467fd391de3ac1906bed6feb43ea47c1a9f4b244",
+        "new_meta_initial_sha256": "82a9d19a8b82854a46950035467fd391de3ac1906bed6feb43ea47c1a9f4b244",
+        "new_hash_matches_meta": true,
+        "earlier_initial_sha256": "112a8b02041dc121a4186fe8aadcbe5cc0059ad7709142301f75850bc423f938",
+        "earlier_meta_initial_sha256": "112a8b02041dc121a4186fe8aadcbe5cc0059ad7709142301f75850bc423f938",
+        "earlier_hash_matches_meta": true,
+        "hashes_equal": false,
+        "exact_bytes_equal": false,
+        "fields": {
+          "A": {
+            "entries": 49152,
+            "differing_entries": 250,
+            "value_differing_entries": 250,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "G": {
+            "entries": 147456,
+            "differing_entries": 175,
+            "value_differing_entries": 175,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "F": {
+            "entries": 16384,
+            "differing_entries": 0,
+            "value_differing_entries": 0,
+            "max_abs_delta": 0.0,
+            "bytes_equal": true
+          }
+        },
+        "max_abs_delta_any": 2.220446049250313e-16
+      },
+      "within_batch": {
+        "new": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "earlier": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "new_matched": true,
+        "earlier_matched": true
+      },
+      "initial_a_share": {
+        "new": 0.4980627742324548,
+        "earlier": 0.4980627742324548
+      },
+      "arms": {
+        "blind": {
+          "earliest_step_share_ge_90pct": null,
+          "stayed_ge_90pct_after_earliest": null,
+          "samples_share_ge_90pct": 0,
+          "closing_share_mean": 0.12451867258767485,
+          "closing_share_mean_exact": "53835095756786041/432345564227567616",
+          "closing_winner": "B",
+          "closing_cover_mean": 0.468548583984375,
+          "closing_food_cv_mean": 0.11984690201688418,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.66998291015625,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "local": {
+          "earliest_step_share_ge_90pct": 71000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 230,
+          "closing_share_mean": 0.9404969568902699,
+          "closing_share_mean_exact": "42356217445941051/45035996273704960",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.3299051920572917,
+          "closing_food_cv_mean": 0.13410563525837832,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.60498046875,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "mean": {
+          "earliest_step_share_ge_90pct": 159000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 142,
+          "closing_share_mean": 0.9997247365187477,
+          "closing_share_mean_exact": "90047199017177989/90071992547409920",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.36114705403645836,
+          "closing_food_cv_mean": 0.18446988004607548,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.611083984375,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        }
+      },
+      "local_minus_mean_earliest_90pct_step": -88000,
+      "controls": {
+        "normal_off_vs_blind": {
+          "earlier_end_sha256": "c2e5ebc11935d950645f4caa1ddc9678a262d84681202e8bd0f890ee31ad7213",
+          "new_end_sha256": "7a50b35816d7b704c8006f189c7951852dda8b5470c534c9963fa665537c5fb2",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 5.310253555822586,
+          "peak_abs_share_diff_step": 257000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 8.184488955342712,
+          "new_closing_share_points": 12.451867258767486,
+          "closing_new_minus_earlier_points": 4.267378303424773,
+          "closing_new_minus_earlier_exact": "180174031285807/4222124650659840",
+          "earlier_winner": "B",
+          "new_winner": "B",
+          "same_winner": true
+        },
+        "normal_on_vs_local": {
+          "earlier_end_sha256": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68",
+          "new_end_sha256": "5c0807f6640dd9dfc422c42b013249ed38cba503b45a254d13cc3ba3d1ffd3b0",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 9.172338711607642,
+          "peak_abs_share_diff_step": 69000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 94.26655878903756,
+          "new_closing_share_points": 94.04969568902699,
+          "closing_new_minus_earlier_points": -0.21686310001057252,
+          "closing_new_minus_earlier_exact": "-39066583055921/18014398509481984",
+          "earlier_winner": "A",
+          "new_winner": "A",
+          "same_winner": true
+        }
+      }
+    },
+    {
+      "seed": 63,
+      "start": {
+        "new_initial_sha256": "32b446acf6e0da3ae4a7d978bc6924acc4bf9da364cf1a352d7eb9c1a94adb5b",
+        "new_meta_initial_sha256": "32b446acf6e0da3ae4a7d978bc6924acc4bf9da364cf1a352d7eb9c1a94adb5b",
+        "new_hash_matches_meta": true,
+        "earlier_initial_sha256": "f8a030a0e3d4c8e36b0c8ed1b7cfdda8e487880addecb89661709b963a71b507",
+        "earlier_meta_initial_sha256": "f8a030a0e3d4c8e36b0c8ed1b7cfdda8e487880addecb89661709b963a71b507",
+        "earlier_hash_matches_meta": true,
+        "hashes_equal": false,
+        "exact_bytes_equal": false,
+        "fields": {
+          "A": {
+            "entries": 49152,
+            "differing_entries": 240,
+            "value_differing_entries": 240,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "G": {
+            "entries": 147456,
+            "differing_entries": 172,
+            "value_differing_entries": 172,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "F": {
+            "entries": 16384,
+            "differing_entries": 0,
+            "value_differing_entries": 0,
+            "max_abs_delta": 0.0,
+            "bytes_equal": true
+          }
+        },
+        "max_abs_delta_any": 2.220446049250313e-16
+      },
+      "within_batch": {
+        "new": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "earlier": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "new_matched": true,
+        "earlier_matched": true
+      },
+      "initial_a_share": {
+        "new": 0.5050701310889574,
+        "earlier": 0.5050701310889574
+      },
+      "arms": {
+        "blind": {
+          "earliest_step_share_ge_90pct": null,
+          "stayed_ge_90pct_after_earliest": null,
+          "samples_share_ge_90pct": 0,
+          "closing_share_mean": 0.026807316159847362,
+          "closing_share_mean_exact": "23180048461111997/864691128455135232",
+          "closing_winner": "B",
+          "closing_cover_mean": 0.5568074544270833,
+          "closing_food_cv_mean": 0.06419666611260508,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.7725830078125,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "local": {
+          "earliest_step_share_ge_90pct": 147000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 154,
+          "closing_share_mean": 0.9714512184015069,
+          "closing_share_mean_exact": "87500546904032821/90071992547409920",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.36194051106770836,
+          "closing_food_cv_mean": 0.11388866339267738,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.778076171875,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "mean": {
+          "earliest_step_share_ge_90pct": 171000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 130,
+          "closing_share_mean": 0.9944315359606732,
+          "closing_share_mean_exact": "268711289687877469/270215977642229760",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.3573099772135417,
+          "closing_food_cv_mean": 0.1959833065573503,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.70965576171875,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        }
+      },
+      "local_minus_mean_earliest_90pct_step": -24000,
+      "controls": {
+        "normal_off_vs_blind": {
+          "earlier_end_sha256": "25873adeb185d8600267e048bec153615a836e6538020b7d8e24d866efc6e2c7",
+          "new_end_sha256": "4462d112a01427c26a74ab1134f2de16e1b1be10b48ada5b8becb960f544f6fe",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 7.97410268303117,
+          "peak_abs_share_diff_step": 194000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 0.7981271739618724,
+          "new_closing_share_points": 2.6807316159847363,
+          "closing_new_minus_earlier_points": 1.8826044420228638,
+          "closing_new_minus_earlier_exact": "325574271881480051/17293822569102704640",
+          "earlier_winner": "B",
+          "new_winner": "B",
+          "same_winner": true
+        },
+        "normal_on_vs_local": {
+          "earlier_end_sha256": "03ec7f8a80ec1868dd3295e318ade1ef313cb455db435c569bb3ce273dfb11f1",
+          "new_end_sha256": "ffde3b408fa5c6073856acd4f9d6b9ad9d55849fc8adb3e8d55eb6f326d60890",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 5.118566799323487,
+          "peak_abs_share_diff_step": 83000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 98.51418800400758,
+          "new_closing_share_points": 97.1451218401507,
+          "closing_new_minus_earlier_points": -1.3690661638568897,
+          "closing_new_minus_earlier_exact": "-1849717759617433/135107988821114880",
+          "earlier_winner": "A",
+          "new_winner": "A",
+          "same_winner": true
+        }
+      }
+    },
+    {
+      "seed": 64,
+      "start": {
+        "new_initial_sha256": "125789eb10152169133876ef92ba7d2fce145b57d6a772ae983a333fff4076bf",
+        "new_meta_initial_sha256": "125789eb10152169133876ef92ba7d2fce145b57d6a772ae983a333fff4076bf",
+        "new_hash_matches_meta": true,
+        "earlier_initial_sha256": "391a3487fd138be373df21382f79c14ff468e4790e4295a7bfc6829b972bca64",
+        "earlier_meta_initial_sha256": "391a3487fd138be373df21382f79c14ff468e4790e4295a7bfc6829b972bca64",
+        "earlier_hash_matches_meta": true,
+        "hashes_equal": false,
+        "exact_bytes_equal": false,
+        "fields": {
+          "A": {
+            "entries": 49152,
+            "differing_entries": 218,
+            "value_differing_entries": 218,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "G": {
+            "entries": 147456,
+            "differing_entries": 154,
+            "value_differing_entries": 154,
+            "max_abs_delta": 1.1102230246251565e-16,
+            "bytes_equal": false
+          },
+          "F": {
+            "entries": 16384,
+            "differing_entries": 0,
+            "value_differing_entries": 0,
+            "max_abs_delta": 0.0,
+            "bytes_equal": true
+          }
+        },
+        "max_abs_delta_any": 2.220446049250313e-16
+      },
+      "within_batch": {
+        "new": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "earlier": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "new_matched": true,
+        "earlier_matched": true
+      },
+      "initial_a_share": {
+        "new": 0.501730340220947,
+        "earlier": 0.501730340220947
+      },
+      "arms": {
+        "blind": {
+          "earliest_step_share_ge_90pct": null,
+          "stayed_ge_90pct_after_earliest": null,
+          "samples_share_ge_90pct": 0,
+          "closing_share_mean": 0.11222943211574474,
+          "closing_share_mean_exact": "157948883955147/1407374883553280",
+          "closing_winner": "B",
+          "closing_cover_mean": 0.5602091471354167,
+          "closing_food_cv_mean": 0.07871931857979572,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.73138427734375,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "local": {
+          "earliest_step_share_ge_90pct": 69000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 232,
+          "closing_share_mean": 0.9773451423729914,
+          "closing_share_mean_exact": "52818854628040423/54043195528445952",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.371258544921875,
+          "closing_food_cv_mean": 0.11651013735403157,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.87811279296875,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "mean": {
+          "earliest_step_share_ge_90pct": 173000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 128,
+          "closing_share_mean": 0.9796929519811444,
+          "closing_share_mean_exact": "33091086101098373/33776997205278720",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.3776326497395833,
+          "closing_food_cv_mean": 0.2837525384580741,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.70233154296875,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        }
+      },
+      "local_minus_mean_earliest_90pct_step": -104000,
+      "controls": {
+        "normal_off_vs_blind": {
+          "earlier_end_sha256": "e33fd619e0890485559f0253677a1633c609442388e6a3383a92bb5ee0fdd4f0",
+          "new_end_sha256": "49efbf73eac6f96f2e167bc9b489b1042afeb05ba74c25126e3ddb06e52536d4",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 3.6817514880503928,
+          "peak_abs_share_diff_step": 200000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 7.645940892730129,
+          "new_closing_share_points": 11.222943211574474,
+          "closing_new_minus_earlier_points": 3.577002318844345,
+          "closing_new_minus_earlier_exact": "38662527144601901/1080863910568919040",
+          "earlier_winner": "B",
+          "new_winner": "B",
+          "same_winner": true
+        },
+        "normal_on_vs_local": {
+          "earlier_end_sha256": "804fcd21d06d98a7c7309caa742db61867ac3940595c6c2f4683b41419c08ecf",
+          "new_end_sha256": "5e3e3a91c81d18a16602909e92c694641c4c9827f534e70128852f67d9966d17",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 13.148876097136785,
+          "peak_abs_share_diff_step": 61000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 98.18102030069481,
+          "new_closing_share_points": 97.73451423729914,
+          "closing_new_minus_earlier_points": -0.44650606339566595,
+          "closing_new_minus_earlier_exact": "-1206530724436433/270215977642229760",
+          "earlier_winner": "A",
+          "new_winner": "A",
+          "same_winner": true
+        }
+      }
+    },
+    {
+      "seed": 65,
+      "start": {
+        "new_initial_sha256": "d7aa3e67e9c2ed8cc5de8c26f933378b187c023e100a4d1bfde2da1d9276cc39",
+        "new_meta_initial_sha256": "d7aa3e67e9c2ed8cc5de8c26f933378b187c023e100a4d1bfde2da1d9276cc39",
+        "new_hash_matches_meta": true,
+        "earlier_initial_sha256": "0bc04bcfd519c04f260d60679e903977e29295bd0d4bd79f159e7b50f18520d7",
+        "earlier_meta_initial_sha256": "0bc04bcfd519c04f260d60679e903977e29295bd0d4bd79f159e7b50f18520d7",
+        "earlier_hash_matches_meta": true,
+        "hashes_equal": false,
+        "exact_bytes_equal": false,
+        "fields": {
+          "A": {
+            "entries": 49152,
+            "differing_entries": 196,
+            "value_differing_entries": 196,
+            "max_abs_delta": 2.220446049250313e-16,
+            "bytes_equal": false
+          },
+          "G": {
+            "entries": 147456,
+            "differing_entries": 138,
+            "value_differing_entries": 138,
+            "max_abs_delta": 1.1102230246251565e-16,
+            "bytes_equal": false
+          },
+          "F": {
+            "entries": 16384,
+            "differing_entries": 0,
+            "value_differing_entries": 0,
+            "max_abs_delta": 0.0,
+            "bytes_equal": true
+          }
+        },
+        "max_abs_delta_any": 2.220446049250313e-16
+      },
+      "within_batch": {
+        "new": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "earlier": {
+          "start_sha256_all_equal_initial": true,
+          "initial_samples_equal_across_arms": true
+        },
+        "new_matched": true,
+        "earlier_matched": true
+      },
+      "initial_a_share": {
+        "new": 0.4993284792827056,
+        "earlier": 0.4993284792827056
+      },
+      "arms": {
+        "blind": {
+          "earliest_step_share_ge_90pct": null,
+          "stayed_ge_90pct_after_earliest": null,
+          "samples_share_ge_90pct": 0,
+          "closing_share_mean": 0.3082691372965087,
+          "closing_share_mean_exact": "166598492623005703/540431955284459520",
+          "closing_winner": "B",
+          "closing_cover_mean": 0.5398600260416667,
+          "closing_food_cv_mean": 0.3492943959184571,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.82080078125,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "local": {
+          "earliest_step_share_ge_90pct": 117000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 184,
+          "closing_share_mean": 0.9412340294303629,
+          "closing_share_mean_exact": "254336473452660773/270215977642229760",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.40508626302083334,
+          "closing_food_cv_mean": 0.13537712237797125,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.85711669921875,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        },
+        "mean": {
+          "earliest_step_share_ge_90pct": 177000,
+          "stayed_ge_90pct_after_earliest": true,
+          "samples_share_ge_90pct": 124,
+          "closing_share_mean": 0.979063779961924,
+          "closing_share_mean_exact": "26455867647650819/27021597764222976",
+          "closing_winner": "A",
+          "closing_cover_mean": 0.40968424479166665,
+          "closing_food_cv_mean": 0.2101104127421604,
+          "closing_high_cover_samples": 0,
+          "all_high_cover_samples": 0,
+          "max_cover": 0.74053955078125,
+          "closing_low_food_cv_samples": 0,
+          "closing_flagged_samples": 0,
+          "habitat_flag": false
+        }
+      },
+      "local_minus_mean_earliest_90pct_step": -60000,
+      "controls": {
+        "normal_off_vs_blind": {
+          "earlier_end_sha256": "33285e54582524e3fa1c0c3a998e472a255eaff1c10a0e793fa3e7b5c2deb65f",
+          "new_end_sha256": "aaa4f39398e2b48dedd8d14d87872fc27ab927d4152d264eb406c1c2bde06ffe",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 6.719787721285725,
+          "peak_abs_share_diff_step": 77000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 25.776683399366352,
+          "new_closing_share_points": 30.82691372965087,
+          "closing_new_minus_earlier_points": 5.050230330284517,
+          "closing_new_minus_earlier_exact": "9097686173441811/180143985094819840",
+          "earlier_winner": "B",
+          "new_winner": "B",
+          "same_winner": true
+        },
+        "normal_on_vs_local": {
+          "earlier_end_sha256": "c73620e0863d5d55d6c456047a1581aec8a498bddbd0b8d68859dcd9ada1f81e",
+          "new_end_sha256": "95c38d6487b56299f8769de47582e6f96cde27420472c40ae4c0749a15accb3f",
+          "end_state_equal": false,
+          "share_series_bytes_equal": false,
+          "differing_share_samples": 300,
+          "earliest_differing_share_step": 1000,
+          "peak_abs_share_diff_points": 13.671710191558962,
+          "peak_abs_share_diff_step": 95000,
+          "peak_abs_share_diff_ties": 1,
+          "earlier_closing_share_points": 96.19141481731273,
+          "new_closing_share_points": 94.1234029430363,
+          "closing_new_minus_earlier_points": -2.0680118742764417,
+          "closing_new_minus_earlier_exact": "-1862699501277829/90071992547409920",
+          "earlier_winner": "A",
+          "new_winner": "A",
+          "same_winner": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "seeds": 5,
+    "archive_start_hash_matches": 0,
+    "archive_start_mismatched_seeds": [
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "meta_hash_checks_passed": 5,
+    "within_batch_matched_new": 5,
+    "max_abs_start_delta": {
+      "A": 2.220446049250313e-16,
+      "G": 2.220446049250313e-16,
+      "F": 0.0
+    },
+    "earliest_90pct_step_median": {
+      "blind": null,
+      "local": 79000.0,
+      "mean": 171000.0
+    },
+    "reached_90pct": {
+      "blind": 0,
+      "local": 5,
+      "mean": 5
+    },
+    "stayed_after_reaching": {
+      "blind": 0,
+      "local": 5,
+      "mean": 5
+    },
+    "local_earlier_than_mean": 5,
+    "local_minus_mean_step_median": -60000.0,
+    "closing_cover_mean_range": {
+      "blind": [
+        0.468548583984375,
+        0.5602091471354167
+      ],
+      "local": [
+        0.3299051920572917,
+        0.40508626302083334
+      ],
+      "mean": [
+        0.3573099772135417,
+        0.40968424479166665
+      ]
+    },
+    "closing_food_cv_mean_range": {
+      "blind": [
+        0.041543769560015764,
+        0.3492943959184571
+      ],
+      "local": [
+        0.11388866339267738,
+        0.13537712237797125
+      ],
+      "mean": [
+        0.18446988004607548,
+        0.2837525384580741
+      ]
+    },
+    "habitat_flags": {
+      "blind": [
+        61
+      ],
+      "local": [],
+      "mean": []
+    },
+    "control_end_states_equal": 0,
+    "control_comparisons": 10,
+    "control_earliest_differing_steps": [
+      1000
+    ],
+    "control_peak": {
+      "seed": 65,
+      "pair": "normal_on_vs_local",
+      "points": 13.671710191558962,
+      "step": 95000
+    },
+    "closing_new_minus_earlier_range_points": {
+      "normal_off_vs_blind": [
+        1.8826044420228638,
+        5.050230330284517
+      ],
+      "normal_on_vs_local": [
+        -2.0680118742764417,
+        0.14515593292279472
+      ]
+    },
+    "control_same_winner": 10
+  },
+  "binary_literal_disagreements": {
+    "share_ge_9_10": 0,
+    "share_vs_1_2": 0,
+    "cover_ge_19_20": 0,
+    "food_cv_le_1_20": 0
+  }
+}
