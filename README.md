@@ -225,6 +225,11 @@ What these results do not mean:
 - The long-horizon takeover is a change in lineage share. No phototaxis,
   division or behaviour claim follows from it.
 
+In a [December follow-up on OSCILLIS](density/results/modal-61-65/README.md),
+removing the penalty on feeding in thin patches turned two opposite landslides
+into close contests across five matched starts. Food also became nearly uniform in all ten runs without
+the penalty, so the experiment could not separate those effects.
+
 A genome may now carry its own `W1f`; `scripts/food_selection.py` and
 `scripts/gpu_batch.py` then use it instead of drawing one. Genomes without
 one, which is all 30 committed species, run exactly as before.
