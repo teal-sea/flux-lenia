@@ -234,6 +234,13 @@ A genome may now carry its own `W1f`; `scripts/food_selection.py` and
 `scripts/gpu_batch.py` then use it instead of drawing one. Genomes without
 one, which is all 30 committed species, run exactly as before.
 
+A [test of fixed versus updating food readings](fixed/results/modal-61-65/README.md)
+loaded five matched OSCILLIS starts exactly. The new no-signal runs differed
+from all five archived trajectories, though B still won each time. In the new
+runs A won four of five with the initial reading held constant, but reached a
+closing mean of at least 90% in only two. With a map-wide reading updated each
+step, A reached that mark in all five. The registered result was **mixed**.
+
 ## The viewport
 
 `streamlit run app/viewer.py`. Arm a tool, click the canvas:
