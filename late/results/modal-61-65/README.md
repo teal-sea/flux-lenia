@@ -8,7 +8,7 @@ We reran the same five starting worlds three ways for 300,000 steps each, at gai
 * **fixed**: the reading at step zero, held constant for the whole run.
 * **late**: each world's reading of the final food field from the earlier live run (`live_end`). This is a measurement made after that run ended, not the last input used to reach that state. We saved it in [inputs.json](../../inputs.json) before the new runs and supplied it unchanged for all 300,000 steps. It comes from a known previous outcome, not a forecast.
 
-Food, movement and all controller weights kept working as normal in all 15 runs. These are five matched starts, not a population sample.
+Food, movement and all controller weights kept working as normal in all 15 runs. These are five matched starts, not a population sample. Each condition ran once per world, so each world has one trajectory per condition. The results are matched observations, not a measured stable effect, and they cannot show what caused a difference in any one world. Repeating identical starts moved the fixed closing mean in world 63 by 40.63 pp, and the exact cause of the historical differences is unknown.
 
 ## The earlier trajectories did not repeat
 
@@ -28,9 +28,11 @@ We therefore compare only the 15 runs made together in this study, as specified 
 
 ## Result: the late constant reached the threshold
 
-**Frozen decision.** For each run, take A's mean share of body mass over the 30 saved samples from step 271,000 through step 300,000 (the closing mean). A wins above 50%. A dominates at 90% or more. Means use exact arithmetic on the saved values and are rounded only for display. Count dominant worlds under live (L), fixed (F) and late (T). The [protocol](../../../docs/OSCILLIS-LATE.md) fixed these outcomes in order before the run: `invalid`, `baseline_missing` (L below 4), `both_constants` (T and F at least 4), `late_sufficient` (T at least 4, F below 4), `initial_only`, `live_only`.
+**Frozen decision.** For each run, take A's mean share of body mass over the 30 saved samples from step 271,000 through step 300,000 (the closing mean). A wins above 50%. A dominates at 90% or more. Means use exact arithmetic on the saved values and are rounded only for display. Count dominant worlds under live (L), fixed (F) and late (T). The [protocol](../../../docs/OSCILLIS-LATE.md) fixed these outcomes in order before the run (the timing is recorded privately; see [provenance](provenance.md)): `invalid`, `baseline_missing` (L below 4), `both_constants` (T and F at least 4), `late_sufficient` (T at least 4, F below 4), `initial_only`, `live_only`.
 
 **Verdict: `late_sufficient`.** The continuously updated reading supported dominance in five worlds, the late constant in four and the initial constant in one. The late constant beat the initial constant in all five, with a median gain of 32.26 percentage points.
+
+Each world and condition is a single run. From the same starts, fixed-condition closing means moved by up to 40.63 points from the earlier study, and fixed dominance changed in three worlds, so individual differences and threshold outcomes may not repeat. These counts describe matched observations, not a stable effect.
 
 | World | Live | Fixed | Late | Late minus fixed (pp) | Live minus late (pp) | First at 90%: live / fixed / late | Dominant in |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -45,9 +47,9 @@ We therefore compare only the 15 runs made together in this study, as specified 
 
 "First at 90%" is the earliest saved step (every 1,000 steps) at which A's share was at least 90%. Paired differences are computed within each world before taking the median.
 
-**Overlaps.** Live and late both dominated in 61, 63, 64 and 65. All three dominated only in 64. Worlds 61, 63 and 65 are rescues: live and late dominated but fixed did not. There were no regressions (live and fixed dominant without late). The late constant scored above the fixed one in every world, by 2.49 to 46.20 points.
+**Overlaps.** Live and late both dominated in 61, 63, 64 and 65. All three dominated only in 64. Worlds 61, 63 and 65 are rescues (as defined by the protocol; fixed was dominant in 61 and 63 in the earlier study): live and late dominated but fixed did not. There were no regressions (live and fixed dominant without late). The late constant scored above the fixed one in every world, by 2.49 to 46.20 points.
 
-**The exception is world 62.** The late reading made the biggest difference here, yet this was the only world where late did not dominate. It turned a loss into a win: A's closing mean rose from 33.72% with fixed to 79.91% with late. Live reached 99.96%.
+**The exception is world 62.** The late-minus-fixed gap was largest here, yet this was the only world where late did not dominate. A lost with fixed (33.72%) and won with late (79.91%). Live reached 99.96%.
 
 **What "sufficient" means here.** The late constant met the four-of-five threshold without updates. A's closing share was higher with late than with live in 63, 64 and 65, but live alone reached 90% in 62. These data do not establish equivalence, explain how the controller uses feedback or show that timing is irrelevant. The result covers these five starts, this genome and the protocol's settings.
 
