@@ -250,6 +250,13 @@ runs A won four of five with the initial reading held constant, but reached a
 closing mean of at least 90% in only two. With a map-wide reading updated each
 step, A reached that mark in all five. The registered result was **mixed**.
 
+A [test of a different constant](late/results/modal-61-65/README.md) used the
+same five matched OSCILLIS starts. None of the ten repeated trajectories matched
+exactly. In the new runs, A reached the 90% closing threshold in one world with
+the initial reading and all five with updates. Holding each world's earlier
+final food reading constant from step zero was enough in four. These readings
+came from known outcomes, so the test says nothing about prediction.
+
 ## The viewport
 
 `streamlit run app/viewer.py`. Arm a tool, click the canvas:
