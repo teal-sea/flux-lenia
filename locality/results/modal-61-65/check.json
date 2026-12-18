@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "completed": true,
+  "backend": "gpu",
+  "jax": "0.11.1",
+  "x64": true,
+  "devices": [
+    {
+      "id": 0,
+      "platform": "gpu",
+      "kind": "NVIDIA A100-SXM4-40GB"
+    }
+  ],
+  "timing": {
+    "deadline_unix": 1797546745,
+    "blind_warm_seconds": 2.6339540690000014,
+    "blind_timed_seconds": 0.6302698650000025,
+    "local_warm_seconds": 2.9451416150000007,
+    "local_timed_seconds": 0.8105504309999993,
+    "mean_warm_seconds": 3.02179284,
+    "mean_timed_seconds": 0.8244535049999975,
+    "chunk_steps": 1000,
+    "width": 5,
+    "measured_seconds": 2.2652738009999993,
+    "required_seconds": 753.9487115239998,
+    "remaining_seconds": 1210.1275005340576
+  },
+  "probe": {
+    "seeds": [
+      902,
+      903,
+      904,
+      905,
+      906
+    ],
+    "initial_sha256": [
+      "bddd62812fd907c14c729e96a9df17ae7c6f6222abfc234d40777cc28c3f0f64",
+      "fb9c79918e025b0fc5e7eed3b5b50e79e7fba29a233edacb3db87590c14f9735",
+      "162a7c586ed2cdb1546c55ba9f262a15a39e2d8bd6862cedd7cc6a3c3ddd99c7",
+      "ad12901e55c7b740c2f2f379ce2475cf132eebc88d1023b1c3994bf1bbfa2e25",
+      "b325c736db8db499068167171bd11861d3bb19673708b53ef5cbfd88bd66674d"
+    ],
+    "end_sha256": {
+      "blind": [
+        "9af12a148f9fa70805da3c904b324653c09366b4dfcfbfa7b8a57a20df994c2f",
+        "3cae9987cd9a1d460dc77588aaf3b7b96dac4dcf03ddda0c0891b9e0afe35f50",
+        "6691128237d71e18d33bc12de5060b8982acb3b4e89fa546d783cd3bd644ae96",
+        "38f7d9c05e6243619e88fd40e856027ddc55b60a1da5059ba6a32f16b7ad7c95",
+        "3b007eac5e22ac39adaa061271f4cba5bde1e0e10c55e200cbfd5dd72b986103"
+      ],
+      "local": [
+        "1200ab4e323d71479e740bf9e417e035b57e954f22af64cdc5b050f17d8630f2",
+        "6e06c349409fd29865d7ceae9dafa6440937eeb1892dc5ab48c4bfa4091b8a52",
+        "78cacfe71e0f4e2a858624bc1ec0042feee14a69147c385e13c86a44247f7cc1",
+        "cbb4671927ad43a9e856c1e63820d4ef62b2da458e90cad4c5368aad8c910bab",
+        "75765eaf7efb2a6675f9a02d3e5476bfe63390529afeb92d4e2f6502ba00dbd4"
+      ],
+      "mean": [
+        "ccb1886dec19e1b626a323de2f43684f4bee3c4492dd43bc8007cf943eb07d1c",
+        "4f0b5ddcb26d70b31ba681412ad5ca155e3a381d0f0a0fd5d0f68f5037450113",
+        "1fd9abc55355b6d376f4e7cd8b9151fb31bbe8527f678d386f02f0d356097865",
+        "e1999209d1980c0454e075711cf3c36ec903508ba9ed42e5c5b88d70c161facf",
+        "3d05c92d27e457ada382a78edb523b0298df049ffaa613e9e09cfe4df58b604d"
+      ]
+    },
+    "same_starts": true,
+    "gain_effect": true,
+    "locality_effect": true,
+    "width": true
+  }
+}
