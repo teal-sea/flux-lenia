@@ -1,0 +1,79 @@
+{
+ "size": [
+  2,
+  32
+ ],
+ "X": "00000000101011001111111101010011/11111111010100110000000010101100",
+ "Y": "00000100010000101111101110111101/11111011101111010000010001000010",
+ "horizontal_X": {
+  "R_0111": 2,
+  "C111": 12,
+  "C1111": 10,
+  "ones": 32
+ },
+ "horizontal_Y": {
+  "R_0111": 6,
+  "C111": 12,
+  "C1111": 6,
+  "ones": 32
+ },
+ "pair_offsets_checked": 64,
+ "pair_mismatches": 0,
+ "first_pair_mismatch": null,
+ "triple_offset_pairs_checked": 4096,
+ "triple_bins_checked": 32768,
+ "triple_mismatches": 0,
+ "first_triple_mismatch": null,
+ "triples_equal": true,
+ "pairs_equal": true,
+ "translations_X_to_Y": [],
+ "congruences": [],
+ "horizontal_4line": {
+  "stencil": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "count_X": 10,
+  "count_Y": 6
+ },
+ "identity_R_eq_C111_minus_C1111": true,
+ "four_cell_stencil": {
+  "stencil": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "count_X": 10,
+  "count_Y": 6,
+  "tried": 1
+ },
+ "triple_blind_R_separation": true,
+ "noncongruent": true
+}
