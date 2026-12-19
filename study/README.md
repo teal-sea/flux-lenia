@@ -31,6 +31,8 @@ This shape is one of many differences, not an explanation. See [verification and
 
 ## Evidence index
 
+Commit IDs below and inside the study files are source revisions from the private working history. [PROVENANCE.md](PROVENANCE.md) maps each one to its public commit and lists the small privacy delta. To replay the exact-math checks and, optionally, both simulator fixtures without touching the tracked records, run `python3 study/replay.py` from the repository root.
+
 | Study | Code and evidence | Result commits |
 | --- | --- | --- |
 | [OSCILLIS: every triple matched](triple_response/REPORT.md) | [Protocol](triple_response/PROTOCOL.md), [runner](triple_response/run_fixture.py), [raw measurements](triple_response/results/raw.json) | `35e0f398` |
@@ -40,8 +42,8 @@ This shape is one of many differences, not an explanation. See [verification and
 
 ## Next test: make a prediction before running the simulator
 
-**Proposed, not run.** Count the marked L shapes in a new pair of worlds that match on every triple. The simplest rule fitted to X and Y predicts that every extra L changes the effect of sensing by **+0.0018233 percentage points**. With only one pair, this is a guess, not a discovery.
+**Predeclared hypothesis.** Count the marked L shapes in a new pair of worlds that match on every triple. The simplest rule fitted to X and Y predicts that every extra L changes the effect of sensing by **+0.0018233 percentage points**. With only one pair, this is a guess, not a discovery.
 
 Try to break it first. Choose two new, noncongruent layouts that also have equal L counts in that orientation. The prediction is **zero difference in response**. Freeze those inputs using geometry alone, reuse the [original controls and noise threshold](triple_response/PROTOCOL.md), and compare each world with its own sensing-off control. A reproducible gap would rule out *any* exact predictor based only on all triples and that L count. A tie would not establish a law.
 
-The practical goal is to forecast which layout will lose less food intake, and by how much, from the starting image alone. That needs predictions on unseen layouts with different L counts, scored against predicting no difference, then on ordinary simulation snapshots. Neither test has been passed.
+The practical goal is to forecast which layout will lose less food intake, and by how much, from the starting image alone. That needs predictions on unseen layouts with different L counts, scored against predicting no difference, then on ordinary simulation snapshots. This README does not report the outcome of either test.
