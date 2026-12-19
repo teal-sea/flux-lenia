@@ -1,0 +1,150 @@
+{
+ "ring_1x32: all 8-bin triples equal": {
+  "pass": true,
+  "detail": "1024 offset pairs"
+ },
+ "ring_1x32: R differs": {
+  "pass": true,
+  "detail": [
+   {
+    "R_0111": 1,
+    "C111": 4,
+    "C1111": 3,
+    "ones": 16
+   },
+   {
+    "R_0111": 3,
+    "C111": 4,
+    "C1111": 1,
+    "ones": 16
+   }
+  ]
+ },
+ "ring_1x32: noncongruent (translation x dihedral x complement)": {
+  "pass": true,
+  "detail": null
+ },
+ "ring_1x32: dR = -dC1111 (identity)": {
+  "pass": true,
+  "detail": null
+ },
+ "torus_2x32: all 8-bin triples equal": {
+  "pass": true,
+  "detail": "4096 offset pairs"
+ },
+ "torus_2x32: R differs": {
+  "pass": true,
+  "detail": [
+   {
+    "R_0111": 2,
+    "C111": 8,
+    "C1111": 6,
+    "ones": 32
+   },
+   {
+    "R_0111": 6,
+    "C111": 8,
+    "C1111": 2,
+    "ones": 32
+   }
+  ]
+ },
+ "torus_2x32: noncongruent (translation x dihedral x complement)": {
+  "pass": true,
+  "detail": null
+ },
+ "torus_2x32: dR = -dC1111 (identity)": {
+  "pass": true,
+  "detail": null
+ },
+ "broken pair rejected": {
+  "pass": true,
+  "detail": [
+   4096,
+   [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     32,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     32
+    ],
+    [
+     31,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     33
+    ]
+   ]
+  ]
+ },
+ "density-preserving swap rejected": {
+  "pass": true,
+  "detail": 3915
+ },
+ "translation control: equal and translation-related": {
+  "pass": true,
+  "detail": [
+   [
+    0,
+    18
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "dihedral control: reflection detected": {
+  "pass": true,
+  "detail": [
+   {
+    "complement": false,
+    "dihedral": "flip_cols",
+    "translations": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      16
+     ]
+    ]
+   }
+  ]
+ },
+ "R = C111 - C1111 on all 65536 4x4 tiles": {
+  "pass": true,
+  "detail": 0
+ },
+ "degree<=3 summed polynomials agree on witness (25 random)": {
+  "pass": true,
+  "detail": null
+ },
+ "dF equals degree>=4 part only (25 random)": {
+  "pass": true,
+  "detail": null
+ },
+ "antiperiodic lemma: all 3-point sigma correlations are 0": {
+  "pass": true,
+  "detail": 0
+ }
+}

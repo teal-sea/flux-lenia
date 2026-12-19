@@ -1,0 +1,205 @@
+{
+ "S1": [
+  {
+   "L": 8,
+   "patterns": 16,
+   "classes": 2,
+   "separating_classes": 0,
+   "cpu_s": 0.0
+  },
+  {
+   "L": 16,
+   "patterns": 256,
+   "classes": 12,
+   "separating_classes": 0,
+   "cpu_s": 0.011
+  },
+  {
+   "L": 32,
+   "patterns": 65536,
+   "classes": 1040,
+   "separating_classes": 22,
+   "cpu_s": 11.195,
+   "witness": {
+    "X": "00000010101011001111110101010011",
+    "Y": "00001010001000101111010111011101",
+    "R_X": 1,
+    "R_Y": 3,
+    "C1111_X": 3,
+    "C1111_Y": 1,
+    "ring_triples_equal": true,
+    "ring_dihedral_distinct": true
+   }
+  }
+ ],
+ "S2": [
+  {
+   "size": [
+    2,
+    32
+   ],
+   "X": "00000010101011001111110101010011/11111101010100110000001010101100",
+   "Y": "00001010001000101111010111011101/11110101110111010000101000100010",
+   "horizontal_X": {
+    "R_0111": 2,
+    "C111": 8,
+    "C1111": 6,
+    "ones": 32
+   },
+   "horizontal_Y": {
+    "R_0111": 6,
+    "C111": 8,
+    "C1111": 2,
+    "ones": 32
+   },
+   "pair_offsets_checked": 64,
+   "pair_mismatches": 0,
+   "first_pair_mismatch": null,
+   "triple_offset_pairs_checked": 4096,
+   "triple_bins_checked": 32768,
+   "triple_mismatches": 0,
+   "first_triple_mismatch": null,
+   "triples_equal": true,
+   "pairs_equal": true,
+   "translations_X_to_Y": [],
+   "congruences": [],
+   "horizontal_4line": {
+    "stencil": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "count_X": 6,
+    "count_Y": 2
+   },
+   "identity_R_eq_C111_minus_C1111": true,
+   "four_cell_stencil": {
+    "stencil": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "count_X": 6,
+    "count_Y": 2,
+    "tried": 1
+   },
+   "triple_blind_R_separation": true,
+   "noncongruent": true,
+   "lift": {
+    "m": 2,
+    "c": 16
+   },
+   "cpu_s": 0.262
+  },
+  {
+   "size": [
+    4,
+    32
+   ],
+   "X": "00000010101011001111110101010011/10101100111111010101001100000010/11111101010100110000001010101100/01010011000000101010110011111101",
+   "Y": "00001010001000101111010111011101/00100010111101011101110100001010/11110101110111010000101000100010/11011101000010100010001011110101",
+   "horizontal_X": {
+    "R_0111": 4,
+    "C111": 16,
+    "C1111": 12,
+    "ones": 64
+   },
+   "horizontal_Y": {
+    "R_0111": 12,
+    "C111": 16,
+    "C1111": 4,
+    "ones": 64
+   },
+   "pair_offsets_checked": 128,
+   "pair_mismatches": 0,
+   "first_pair_mismatch": null,
+   "triple_offset_pairs_checked": 16384,
+   "triple_bins_checked": 131072,
+   "triple_mismatches": 0,
+   "first_triple_mismatch": null,
+   "triples_equal": true,
+   "pairs_equal": true,
+   "translations_X_to_Y": [],
+   "congruences": [],
+   "horizontal_4line": {
+    "stencil": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "count_X": 12,
+    "count_Y": 4
+   },
+   "identity_R_eq_C111_minus_C1111": true,
+   "four_cell_stencil": {
+    "stencil": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "count_X": 12,
+    "count_Y": 4,
+    "tried": 1
+   },
+   "triple_blind_R_separation": true,
+   "noncongruent": true,
+   "lift": {
+    "m": 4,
+    "c": 8
+   },
+   "cpu_s": 1.699
+  }
+ ]
+}

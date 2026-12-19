@@ -1,0 +1,960 @@
+{
+ "controls": {
+  "invalid_pair_rejected": true,
+  "pair_level_only_collision_rejected_at_triples": true,
+  "triple_collision_rejected_at_quads": true,
+  "valid_pair_collision_accepted": true
+ },
+ "identity": {
+  "all_sizes": {
+   "quads_max_spread_zero_all_sizes": true,
+   "r_equals_c0111_every_state": true,
+   "r_equals_long_run_count_n_le_10": true,
+   "r_nonnegative_every_state": true
+  },
+  "n=10": {
+   "cpu_seconds": 0.011,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=11": {
+   "cpu_seconds": 0.019,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=12": {
+   "cpu_seconds": 0.037,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=13": {
+   "cpu_seconds": 0.064,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=14": {
+   "cpu_seconds": 0.16,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=16": {
+   "cpu_seconds": 0.636,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=4": {
+   "cpu_seconds": 0.0,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=5": {
+   "cpu_seconds": 0.0,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=6": {
+   "cpu_seconds": 0.0,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=7": {
+   "cpu_seconds": 0.001,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=8": {
+   "cpu_seconds": 0.002,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  },
+  "n=9": {
+   "cpu_seconds": 0.005,
+   "r_equals_c0111": true,
+   "r_equals_long_run_count": true,
+   "r_nonnegative": true
+  }
+ },
+ "model": {
+  "bitstring_convention": "leftmost character is x_0",
+  "gain": "G_lam(x) = sum_i u_lam(x)_i * x_{i+1} * x_{i+2} * x_{i+3}",
+  "mixing": "u_0(x)_i = x_i (local feed); u_1(x)_i = x_{i+1} (one-step transport)",
+  "response": "R(x) = G_1(x) - G_0(x)",
+  "ring": "Z_n binary, n >= 4",
+  "window_counts": "ck[v] = #{i : (x_i,...,x_{i+k-1}) little-endian value v}"
+ },
+ "motif_selection": {
+  "base_size": 8,
+  "chosen_pattern": "111",
+  "chosen_v": 7,
+  "collision_pairs": 416,
+  "separated_counts": {
+   "000": {
+    "rate": 0.3076923076923077,
+    "separated": 128,
+    "total": 416
+   },
+   "001": {
+    "rate": 0.3076923076923077,
+    "separated": 128,
+    "total": 416
+   },
+   "010": {
+    "rate": 0.9230769230769231,
+    "separated": 384,
+    "total": 416
+   },
+   "011": {
+    "rate": 0.9230769230769231,
+    "separated": 384,
+    "total": 416
+   },
+   "100": {
+    "rate": 0.3076923076923077,
+    "separated": 128,
+    "total": 416
+   },
+   "101": {
+    "rate": 0.3076923076923077,
+    "separated": 128,
+    "total": 416
+   },
+   "110": {
+    "rate": 0.9230769230769231,
+    "separated": 384,
+    "total": 416
+   },
+   "111": {
+    "rate": 0.9230769230769231,
+    "separated": 384,
+    "total": 416
+   }
+  }
+ },
+ "resources": {
+  "cores": 1,
+  "cpu_budget_seconds": 30.0,
+  "cpu_seconds": 0.94,
+  "states_enumerated": 98288,
+  "stdlib_only": true,
+  "within_cpu_budget": true
+ },
+ "sizes": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16
+ ],
+ "stages": {
+  "all_triples": {
+   "n=10": {
+    "classes": 53,
+    "collision_classes": 5,
+    "collision_pairs": 2055,
+    "collision_states": 140,
+    "max_spread": 1,
+    "states": 1024,
+    "witness": {
+     "A": "1111011000",
+     "B": "1110111000",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      1,
+      1,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=11": {
+    "classes": 72,
+    "collision_classes": 9,
+    "collision_pairs": 10274,
+    "collision_states": 385,
+    "max_spread": 1,
+    "states": 2048,
+    "witness": {
+     "A": "11110110000",
+     "B": "11101110000",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      2,
+      1,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=12": {
+    "classes": 98,
+    "collision_classes": 15,
+    "collision_pairs": 38328,
+    "collision_states": 976,
+    "max_spread": 2,
+    "states": 4096,
+    "witness": {
+     "A": "111110110110",
+     "B": "111011101110",
+     "R_A": 1,
+     "R_B": 3,
+     "features": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      3,
+      3,
+      3
+     ],
+     "spread": 2
+    }
+   },
+   "n=13": {
+    "classes": 128,
+    "collision_classes": 24,
+    "collision_pairs": 152022,
+    "collision_states": 2353,
+    "max_spread": 2,
+    "states": 8192,
+    "witness": {
+     "A": "1111101101100",
+     "B": "1110111011100",
+     "R_A": 1,
+     "R_B": 3,
+     "features": [
+      0,
+      1,
+      0,
+      3,
+      1,
+      2,
+      3,
+      3
+     ],
+     "spread": 2
+    }
+   },
+   "n=14": {
+    "classes": 167,
+    "collision_classes": 37,
+    "collision_pairs": 580902,
+    "collision_states": 5474,
+    "max_spread": 2,
+    "states": 16384,
+    "witness": {
+     "A": "11111011011000",
+     "B": "11101110111000",
+     "R_A": 1,
+     "R_B": 3,
+     "features": [
+      1,
+      1,
+      0,
+      3,
+      1,
+      2,
+      3,
+      3
+     ],
+     "spread": 2
+    }
+   },
+   "n=16": {
+    "classes": 271,
+    "collision_classes": 75,
+    "collision_pairs": 8293250,
+    "collision_states": 27532,
+    "max_spread": 3,
+    "states": 65536,
+    "witness": {
+     "A": "1111110110110110",
+     "B": "1110111011101110",
+     "R_A": 1,
+     "R_B": 4,
+     "features": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      4,
+      4,
+      4
+     ],
+     "spread": 3
+    }
+   },
+   "n=4": {
+    "classes": 6,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 16,
+    "witness": null
+   },
+   "n=5": {
+    "classes": 8,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 32,
+    "witness": null
+   },
+   "n=6": {
+    "classes": 13,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 64,
+    "witness": null
+   },
+   "n=7": {
+    "classes": 18,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 128,
+    "witness": null
+   },
+   "n=8": {
+    "classes": 27,
+    "collision_classes": 1,
+    "collision_pairs": 66,
+    "collision_states": 12,
+    "max_spread": 1,
+    "states": 256,
+    "witness": {
+     "A": "11110110",
+     "B": "11101110",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=9": {
+    "classes": 38,
+    "collision_classes": 2,
+    "collision_pairs": 504,
+    "collision_states": 45,
+    "max_spread": 1,
+    "states": 512,
+    "witness": {
+     "A": "111101100",
+     "B": "111011100",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   }
+  },
+  "pairs": {
+   "n=10": {
+    "classes": 27,
+    "collision_classes": 8,
+    "collision_pairs": 21530,
+    "collision_states": 540,
+    "max_spread": 1,
+    "states": 1024,
+    "witness": {
+     "A": "1101100000",
+     "B": "1110100000",
+     "R_A": 0,
+     "R_B": 1,
+     "features": [
+      4,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=11": {
+    "classes": 32,
+    "collision_classes": 11,
+    "collision_pairs": 91685,
+    "collision_states": 1276,
+    "max_spread": 1,
+    "states": 2048,
+    "witness": {
+     "A": "11011000000",
+     "B": "11101000000",
+     "R_A": 0,
+     "R_B": 1,
+     "features": [
+      5,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=12": {
+    "classes": 38,
+    "collision_classes": 15,
+    "collision_pairs": 369714,
+    "collision_states": 2861,
+    "max_spread": 2,
+    "states": 4096,
+    "witness": {
+     "A": "110110110110",
+     "B": "111011101010",
+     "R_A": 0,
+     "R_B": 2,
+     "features": [
+      0,
+      4,
+      4,
+      4
+     ],
+     "spread": 2
+    }
+   },
+   "n=13": {
+    "classes": 44,
+    "collision_classes": 19,
+    "collision_pairs": 1449539,
+    "collision_states": 6201,
+    "max_spread": 2,
+    "states": 8192,
+    "witness": {
+     "A": "1101101101100",
+     "B": "1110111010100",
+     "R_A": 0,
+     "R_B": 2,
+     "features": [
+      1,
+      4,
+      4,
+      4
+     ],
+     "spread": 2
+    }
+   },
+   "n=14": {
+    "classes": 51,
+    "collision_classes": 24,
+    "collision_pairs": 5604221,
+    "collision_states": 13146,
+    "max_spread": 2,
+    "states": 16384,
+    "witness": {
+     "A": "11011011011000",
+     "B": "11101110101000",
+     "R_A": 0,
+     "R_B": 2,
+     "features": [
+      2,
+      4,
+      4,
+      4
+     ],
+     "spread": 2
+    }
+   },
+   "n=16": {
+    "classes": 66,
+    "collision_classes": 35,
+    "collision_pairs": 82271056,
+    "collision_states": 56768,
+    "max_spread": 3,
+    "states": 65536,
+    "witness": {
+     "A": "1111111110101010",
+     "B": "1110111011101110",
+     "R_A": 1,
+     "R_B": 4,
+     "features": [
+      0,
+      4,
+      4,
+      8
+     ],
+     "spread": 3
+    }
+   },
+   "n=4": {
+    "classes": 6,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 16,
+    "witness": null
+   },
+   "n=5": {
+    "classes": 8,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 32,
+    "witness": null
+   },
+   "n=6": {
+    "classes": 11,
+    "collision_classes": 1,
+    "collision_pairs": 36,
+    "collision_states": 9,
+    "max_spread": 1,
+    "states": 64,
+    "witness": {
+     "A": "110110",
+     "B": "111010",
+     "R_A": 0,
+     "R_B": 1,
+     "features": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=7": {
+    "classes": 14,
+    "collision_classes": 1,
+    "collision_pairs": 210,
+    "collision_states": 21,
+    "max_spread": 1,
+    "states": 128,
+    "witness": {
+     "A": "1101100",
+     "B": "1110100",
+     "R_A": 0,
+     "R_B": 1,
+     "features": [
+      1,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=8": {
+    "classes": 18,
+    "collision_classes": 3,
+    "collision_pairs": 940,
+    "collision_states": 72,
+    "max_spread": 1,
+    "states": 256,
+    "witness": {
+     "A": "11011000",
+     "B": "11101000",
+     "R_A": 0,
+     "R_B": 1,
+     "features": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=9": {
+    "classes": 22,
+    "collision_classes": 5,
+    "collision_pairs": 4638,
+    "collision_states": 210,
+    "max_spread": 1,
+    "states": 512,
+    "witness": {
+     "A": "110110000",
+     "B": "111010000",
+     "R_A": 0,
+     "R_B": 1,
+     "features": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "spread": 1
+    }
+   }
+  },
+  "pairs+chosen": {
+   "n=10": {
+    "classes": 38,
+    "collision_classes": 4,
+    "collision_pairs": 2505,
+    "collision_states": 140,
+    "max_spread": 1,
+    "states": 1024,
+    "witness": {
+     "A": "1111011000",
+     "B": "1110111000",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      2,
+      2,
+      2,
+      4,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=11": {
+    "classes": 48,
+    "collision_classes": 7,
+    "collision_pairs": 12331,
+    "collision_states": 385,
+    "max_spread": 1,
+    "states": 2048,
+    "witness": {
+     "A": "11110110000",
+     "B": "11101110000",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      3,
+      2,
+      2,
+      4,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=12": {
+    "classes": 61,
+    "collision_classes": 11,
+    "collision_pairs": 56040,
+    "collision_states": 976,
+    "max_spread": 2,
+    "states": 4096,
+    "witness": {
+     "A": "111110110110",
+     "B": "111011101110",
+     "R_A": 1,
+     "R_B": 3,
+     "features": [
+      0,
+      3,
+      3,
+      6,
+      3
+     ],
+     "spread": 2
+    }
+   },
+   "n=13": {
+    "classes": 75,
+    "collision_classes": 16,
+    "collision_pairs": 237874,
+    "collision_states": 2353,
+    "max_spread": 2,
+    "states": 8192,
+    "witness": {
+     "A": "1111101101100",
+     "B": "1110111011100",
+     "R_A": 1,
+     "R_B": 3,
+     "features": [
+      1,
+      3,
+      3,
+      6,
+      3
+     ],
+     "spread": 2
+    }
+   },
+   "n=14": {
+    "classes": 92,
+    "collision_classes": 23,
+    "collision_pairs": 986720,
+    "collision_states": 5474,
+    "max_spread": 2,
+    "states": 16384,
+    "witness": {
+     "A": "11111011011000",
+     "B": "11101110111000",
+     "R_A": 1,
+     "R_B": 3,
+     "features": [
+      2,
+      3,
+      3,
+      6,
+      3
+     ],
+     "spread": 2
+    }
+   },
+   "n=16": {
+    "classes": 133,
+    "collision_classes": 41,
+    "collision_pairs": 16228610,
+    "collision_states": 27532,
+    "max_spread": 3,
+    "states": 65536,
+    "witness": {
+     "A": "1111110110110110",
+     "B": "1110111011101110",
+     "R_A": 1,
+     "R_B": 4,
+     "features": [
+      0,
+      4,
+      4,
+      8,
+      4
+     ],
+     "spread": 3
+    }
+   },
+   "n=4": {
+    "classes": 6,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 16,
+    "witness": null
+   },
+   "n=5": {
+    "classes": 8,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 32,
+    "witness": null
+   },
+   "n=6": {
+    "classes": 12,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 64,
+    "witness": null
+   },
+   "n=7": {
+    "classes": 16,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 128,
+    "witness": null
+   },
+   "n=8": {
+    "classes": 22,
+    "collision_classes": 1,
+    "collision_pairs": 66,
+    "collision_states": 12,
+    "max_spread": 1,
+    "states": 256,
+    "witness": {
+     "A": "11110110",
+     "B": "11101110",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      0,
+      2,
+      2,
+      4,
+      2
+     ],
+     "spread": 1
+    }
+   },
+   "n=9": {
+    "classes": 29,
+    "collision_classes": 2,
+    "collision_pairs": 504,
+    "collision_states": 45,
+    "max_spread": 1,
+    "states": 512,
+    "witness": {
+     "A": "111101100",
+     "B": "111011100",
+     "R_A": 1,
+     "R_B": 2,
+     "features": [
+      1,
+      2,
+      2,
+      4,
+      2
+     ],
+     "spread": 1
+    }
+   }
+  },
+  "quads": {
+   "n=10": {
+    "classes": 86,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 1024,
+    "witness": null
+   },
+   "n=11": {
+    "classes": 134,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 2048,
+    "witness": null
+   },
+   "n=12": {
+    "classes": 212,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 4096,
+    "witness": null
+   },
+   "n=13": {
+    "classes": 318,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 8192,
+    "witness": null
+   },
+   "n=14": {
+    "classes": 481,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 16384,
+    "witness": null
+   },
+   "n=16": {
+    "classes": 1035,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 65536,
+    "witness": null
+   },
+   "n=4": {
+    "classes": 6,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 16,
+    "witness": null
+   },
+   "n=5": {
+    "classes": 8,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 32,
+    "witness": null
+   },
+   "n=6": {
+    "classes": 14,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 64,
+    "witness": null
+   },
+   "n=7": {
+    "classes": 20,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 128,
+    "witness": null
+   },
+   "n=8": {
+    "classes": 34,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 256,
+    "witness": null
+   },
+   "n=9": {
+    "classes": 54,
+    "collision_classes": 0,
+    "collision_pairs": 0,
+    "collision_states": 0,
+    "max_spread": 0,
+    "states": 512,
+    "witness": null
+   }
+  }
+ }
+}
