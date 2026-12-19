@@ -61,10 +61,23 @@ def s1(L):
     out = {'L': L, 'patterns': 1 << (L // 2), 'classes': len(classes), 'separating_classes': len(sep),
            'cpu_s': round(time.process_time() - t0, 3)}
     if sep:
-        sep.sort(key=lambda z: (-z[0], z[1]))
-        gap, auto, mem = sep[0]
-        lo = min(mem, key=lambda z: (z[1], z[2]))
-        hi = max(mem, key=lambda z: (z[1], [-b for b in z[2]]))
+        # PROTOCOL.md selection: (|G| fixed by L) max |dR|, then lexicographic row-major (X, Y)
+        # over EVERY ordered pair, both orientations, in EVERY class attaining the max gap.
+        gap = max(z[0] for z in sep)
+        tied = [mem for g, _, mem in sep if g == gap]
+        lo = hi = None
+        npairs = 0
+        for mem in tied:
+            for u in mem:
+                for v in mem:
+                    if abs(u[1] - v[1]) == gap:
+                        npairs += 1
+                        if lo is None or (u[2], v[2]) < (lo[2], hi[2]):
+                            lo, hi = u, v
+        assert lo is not None and hi is not None
+        out['max_gap'] = gap
+        out['tied_classes'] = len(tied)
+        out['tied_ordered_pairs'] = npairs
         rx, ry = lo[2], hi[2]
         # direct, independent triple check on the ring (all L^2 offset pairs)
         out['witness'] = {'X': ''.join(map(str, rx)), 'Y': ''.join(map(str, ry)),
