@@ -59,13 +59,25 @@ Units are fractions of initial food (× 100 = percentage points). Full R values 
   exactly. It says nothing about how large approximate errors are in general.
 
 ## Replay (from repo root)
+
+> **Editorial correction (added after publication).** The block originally published here
+> ran `run_fixture.py` directly, which refuses to run because `results/raw.json` is already
+> tracked, and passed placeholder `X Y` tiles to `verify_tiles.py`. Use the replay script,
+> which copies the study to a temporary directory and compares the regenerated record with
+> the tracked one:
+
 ```bash
-P="env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu timeout 105s taskset -c 0 uv run --offline --no-project --python 3.14.10 --with jax==0.12.1 --with numpy==2.5.5 python -B"
-$P study/marked_l/test_marked_l.py              # invariant tests (geometry, no engine)
-$P study/marked_l/run_fixture.py --check        # re-derive selection, compare to frozen file
-$P study/marked_l/run_fixture.py                # engine run; refuses to overwrite results/raw.json
-python3 study/triple_law/verify_tiles.py X Y    # independent stdlib check (tiles in frozen file)
+# exact-math groups ring, law and tiles (stdlib only, no engine)
+python3 study/replay.py
+# engine group only: marked_l tests, --check and all three fixtures in a temp copy
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu taskset -c 0 \
+  uv run --no-project --python 3.14.10 --with 'jax==0.12.1' --with 'numpy==2.5.5' \
+  python -B study/replay.py engine
 ```
+
+`verify_tiles.py` takes each tile as slash-separated rows; the primary tiles are in
+`frozen/selection.json` and the stored checker output is under
+`independent_verify_tiles_primary` in the same file.
 
 ## Deviations
 None. The first `--freeze` call wrote `frozen/selection.json`, but its stdout was

@@ -55,6 +55,12 @@ numpy 2.5.5.
 Note the gap is ~25x smaller than the pair fixture's (2.29e-3): matching the
 three-site statistics shrinks, but does not remove, the response difference.
 
+> **Editorial correction (added after publication; the measurement above is unchanged).**
+> The pair fixture and this triple fixture use different layouts, so the 25x ratio is a
+> comparison across fixtures, not a controlled effect of matching triples. It does not
+> show that matching the three-site statistics shrinks the gap. See
+> [verification](../verification/README.md).
+
 ## Scope
 
 One step, one species (OSCILLIS seed 442), one gain (10), one geometrically
@@ -70,6 +76,11 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu \
   study/triple_response/run_fixture.py            # full fixture, writes results/raw.json
 # geometry gates only (no engine): append --geometry-only
 ```
+
+> **Editorial note.** The command above writes `results/raw.json` in place and replaces the
+> tracked record. To compare against the record without touching it, use
+> `study/replay.py --engine` (see [PROVENANCE.md](../PROVENANCE.md#replay)), which runs in a
+> temporary copy. `--offline` only works when the packages are already in the local `uv` cache.
 
 ## Deviations
 

@@ -43,8 +43,10 @@ summarised [below](#selection-experiments-november-2026).
 
 **Spatial response studies:** [study/README.md](study/README.md) asks
 what spatial statistics of a starting layout predict a one-step change in
-OSCILLIS feeding, with protocols, raw records, an exact-math toy model and a
-replay (`python3 study/replay.py`).
+OSCILLIS feeding. Five studies, with protocols, raw records, two exact toy
+models and a replay (`python3 study/replay.py`). Matching every triple did not
+fix the response, and a predeclared four-cell L rule failed on new layouts
+([negative result](study/marked_l/REPORT.md)).
 
 ## Run it
 
