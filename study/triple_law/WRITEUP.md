@@ -44,7 +44,8 @@ If X ~3 Y (all eight bins equal for all (a,b), repeats included), then
 
     F(X) - F(Y) = sum_{|A| >= 4} c_A (M_A(X) - M_A(Y)).
 
-Proof: for |A| <= 3, translate A to contain 0, A = {0,a,b} (repeats allowed), so
+Proof: for A empty the sum is |G| on both tiles. For 1 <= |A| <= 3, translate A
+to contain 0 and write it as {0,a,b} (repeats allowed), so
 M_A = N_{a,b}(111), equal by hypothesis; the rest is linearity. Conversely the 111 bins
 for all (a,b) recover all 8 bins by inclusion-exclusion, so ~3 is exactly "all M_A with
 |A| <= 3 agree". For the 0111 law: **R(X) - R(Y) = C1111(Y) - C1111(X)**; a pair of ~3
@@ -69,10 +70,10 @@ separate R. That is why the witness came from enumeration, not that construction
 Scope: this is only for factors on *independent* coordinates, (L1,L2): G -> G1 x G2 a
 group isomorphism, so every correlation sum factors exactly. It is **not** a claim about
 block products in general (e.g. Kronecker/substitution blocks x(qi+k) = u(i) v(k) along
-one axis, or non-bijective coordinate maps), where correlations do not factor; those
+one axis, or non-bijective coordinate maps), where correlations need not factor; those
 were neither analysed nor searched here.
 
-## Search (as precommitted, S1 then S2; S3 not needed)
+## Search (S1 complete, S2 partial, S3 not triggered)
 
 S1, exhaustive antiperiodic rings (x_{t+L/2} = 1 - x_t), grouped by autocorrelation:
 
@@ -91,8 +92,8 @@ Y = 00000100010000101111101110111101 (R = 3). Equivalent representatives agree: 
 antiperiodic rotation is in the enumeration, and the m x 32 lifts order pairs identically
 (row 0 decides), checked for m = 2, 4. The L = 8 null is
 also proved by hand: sigma = (a,b,c,d,-a,-b,-c,-d) gives line 4-point sum
-2(abcd - abcd + abcd - abcd) = 0. L <= 16 is a measured null within the antiperiodic
-family only, not a lower bound over all ~3 pairs.
+2(abcd - abcd + abcd - abcd) = 0. The null results at L = 8 and 16 apply only to
+the enumerated antiperiodic rings, not to all ~3 pairs.
 
 S2 as run: only the homomorphic lifts phi(i,j) = j + c i mod 32 with (m, c) = (2, 16)
 and (4, 8) (m c = 0 mod 32, c != 0), each re-verified by `verify_tiles.verify`: 2 x 32
@@ -129,18 +130,19 @@ dihedral/complement congruences, and the first differing four-cell stencil {0,a,
 ```bash
 cd study/triple_law
 taskset -c 1 timeout 40s python3 search.py          # S1/S2, writes evidence_search.json (~14 s)
-taskset -c 1 timeout 40s python3 test_triple_law.py # 23 checks, exit 0 (~17 s)
+taskset -c 1 timeout 40s python3 test_triple_law.py # 22 checks, exit 0 (~17 s)
 taskset -c 1 timeout 40s python3 verify_tiles.py @witness_X_2x32.txt @witness_Y_2x32.txt --json \
     > evidence_verifier_2x32.json
 ```
 
 ## Limits
 
-- The 2D witnesses are homomorphic lifts of a 1D ring witness (period (1,16)); no
+- The 2D witnesses are homomorphic lifts of a 1D ring witness (period (1,16) for
+  two rows and (1,24) for four rows); no
   intrinsically 2D (non-lifted) witness was searched for (no 8x8 / 4x8 enumeration).
 - Statement concerns the exact binary 0111 law only; nothing about OSCILLIS dynamics.
-- Smallest-size claims are within the antiperiodic family; non-antiperiodic ~3 pairs
-  with |G| < 32 were not enumerated.
+- Length 32 was the first success among the antiperiodic rings tested (8, 16, 32).
+  This does not establish a minimum for arbitrary rings or two-dimensional tiles.
 
 ## Deviations
 
