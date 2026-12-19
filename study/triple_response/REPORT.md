@@ -54,11 +54,13 @@ numpy 2.5.5.
 
 Note the gap is ~25x smaller than the pair fixture's (2.29e-3): matching the
 three-site statistics shrinks, but does not remove, the response difference.
+[editorial: this sentence is withdrawn; see the correction below.]
 
-> **Editorial correction (added after publication; the measurement above is unchanged).**
-> The pair fixture and this triple fixture use different layouts, so the 25x ratio is a
-> comparison across fixtures, not a controlled effect of matching triples. It does not
-> show that matching the three-site statistics shrinks the gap. See
+> **Editorial correction (added after the results; the measurements above are unchanged).**
+> The claim that matching the three-site statistics shrinks the gap is withdrawn. The pair
+> fixture and this triple fixture use different layouts, so the 25x ratio is a comparison
+> across fixtures, not a controlled effect of matching triples. These studies give no
+> evidence on whether matching triples changes the size of the gap. See
 > [verification](../verification/README.md).
 
 ## Scope

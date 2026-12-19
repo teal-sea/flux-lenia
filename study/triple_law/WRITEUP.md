@@ -3,11 +3,13 @@
 Branch `study/triple-law`. Protocol precommitted at `58b3d1e8` (before any search).
 Stdlib only, one core, every script < 40 s (`taskset -c 1 timeout 40s`).
 Witness re-selected after `8270ea0b` (tie-break repair, see Deviations); the previous
-witness and its evidence remain readable via `git show 8270ea0b:study/triple_law/<file>`.
+witness and its evidence remain readable via `git show 290ea9dc:study/triple_law/<file>`
+[editorial: `290ea9dc` is the public commit carrying private source revision `8270ea0b`;
+see [PROVENANCE.md](../PROVENANCE.md)].
 
 ## Result (T1, strong target: met)
 
-> **Editorial note (added after publication).** The precommitted rule selects the smallest
+> **Editorial note (added after the results).** The precommitted rule selects the smallest
 > |G|, which is the 1x32 ring (1D witness, `0111` counts 1 vs 3). The 2x32 tile below is
 > one of its 2D lifts, shown as the 2D representative; the 4x32 lift gives 4 vs 12. All three
 > were checked. None of them is a simulator layout.
@@ -165,5 +167,6 @@ That pair is still a valid T1 witness (re-checked), so the conclusion (T1 met at
 ring / 2 x 32 torus, max gap 2) is unchanged; only the selected representative and the
 evidence files changed. The selection now scans every ordered pair, both orientations, in
 every maximal-gap class. The rule and targets were not changed. Original evidence:
-`git show 8270ea0b:study/triple_law/evidence_search.json` (and `evidence_tests.json`,
-`evidence_verifier_2x32.json`, `witness_{X,Y}_2x32.txt`).
+`git show 290ea9dc:study/triple_law/evidence_search.json` (and `evidence_tests.json`,
+`evidence_verifier_2x32.json`, `witness_{X,Y}_2x32.txt`) [editorial: public commit for
+source revision `8270ea0b`].

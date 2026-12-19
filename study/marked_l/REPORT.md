@@ -60,7 +60,7 @@ Units are fractions of initial food (× 100 = percentage points). Full R values 
 
 ## Replay (from repo root)
 
-> **Editorial correction (added after publication).** The block originally published here
+> **Editorial correction (added after the results).** The block originally committed here
 > ran `run_fixture.py` directly, which refuses to run because `results/raw.json` is already
 > tracked, and passed placeholder `X Y` tiles to `verify_tiles.py`. Use the replay script,
 > which copies the study to a temporary directory and compares the regenerated record with
@@ -69,7 +69,7 @@ Units are fractions of initial food (× 100 = percentage points). Full R values 
 ```bash
 # exact-math groups ring, law and tiles (stdlib only, no engine)
 python3 study/replay.py
-# engine group only: marked_l tests, --check and all three fixtures in a temp copy
+# engine group only, in a temp copy: pair and triple fixtures, then marked_l tests, --check, fixture
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu taskset -c 0 \
   uv run --no-project --python 3.14.10 --with 'jax==0.12.1' --with 'numpy==2.5.5' \
   python -B study/replay.py engine

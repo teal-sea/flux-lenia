@@ -2,22 +2,24 @@
 
 This directory holds five linked studies. Each asks whether a summary of a starting layout can predict how much turning on food sensing changes one OSCILLIS step of feeding. Three run the simulator on constructed pairs of layouts; two are exact toy models.
 
+In the simulator studies, R is the response of one layout: the share of the starting food eaten in one step with food sensing on, minus the share eaten with it off. A gap is the difference in R between the two layouts of a pair. Gaps are in percentage points (pp) of starting food, so 0.01 pp is 1e-4 as a fraction.
+
 ## Results in brief
 
 1. **Matching every pair or every triple does not fix the response.** Two layouts matched on every three-cell pattern at every spacing and orientation still responded differently to sensing (gap 0.00912 percentage points). [Triple report](triple_response/REPORT.md).
 2. **A four-cell L shape was a guess, and the guess failed.** A rule fitted to that one pair (+0.0018233 pp per extra L) predicted zero gap for a new pair with equal L counts (70 vs 70). The observed gap was −0.008066 pp. On a four-pair panel the fitted rule had a mean absolute error of 0.006551 pp, worse than predicting zero (0.004728 pp), and got 2 of 4 signs right. [Marked-L report](marked_l/REPORT.md).
 3. **In exact toy models the answer depends on the statistic.** On a binary ring with consecutive windows, width 4 is needed. With arbitrary offsets, equal triples at every offset still allow different `0111` counts.
 
-## The two simulator pairs
+## Two example simulator pairs
 
-These are different, separately constructed pairs. Both match every triple histogram on a 16x16 tile; neither is a sample of ordinary simulation states.
+These are two of the seven simulator pairs (one pair fixture, one triple fixture, five marked-L). They are different, separately constructed pairs. Both match every triple histogram on a 16x16 tile; neither is a sample of ordinary simulation states.
 
 | Pair | Source | Marked L per tile | Response gap R(Y) − R(X) |
 | --- | --- | ---: | ---: |
-| Original (X, Y) | [triple_response](triple_response/REPORT.md) | 66 vs 71 | +0.00912 pp |
-| Marked-L primary (q=19, p=3) | [marked_l](marked_l/REPORT.md) | 70 vs 70 | −0.008066 pp |
+| Triple fixture pair (X, Y) | [triple_response](triple_response/REPORT.md) | 66 vs 71 | +0.00912 pp |
+| Marked-L primary pair (q=19, p=3) | [marked_l](marked_l/REPORT.md) | 70 vs 70 | −0.008066 pp |
 
-For the original pair, sensing changed which world ate more:
+For the triple fixture pair, sensing changed which world ate more:
 
 | Share of starting food eaten | World X | World Y | Higher intake |
 | --- | ---: | ---: | --- |
@@ -43,7 +45,7 @@ Every gap exceeded the precommitted margin (1e-12; the observed translation drif
 
 ## What the simpler model missed
 
-The independent checker was applied to the original simulator tiles. Counting horizontal `0111` patterns, the rule that works in the toy model, gives **16 for both** per tile. The full 16-bin histograms of a horizontal line of four, a vertical line of four and a 2x2 square also match. The four-cell L below differs: placements with all four marked cells of type 1 occur **66 times in X and 71 in Y** per 16x16 tile. The marked-L study then showed that equal L counts do not give equal responses.
+The independent checker was applied to the triple fixture tiles. Counting horizontal `0111` patterns, the rule that works in the toy model, gives **16 for both** per tile. The full 16-bin histograms of a horizontal line of four, a vertical line of four and a 2x2 square also match. The four-cell L below differs: placements with all four marked cells of type 1 occur **66 times in X and 71 in Y** per 16x16 tile. The marked-L study then showed that equal L counts do not give equal responses.
 
 ```text
 ###
@@ -78,7 +80,7 @@ python3 study/replay.py            # exact-math groups ring, law, tiles (stdlib 
 python3 study/replay.py --engine   # all groups, including engine (needs jax and numpy)
 ```
 
-`python3 study/replay.py engine` runs only the engine group: marked_l tests, `run_fixture.py --check`, and all three simulator fixtures in a temporary copy. A clean one-core command and other details are in [PROVENANCE.md](PROVENANCE.md#replay).
+`python3 study/replay.py engine` runs only the engine group in a temporary copy: the pair and triple fixtures, then the marked_l tests, `run_fixture.py --check` and the marked_l fixture. A clean one-core command, the check order, what is compared and the recorded passing run at `3106ba20` are in [PROVENANCE.md](PROVENANCE.md#replay). Use `replay.py` from `8503f0b4` or later; the earlier script could not show regeneration ([history](PROVENANCE.md#replay-history)).
 
 ## Next question
 
