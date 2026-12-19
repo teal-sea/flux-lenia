@@ -10,12 +10,12 @@ Each protocol and engine runner was committed to the private branch before its r
 
 | Public commit | Stage | Source revisions |
 | --- | --- | --- |
-| `5e259e9f` | Protocols and frozen engine runners, before any results | `bbdba06b`, `5eeaeadb`, `58b3d1e8`, `a3c45a0c` |
+| `5e259e9f` | Protocols and frozen engine runners, copied from private revisions made before any results | `bbdba06b`, `5eeaeadb`, `58b3d1e8`, `a3c45a0c` |
 | `290ea9dc` | Original results and cross-checks, including the original exact 0111 example | `04dcd7a2`, `9c8b758e`, `35e0f398`, `8270ea0b`; `study/` equals `1447c5cd` apart from the privacy delta |
 | `1f521bfe` | Exact 0111 example corrected to the protocol tie-break | `9d6742ff` for `triple_law/`; `study/` equals `8ec29695` apart from the privacy delta (earlier wording said "identical") |
 | `cf3bf084` | Before and after tie-break replay, corrected test count and scope | `ee1702af` |
-| `1f844c22` | This provenance note, the first `replay.py` (see [Replay history](#replay-history)) and the root README link | none |
-| `ca4b3e3c` | Marked-L protocol, frozen geometry-only inputs, runner and tests, before any engine run | `9547b0d2` |
+| `1f844c22` | This provenance note, the original `replay.py` (see [Replay history](#replay-history)) and the root README link | none |
+| `ca4b3e3c` | Copy of the private pre-run marked-L protocol, frozen geometry-only inputs, runner and tests; its public date does not timestamp the private work | `9547b0d2` |
 | `87ba4484` | Marked-L results, raw record and report | `4859bde3` |
 | `8503f0b4` | `replay.py` rewritten to regenerate every record from scratch, marked-L fixture added, regression tests in `test_replay.py` | none |
 | `adef39fa` | Five-study integration: marked-L negative result, scope corrections, provenance and replay docs | none |
@@ -85,7 +85,7 @@ python3 study/replay.py engine     # engine group only (needs jax and numpy)
 python3 study/replay.py --engine   # all groups, including engine
 ```
 
-The engine group runs the marked-L tests and `run_fixture.py --check`, then all three OSCILLIS fixtures. A clean one-core Linux command, without `PYTHONPATH` leaking in and with BLAS threads pinned:
+A clean one-core Linux command, without `PYTHONPATH` leaking in and with BLAS threads pinned:
 
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu taskset -c 0 \
@@ -107,7 +107,7 @@ Recorded run. At `3106ba20`, a pinned one-core Linux run from a Git archive of t
 
 ### Replay history
 
-The first `replay.py`, added in `1f844c22` and unchanged through `adef39fa`, copied the whole tracked `study/` tree, including the tracked records, into the temporary directory and did not delete those records before running. It also did not copy the OSCILLIS genome. With `--engine`, the pair and triple fixtures failed on the missing genome and the overall result was FAILED, yet their record comparisons printed PASS because they read the copied tracked records. PASS comparisons from that script version therefore cannot show that a record was regenerated. It also had no marked-L fixture. Use `replay.py` from `8503f0b4`, merged in `3106ba20`, or later. The failure was in the replay harness only; no measurement or tracked record was affected.
+The original `replay.py`, added in `1f844c22` and unchanged through `adef39fa`, copied the whole tracked `study/` tree, including the tracked records, into the temporary directory and did not delete those records before running. It also did not copy the OSCILLIS genome. With `--engine`, the pair and triple fixtures failed on the missing genome and the overall result was FAILED, yet their record comparisons printed PASS because they read the copied tracked records. PASS comparisons from that script version therefore cannot show that a record was regenerated. It also had no marked-L fixture. Use `replay.py` from `8503f0b4`, merged in `3106ba20`, or later. The failure was in the replay harness only; no measurement or tracked record was affected.
 
 ## Limits
 
