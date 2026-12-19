@@ -107,6 +107,10 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu \
     taskset -c 0 $TMPDIR/pair-blind-venv/bin/python study/pair_response/run_fixture.py
 ```
 
+> **Editorial note.** This runner writes `results/raw.json` in place and replaces the tracked
+> record. To compare against the record without touching it, use `study/replay.py --engine`
+> (see [PROVENANCE.md](../PROVENANCE.md#replay)), which runs in a temporary copy.
+
 Prints the gates, the four eaten fractions, D, N, the verdict and the
 half-gap bound; writes `results/raw.json`; exit 0 when all gates pass.
 

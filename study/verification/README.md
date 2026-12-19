@@ -8,7 +8,11 @@ The [independent checker](../triple_law/verify_tiles.py) counted all eight bins 
 
 The response is the share of initial food eaten with sensing on minus the share with it off, within each layout. The absolute difference between the two responses was 0.00009116484409571121 in fraction units, above the precommitted 0.000000000001 threshold. The largest change in response under translation was about 3.47 × 10⁻¹⁸. This observed drift is not a rigorous upper bound on all numerical error.
 
-**Correction to the original engine report:** the first pair and the second pair are different layouts. The second gap is smaller, but comparing the two cannot establish that matching triples caused a reduction in the gap.
+**Correction to the original engine report:** the pair fixture and the triple fixture use different layouts. The triple gap is smaller, but comparing the two cannot establish that matching triples caused a reduction in the gap. The [triple report](../triple_response/REPORT.md) now carries an inline note to this effect.
+
+## Marked-L: a second triple-matched pair
+
+The [marked-L study](../marked_l/REPORT.md) built a different pair (q=19, p=3) that matches every triple histogram, the marked-L count (70 vs 70) and the horizontal, vertical and square four-cell histograms. Its gap was −8.066e-05 of initial food (−0.008066 pp), so equal L counts did not give equal responses. `verify_tiles.py` confirmed the primary pair: 524,288 triple bins, 0 mismatches, no congruences. This pair is not the X, Y pair above.
 
 ## Cross-checks after the run
 
@@ -24,6 +28,6 @@ python3 -B -c 'import json,subprocess,sys; z=json.load(open("triple_response/res
 
 At `8270ea0b` the original search and all 16 checks reproduced, but the code chose between two tied classes by autocorrelation instead of comparing the bit strings as the [protocol](../triple_law/PROTOCOL.md) required. Counting cyclic differences of occupied positions independently across 65,536 antiperiodic rings confirmed 16,384 ordered pairs at the largest gap. The original pair was at index 256, not 0. Both examples are valid. The selected example is now the first one in the required order.
 
-I ran the test file from `9d6742ff` against both versions in separate clean copies. Only the selection check failed before the repair (21 passed, 1 failed). After it, **all 22 checks passed**, as counted in both stdout and the [saved results](../triple_law/evidence_tests.json). See the [before/after record](tie_break_replay.json). The search reproduced the saved data apart from CPU timings, and the standalone checker reproduced the [two-row result](../triple_law/evidence_verifier_2x32.json).
+The test file from `9d6742ff` was run against both versions in separate clean copies. Only the selection check failed before the repair (21 passed, 1 failed). After it, **all 22 checks passed**, as counted in both stdout and the [saved results](../triple_law/evidence_tests.json). See the [before/after record](tie_break_replay.json). The search reproduced the saved data apart from CPU timings, and the standalone checker reproduced the [two-row result](../triple_law/evidence_verifier_2x32.json).
 
 An independent count of all eight bins at every offset pair found zero mismatches on the ring and both lifts. The horizontal `0111` counts were 1 versus 3, 2 versus 6 and 4 versus 12 respectively. These are **not** the simulator layouts. The tie-break affects neither the simulator nor its measurements.

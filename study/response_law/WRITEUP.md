@@ -32,6 +32,14 @@ state at every swept size:
   determine R for every ring size (sufficiency by construction). The response
   provably needs order 4: witnesses below share ALL width-3 statistics yet differ in R.
 
+> **Scope correction (editorial, added after publication).** "All width-3 statistics",
+> "all triples" and "all pair statistics" in this writeup mean the counts of *consecutive*
+> windows on the ring (pairs at distance 1, triples of three adjacent cells). Read "needs
+> order 4" as "needs width 4 within consecutive-window families". The witnesses are not
+> equal on arbitrary-offset statistics: `11110110` vs `11101110` differ on 45 of the 64
+> offset pairs (a,b) of the triple histogram (x_i, x_{i+a}, x_{i+b}). The arbitrary-offset
+> result is the separate [triple_law](../triple_law/WRITEUP.md) study.
+
 ## Stages (grouping all 2^n states by feature vector; spread = max R - min R in class)
 
 Any deterministic predictor seeing only the features is constant on a class, so the
@@ -47,13 +55,16 @@ Max spreads measured:
 **Stage 1 (pairs = all directed cyclic pair statistics, sums over positions).**
 Pairs determine R through n=5 and fail from n=6. First witness: `110110` vs
 `111010` (n=6), identical pair features, R = 0 vs 1. At n=8 there are 18 pair
-classes, 3 collision classes, 940 collision pairs; at n=16, 56,768 of 65,536 states
+classes, 3 collision classes, 940 collision pairs [editorial: unordered pairs of states inside
+collision classes, including pairs with equal R; this is `stages.*.collision_pairs` in
+`evidence.json`]; at n=16, 56,768 of 65,536 states
 (87%) sit in a collision class, worst spread 3: `1111111110101010` (1-runs
 {9,1,1,1}, R=1) vs `1110111011101110` (1-runs {3,3,3,3}, R=4). Any pair-based
 predictor misses one of these by >= 3/2.
 
 **Motif selection (measured, from the stage-1 failure mass at n=8).** Of the 416
-stage-1 collision pairs, separation counts by width-3 motif: `111` 384, `011` 384,
+stage-1 collision pairs [editorial: the 416 of those 940 pairs with R(A) ≠ R(B), the
+definition in PROTOCOL.md; each motif count below is how many of the 416 it separates], separation counts by width-3 motif: `111` 384, `011` 384,
 `110` 384, `010` 384, `000`/`100`/`001`/`101` 128 each. Pre-registered tie-break
 (more ones) selects the interpretable **`111` pile-up count**. This is a greedy
 choice from failures, not a claim that `111` is uniquely natural.

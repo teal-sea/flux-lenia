@@ -7,6 +7,11 @@ witness and its evidence remain readable via `git show 8270ea0b:study/triple_law
 
 ## Result (T1, strong target: met)
 
+> **Editorial note (added after publication).** The precommitted rule selects the smallest
+> |G|, which is the 1x32 ring (1D witness, `0111` counts 1 vs 3). The 2x32 tile below is
+> one of its 2D lifts, shown as the 2D representative; the 4x32 lift gives 4 vs 12. All three
+> were checked. None of them is a simulator layout.
+
 Two binary tiles on the 2 x 32 torus (dimensions divide 128):
 
     X = 00000000101011001111111101010011      Y = 00000100010000101111101110111101
