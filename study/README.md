@@ -1,6 +1,6 @@
 # What predicts a change in feeding?
 
-This directory holds five linked studies. Each asks whether a summary of a starting layout can predict how much turning on food sensing changes one OSCILLIS step of feeding. Three run the simulator on constructed pairs of layouts; two are exact toy models.
+This directory holds six linked studies. Each asks whether a summary of a starting layout can predict how much turning on food sensing changes one OSCILLIS step of feeding. Four run the simulator on constructed pairs of layouts; two are exact toy models.
 
 In the simulator studies, R is the response of one layout: the share of the starting food eaten in one step with food sensing on, minus the share eaten with it off. A gap is the difference in R between the two layouts of a pair. Gaps are in percentage points (pp) of starting food, so 0.01 pp is 1e-4 as a fraction.
 
@@ -9,10 +9,32 @@ In the simulator studies, R is the response of one layout: the share of the star
 1. **Matching every pair or every triple does not fix the response.** Two layouts matched on every three-cell pattern at every spacing and orientation still responded differently to sensing (gap 0.00912 percentage points). [Triple report](triple_response/REPORT.md).
 2. **A four-cell L shape was a guess, and the guess failed.** A rule fitted to that one pair (+0.0018233 pp per extra L) predicted zero gap for a new pair with equal L counts (70 vs 70). The observed gap was −0.008066 pp. On a four-pair panel the fitted rule had a mean absolute error of 0.006551 pp, worse than predicting zero (0.004728 pp), and got 2 of 4 signs right. [Marked-L report](marked_l/REPORT.md).
 3. **In exact toy models the answer depends on the statistic.** On a binary ring with consecutive windows, width 4 is needed. With arbitrary offsets, equal triples at every offset still allow different `0111` counts.
+4. **A frozen starting-state flow forecast predicted the gap on 12 new artificial pairs.** It beat both baselines and got 11 of 12 signs right. It does not identify a feeding threshold. Details below and in the [threshold-flow report](threshold_flow/REPORT.md).
+
+## Threshold-flow forecast (12 new pairs)
+
+What was tested. A frozen rule picked 12 new pairs of 16x16 tiles (Q⊗P vs Q⊗rot180 P), each pair matched on every triple at every offset, none congruent to each other or to any earlier layout. For each layout the forecast ran two engine flow evaluations on the starting state only, one with the sensor on and one with it off, stopping before any transport or feeding step. It weighed where each displacement sends mass by a fixed marginal-feeding map and predicted the gap as R̂_Y − R̂_X. The 12 forecasts were committed in `44ee794b` before any outcome, including the sensor-off arms, was computed. The outcomes were then measured once from that commit (`986ab4da`).
+
+What passed. Errors are mean absolute errors over the 12 gaps, in percentage points of starting food (fraction × 100):
+
+| Predictor of the gap | MAE (pp) | MAE (fraction) |
+| --- | ---: | ---: |
+| Flow forecast | 0.000575 | 5.75e-06 |
+| Zero gap | 0.002694 | 2.69e-05 |
+| Equal feeding with sensor on, −(Y_off − X_off) | 0.002022 | 2.02e-05 |
+
+The rule required beating each baseline by more than M = 1e-12; both margins held, and all gates held. Signs: 11 of 12 right. The miss is q49 p14474 (gap −9.75e-06, forecast +3.63e-06). The equal-feeding baseline uses sensor-off measurements the forecast never saw; its error is exactly the sensor-on difference |Y_on − X_on|.
+
+What it does not show.
+- **No threshold is identified.** Every site holds one of two fixed states, so the marginal-feeding weight takes only two values. The forecast then equals one constant, shared by all 24 layouts, times the change in mass the sensor moves onto the dense, low-food sites. The shape of the feeding curve near its threshold enters only through that constant. Any curve with the same two-point weights gives the same forecast. The test shows that this mass shift tracks the gap here; it does not show that a threshold mechanism drives it. See the [independent derivation](threshold_flow/independent/README.md#limitation-of-the-pullback-estimator-in-binary-worlds-derivation).
+- One step, one species, gain 10 vs 0, zero light, artificial periodic tiles from one construction family. Nothing here covers naturally reached states, longer runs or other species.
+- The forecast is not cheap geometry. It uses the engine's fixed brain and sensor weights.
+
+Chronology and record issues are listed, without changing any frozen file, in [threshold_flow/NOTES.md](threshold_flow/NOTES.md). In short: the protocol registered "no reruns", but the report also describes a separate replay of the measurement in a detached worktree; the reported noise rounds to 6.94e-18, not 6.9e-18; and one sentence in the report's limits claims more mechanism than the test shows.
 
 ## Two example simulator pairs
 
-These are two of the seven simulator pairs (one pair fixture, one triple fixture, five marked-L). They are different, separately constructed pairs. Both match every triple histogram on a 16x16 tile; neither is a sample of ordinary simulation states.
+These are two of the seven earlier simulator pairs (one pair fixture, one triple fixture, five marked-L; the 12 threshold-flow pairs are separate). They are different, separately constructed pairs. Both match every triple histogram on a 16x16 tile; neither is a sample of ordinary simulation states.
 
 | Pair | Source | Marked L per tile | Response gap R(Y) − R(X) |
 | --- | --- | ---: | ---: |
@@ -64,6 +86,7 @@ Commit IDs inside the study files are source revisions from the private working 
 | [OSCILLIS: marked-L prediction (negative)](marked_l/REPORT.md) | [Protocol](marked_l/PROTOCOL.md), [frozen inputs](marked_l/frozen/selection.json), [runner](marked_l/run_fixture.py), [tests](marked_l/test_marked_l.py), [raw measurements](marked_l/results/raw.json) | `9547b0d2` (precommit), `4859bde3` (results) |
 | [Exact model: all offsets](triple_law/WRITEUP.md) | [Protocol](triple_law/PROTOCOL.md), [checker](triple_law/verify_tiles.py), [search](triple_law/search.py), [results](triple_law/evidence_search.json), [tests](triple_law/test_triple_law.py), [tie-break replay](verification/tie_break_replay.json) | `8270ea0b`, then `9d6742ff` (corrected example, same result) |
 | [OSCILLIS: every pair matched](pair_response/REPORT.md) | [Protocol](pair_response/PROTOCOL.md), [runner](pair_response/run_fixture.py), [raw measurements](pair_response/results/raw.json) | `9c8b758e` |
+| [OSCILLIS: threshold-flow forecast, 12 pairs (pass, limited)](threshold_flow/REPORT.md) | [Protocol](threshold_flow/PROTOCOL.md), [runner](threshold_flow/run_fixture.py), [tests](threshold_flow/test_threshold_flow.py), [frozen predictions](threshold_flow/frozen/predictions.json), [raw measurements](threshold_flow/results/raw.json), [independent geometry check and scorer](threshold_flow/independent/README.md), [notes](threshold_flow/NOTES.md) | `6ce81f71` (protocol), `44ee794b` (predictions), `986ab4da` (results) |
 | [Simplified ring: consecutive windows](response_law/WRITEUP.md) | [Protocol](response_law/PROTOCOL.md), [enumeration](response_law/pair_response_law.py), [tests](response_law/test_pair_response_law.py), [counts](response_law/evidence.json) | `04dcd7a2` |
 
 ### Scope of the two exact models
@@ -82,6 +105,10 @@ python3 study/replay.py --engine   # all groups, including engine (needs jax and
 
 `python3 study/replay.py engine` runs only the engine group in a temporary copy: the pair and triple fixtures, then the marked_l tests, `run_fixture.py --check` and the marked_l fixture. A clean one-core command, the check order, what is compared and the recorded passing run at `3106ba20` are in [PROVENANCE.md](PROVENANCE.md#replay). Use `replay.py` from `8503f0b4` or later; the earlier script could not show regeneration ([history](PROVENANCE.md#replay-history)).
 
+`replay.py` does not cover the threshold-flow study. Its own replay command (from a clean detached checkout of `44ee794b`) is in [its report](threshold_flow/REPORT.md#replay), and the independent geometry check and scorer commands are in [independent/README.md](threshold_flow/independent/README.md).
+
 ## Next question
 
-Can a starting-state estimate of how sensing redirects mass toward food near the feeding threshold predict the gap on new geometries? This is untested. A test would freeze the estimate from geometry alone, then score it on unseen pairs against predicting zero, as the marked-L study did.
+The earlier question was whether a starting-state estimate of how sensing redirects mass toward food near the feeding threshold could predict the gap on new geometries. On 12 artificial two-state pairs it did, for one step. Because those layouts have only two densities, the test cannot tell a threshold-shaped feeding weight from any other weight with the same two values.
+
+Next test (proposed, not run): use states the simulator reaches on its own, where density varies continuously across the feeding threshold. Freeze two forecasts before any outcome: this threshold-weighted flow forecast and a simpler food-only flow forecast that weighs destinations by food alone. Score both against zero and equal feeding. Only if the threshold-weighted forecast clearly beats the food-only one does the threshold earn a role.
