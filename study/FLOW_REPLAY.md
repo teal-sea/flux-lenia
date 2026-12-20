@@ -11,10 +11,18 @@ replay needs neither and reruns no simulation history.
 
 ## Result and limits
 
-A forecast computed from the starting state alone, before any transport or feeding step, was
-asked to predict how much turning on food sensing changes one step of OSCILLIS feeding. For
-each pair it predicted the gap in that response between the two states of the pair. The
-forecasts were frozen before any outcome was measured.
+How much does switching on food sensing change what OSCILLIS eats in the next step?
+The forecast uses the movement the simulator predicts from a snapshot with sensing on and
+off. It weights where that movement would take mass by how much extra food the mass could
+consume there. The studies froze these forecasts before measuring either feeding outcome.
+
+For a state X, its response is `R(X) = X_on − X_off`, where each term is the fraction of
+starting food eaten in one step. The target for a pair is `R(Y) − R(X)`. A positive gap means
+the change is more favorable for Y, even if both states eat less with sensing on.
+**No gap** predicts zero. **Equal feeding** (also called **equal-on**) assumes the two states
+eat the same fraction with sensing on, so it predicts `−(Y_off − X_off)`. That baseline uses
+the measured sensor-off outcomes; the flow forecast does not. MAE is the mean absolute
+difference between the prediction and the observed gap.
 
 | Study | Pairs | Forecast error (MAE, pp) | Registered baselines (MAE, pp) | Signs right |
 | --- | ---: | ---: | --- | ---: |
@@ -42,8 +50,8 @@ What this does not show:
   out the feeding threshold.
 - **Scope.** One step, one species (the OSCILLIS seed 442 configuration), food-sensing gain
   10 against 0, zero light. The 15 reached pairs come from three earlier experiments with
-  five seeds each; pairs share a seed and are not matched to each other. Every reached state
-  was stepped in the seed 442 world, not in the world it grew in.
+  five seeds each. The two states in each pair share a seed but are not matched on spatial
+  patterns. All 30 use the same seed 442 configuration for the one-step comparison.
 - The forecast is not a cheap statistic. It runs the engine's fixed brain and sensor weights
   twice per state.
 
@@ -134,10 +142,10 @@ runner's inputs committed, so the study's own forecast and outcome are absent:
    frozen-blob checks run on real Git. It must write only `results/raw.json`, matching the
    tracked record.
 
-The 30 reached-state reads that the runner makes with `git show` from local archive commits
-are served from the bundled files ([inputs](reached_flow/inputs/README.md)); every other Git
-call goes to the temporary repository. So it needs the `git` program, not this repository's
-history.
+For the 30 reached states, the replay serves the runner's `git show` requests for checkpoints,
+metadata and checksum lists from [bundled files](reached_flow/inputs/README.md). Other Git
+calls use the temporary repository. The replay needs `git` with support for `git init -b`
+(tested with Git 2.47.3), not this repository's history.
 
 Command for that verified setup, from the repository root on Linux, pinned to CPU 0:
 
@@ -156,7 +164,7 @@ on CPU with 64-bit floats and one thread.
 What it compares: every field, value and JSON type of each regenerated record, including
 forecasts, digests, eaten amounts, gates, controls and scores. Only three kinds of field are
 set aside, each after it is validated: timings (finite, non-negative numbers), the CPU
-affinity list (distinct non-negative integers), and the commit heads. The regenerated
+affinity list (nonempty, distinct non-negative integers), and the commit heads. The regenerated
 forecast's `git.head` must be the temporary repository's HEAD at freeze time and the
 measurement's `frozen_sha` its frozen commit; in the tracked records they must be the pinned
 local commits. Other Git fields such as `git.dirty`, and the backend, 64-bit setting,
@@ -168,14 +176,14 @@ mismatch; exact floats are not promised elsewhere.
 
 ### Recorded run
 
-On 20 December 2026 (UTC), after both studies were closed, the replay ran to completion once
+On 20 December 2026 (UTC), after both studies were closed, the replay ran to completion
 on Linux with `taskset -c 0`, `uv run --offline`, the pinned versions and an empty `HOME`, from
 an export of the packaged files (commit `b3a762ee`) outside
 any Git repository. It printed 25 checks, all PASS, and `OK: 0 failing check(s)`, with exit
 0 and nothing on stderr: the pinned references, `git` on PATH, 11 checks per study, and the
 inputs unchanged afterwards. In the same setup `study/test_replay_flow.py` ran 26 tests, all
-passing. An earlier wrapped attempt was stopped by SIGTERM before it reported any check and
-gave no result. This run checks the software and packaging; it is not one of the historical
+passing. An earlier wrapped attempt was stopped by SIGTERM and gave no usable result.
+This run checks the software and packaging; it is not one of the historical
 runs in [Which run is which](#which-run-is-which).
 
 Files it needs: `engine/`, `scripts/`, `outputs/species/SPECIES_001_OSCILLIS_genome.json`,
