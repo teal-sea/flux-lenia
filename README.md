@@ -43,10 +43,16 @@ summarised [below](#selection-experiments-november-2026).
 
 **Spatial response studies:** [study/README.md](study/README.md) asks
 what spatial statistics of a starting layout predict a one-step change in
-OSCILLIS feeding. Five studies, with protocols, raw records, two exact toy
-models and a replay (`python3 study/replay.py`). Matching every triple did not
+OSCILLIS feeding. Seven studies, with protocols, raw records, two exact toy
+models and two replay scripts: `study/replay.py` (use `--engine` to include the
+simulator) and `study/replay_flow.py` (the two flow forecasts). Matching every triple did not
 fix the response, and a predeclared four-cell L rule failed on new layouts
-([negative result](study/marked_l/REPORT.md)).
+([negative result](study/marked_l/REPORT.md)). A forecast frozen from the
+starting state's flow did predict the one-step change, on 12 constructed pairs
+and on 15 pairs of states the simulator reached on its own. It identifies no
+feeding threshold, every reached gap had the same sign, and it overshot every
+reached gap. Result, limits, run labels and a replay that needs no original Git
+history: [study/FLOW_REPLAY.md](study/FLOW_REPLAY.md).
 
 ## Run it
 

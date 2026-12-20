@@ -1,0 +1,48 @@
+{
+ "all_gates": true,
+ "certificate_sha256": "80f4cc8edb780443354fd969504a6011a9ef6fd829cf1dba2590d1802ddec61f",
+ "errors": [],
+ "gates": {
+  "all_states_ok": true,
+  "genome_matches_meta": true,
+  "historical_per_channel_kappa3_text": true,
+  "n_states_30": true,
+  "order_matches_closed_list": true,
+  "target_config_text": true,
+  "unique_file_sha256": true,
+  "unique_state_sha256": true
+ },
+ "same_across_commits": {
+  "engine/neural_field.py": true,
+  "engine/nutrient.py": false,
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": true,
+  "scripts/food_selection.py": false
+ },
+ "support_summary": {
+  "corr_threshold_food": {
+   "max": 0.5427316215562188,
+   "median": 0.10379143547880755,
+   "min": -0.29575973791731164
+  },
+  "food_cv_under_body": {
+   "max": 0.3424461276942591,
+   "median": 0.11938002884042578,
+   "min": 0.029668243621655967
+  },
+  "mass_frac_above_theta": {
+   "max": 0.9605273215453615,
+   "median": 0.8169823278739599,
+   "min": 0.6966256474276117
+  },
+  "mass_frac_below_theta": {
+   "max": 0.3033743525723885,
+   "median": 0.18301767212604012,
+   "min": 0.03947267845463848
+  },
+  "mass_frac_near_theta_band": {
+   "max": 0.5220002189103814,
+   "median": 0.3314237662758057,
+   "min": 0.0548743387475084
+  }
+ }
+}

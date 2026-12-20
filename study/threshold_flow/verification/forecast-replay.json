@@ -1,0 +1,39 @@
+{
+  "guarded_recomputation": true,
+  "forecast_rows_match": 12,
+  "input_and_flow_records_match": 24,
+  "blocked": [
+    "nf.reintegrate",
+    "nf.step",
+    "nf.rollout",
+    "nu.react",
+    "nu.react_stats",
+    "nu.diffuse",
+    "nu._step_core",
+    "nu.step",
+    "nu.rollout",
+    "nu.rollout_logged"
+  ],
+  "peak_KiB": 346716,
+  "provenance": {
+    "affinity": [
+      0
+    ],
+    "backend": "cpu",
+    "devices": [
+      "cpu:0"
+    ],
+    "env": {
+      "JAX_PLATFORMS": "cpu",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "XLA_FLAGS": null
+    },
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "numpy": "2.5.5",
+    "python": "3.14.10",
+    "x64": true
+  },
+  "new_outcomes": 0
+}

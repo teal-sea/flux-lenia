@@ -1,0 +1,32 @@
+sha256 predictions: 3431b95d255c99447c99f6ff3499e5a14b8bf1e55c35a34291bb6064b29aa9fd
+sha256 raw:         b13a2065e1123dbd17f1b551940a70ba4701193995ee6f9bc9492f2fa4146045
+{
+ "n": 12,
+ "threshold": 1e-12,
+ "threshold_source": "20*noise",
+ "mae": {
+  "forecast": 5.752260601939875e-06,
+  "zero": 2.693652559024202e-05,
+  "equal_on": 2.021562221642068e-05
+ },
+ "beats_zero": true,
+ "beats_equal_on": true,
+ "sign_agree": 11,
+ "sign_reversals": 1,
+ "zero_signs": 0,
+ "equal_on_error_identity_max_dev": 0.0,
+ "predictive_success_conditional_on_external_controls": true
+}
+q=148 p=50712 g=-5.786036e-05 forecast=-4.359031e-05 equal_on=-1.923155e-05 D_on=-3.862881e-05
+q=157 p=30811 g=-2.668966e-05 forecast=-2.119820e-05 equal_on=-1.477774e-05 D_on=-1.191192e-05
+q= 35 p=25908 g=-1.629544e-05 forecast=-8.482310e-06 equal_on=-9.308084e-06 D_on=-6.987352e-06
+q=131 p= 4269 g=+1.100058e-05 forecast=+6.926275e-06 equal_on=-2.408063e-05 D_on=+3.508121e-05
+q=188 p=34059 g=-4.700648e-05 forecast=-4.097843e-05 equal_on=-3.080610e-05 D_on=-1.620038e-05
+q=103 p=42346 g=-3.216492e-06 forecast=-4.251375e-06 equal_on=-2.253356e-05 D_on=+1.931707e-05
+q= 49 p=14474 g=-9.752112e-06 forecast=+3.629540e-06 equal_on=-2.223598e-05 D_on=+1.248386e-05
+q=185 p= 2551 g=+4.616888e-05 forecast=+5.010088e-05 equal_on=-4.375605e-06 D_on=+5.054449e-05
+q=151 p=61476 g=-3.118075e-05 forecast=-3.187081e-05 equal_on=-3.221656e-05 D_on=+1.035811e-06
+q= 22 p=40470 g=+4.674945e-05 forecast=+4.710387e-05 equal_on=+3.944743e-05 D_on=+7.302022e-06
+q= 61 p=60633 g=-1.368338e-05 forecast=-1.378508e-05 equal_on=+2.006952e-05 D_on=-3.375290e-05
+q= 38 p=29101 g=-1.363472e-05 forecast=-1.779279e-06 equal_on=-4.293091e-06 D_on=-9.341634e-06
+NOTE: scores only; engine gates / external controls are not assessed here.
