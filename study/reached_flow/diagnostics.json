@@ -1,0 +1,406 @@
+{
+ "history_definition": {
+  "density": "archive 288df9ec, X normal_off (gain 0), Y normal_on (gain 10), threshold 0.3 in both; separate arms from the same spawn",
+  "pulse": "archive da3a140e, X never (gain 0), Y always (gain 10); separate arms from the same spawn; the fork at step 1000 belongs to the unused pulse arm, so X and Y share no steps after spawn",
+  "reversal": "archive 39e9cbdc, X control, Y switch; one run forked at step 150000 (gain order 0 then 10), so X and Y share steps 0..150000"
+ },
+ "inputs_sha256": {
+  "frozen/predictions.json": "28e93530414cf2c80e58eb969bff3afb51dd978163657d2513df8a44b5adb4cf",
+  "results/raw.json": "6cbec5f9eda49eed33516c2c51099d57356166c8e855d68c274dcef2a752250e"
+ },
+ "pair_summary": {
+  "const_mean_g": 0.0205508,
+  "const_mean_mae": 0.00362782,
+  "const_median_g": 0.021584,
+  "const_median_mae": 0.00321254,
+  "n_pairs": 15,
+  "overshoot_mean": 0.00172444,
+  "overshoot_min_max": [
+   0.000644889,
+   0.00362618
+  ],
+  "overshoot_pairs": 15,
+  "pearson_forecast_g": 0.988866,
+  "ratio_min_max": [
+   1.02998,
+   1.21664
+  ],
+  "spearman_forecast_g": 0.978571,
+  "threshold_closer_than_median_const": 8,
+  "threshold_mae": 0.00172444
+ },
+ "pairs": [
+  {
+   "g": 0.0221382,
+   "group": "reversal",
+   "median_const_err": 0.000554261,
+   "overshoot": 0.00135355,
+   "ratio_forecast_over_g": 1.06114,
+   "seed": 51,
+   "threshold": 0.0234918,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.00135355
+  },
+  {
+   "g": 0.021584,
+   "group": "reversal",
+   "median_const_err": 0.0,
+   "overshoot": 0.00143583,
+   "ratio_forecast_over_g": 1.06652,
+   "seed": 52,
+   "threshold": 0.0230198,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.00143583
+  },
+  {
+   "g": 0.0211799,
+   "group": "reversal",
+   "median_const_err": 0.000404105,
+   "overshoot": 0.00155357,
+   "ratio_forecast_over_g": 1.07335,
+   "seed": 53,
+   "threshold": 0.0227334,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.00155357
+  },
+  {
+   "g": 0.0151008,
+   "group": "reversal",
+   "median_const_err": 0.00648322,
+   "overshoot": 0.000958193,
+   "ratio_forecast_over_g": 1.06345,
+   "seed": 54,
+   "threshold": 0.0160589,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.000958193
+  },
+  {
+   "g": 0.021511,
+   "group": "reversal",
+   "median_const_err": 7.29985e-05,
+   "overshoot": 0.000644889,
+   "ratio_forecast_over_g": 1.02998,
+   "seed": 55,
+   "threshold": 0.0221559,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.000644889
+  },
+  {
+   "g": 0.01327,
+   "group": "pulse",
+   "median_const_err": 0.00831401,
+   "overshoot": 0.00118143,
+   "ratio_forecast_over_g": 1.08903,
+   "seed": 56,
+   "threshold": 0.0144514,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.00118143
+  },
+  {
+   "g": 0.0249634,
+   "group": "pulse",
+   "median_const_err": 0.00337943,
+   "overshoot": 0.00172116,
+   "ratio_forecast_over_g": 1.06895,
+   "seed": 57,
+   "threshold": 0.0266846,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.00172116
+  },
+  {
+   "g": 0.0167384,
+   "group": "pulse",
+   "median_const_err": 0.00484554,
+   "overshoot": 0.00362618,
+   "ratio_forecast_over_g": 1.21664,
+   "seed": 58,
+   "threshold": 0.0203646,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.00362618
+  },
+  {
+   "g": 0.0235241,
+   "group": "pulse",
+   "median_const_err": 0.00194012,
+   "overshoot": 0.00197957,
+   "ratio_forecast_over_g": 1.08415,
+   "seed": 59,
+   "threshold": 0.0255037,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.00197957
+  },
+  {
+   "g": 0.0239393,
+   "group": "pulse",
+   "median_const_err": 0.00235531,
+   "overshoot": 0.001426,
+   "ratio_forecast_over_g": 1.05957,
+   "seed": 60,
+   "threshold": 0.0253653,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.001426
+  },
+  {
+   "g": 0.0215597,
+   "group": "density",
+   "median_const_err": 2.43081e-05,
+   "overshoot": 0.00194514,
+   "ratio_forecast_over_g": 1.09022,
+   "seed": 61,
+   "threshold": 0.0235048,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.00194514
+  },
+  {
+   "g": 0.0247038,
+   "group": "density",
+   "median_const_err": 0.00311984,
+   "overshoot": 0.00204663,
+   "ratio_forecast_over_g": 1.08285,
+   "seed": 62,
+   "threshold": 0.0267504,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.00204663
+  },
+  {
+   "g": 0.0251757,
+   "group": "density",
+   "median_const_err": 0.00359173,
+   "overshoot": 0.00246942,
+   "ratio_forecast_over_g": 1.09809,
+   "seed": 63,
+   "threshold": 0.0276451,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.00246942
+  },
+  {
+   "g": 0.0229888,
+   "group": "density",
+   "median_const_err": 0.00140481,
+   "overshoot": 0.0015657,
+   "ratio_forecast_over_g": 1.06811,
+   "seed": 64,
+   "threshold": 0.0245545,
+   "threshold_closer_than_median_const": false,
+   "threshold_err": 0.0015657
+  },
+  {
+   "g": 0.00988555,
+   "group": "density",
+   "median_const_err": 0.0116984,
+   "overshoot": 0.00195933,
+   "ratio_forecast_over_g": 1.1982,
+   "seed": 65,
+   "threshold": 0.0118449,
+   "threshold_closer_than_median_const": true,
+   "threshold_err": 0.00195933
+  }
+ ],
+ "schema": "reached-flow-diagnostics/1",
+ "status": "post hoc, descriptive; same data as the report; no new outcomes; constants and cell medians use outcomes and are not registered baselines",
+ "units": {
+  "R_definition": "R = (food eaten in one step with sensing on minus with sensing off) / food present at the checkpoint",
+  "example_51X": {
+   "R_pp": -0.0214487,
+   "eaten_off": 1.488005396662835,
+   "eaten_on": 1.4300264139204253,
+   "food_total": 270.31485321857235
+  },
+  "pp": "percentage points of checkpoint food; 0.01 pp = 1e-4 as a fraction"
+ },
+ "within_history": {
+  "cell_median_leave_one_out_mae": 0.0026387,
+  "cell_median_mae": 0.00187726,
+  "cells": [
+   {
+    "cell_median_R": -0.0188823,
+    "cell_median_leave_one_out_mae": 0.00254161,
+    "cell_median_mae": 0.00189577,
+    "group": "reversal",
+    "observed_sd": 0.00246533,
+    "ordering": {
+     "concordant": 9,
+     "discordant": 1,
+     "pairs": 10,
+     "ties_observed": 0,
+     "ties_predicted": 0
+    },
+    "pearson": 0.993164,
+    "seeds": [
+     51,
+     52,
+     53,
+     54,
+     55
+    ],
+    "side": "X",
+    "spearman": 0.9,
+    "threshold_level_mae": 0.00117589
+   },
+   {
+    "cell_median_R": 0.000713167,
+    "cell_median_leave_one_out_mae": 0.00139307,
+    "cell_median_mae": 0.000816066,
+    "group": "reversal",
+    "observed_sd": 0.000993864,
+    "ordering": {
+     "concordant": 10,
+     "discordant": 0,
+     "pairs": 10,
+     "ties_observed": 0,
+     "ties_predicted": 0
+    },
+    "pearson": 0.999999,
+    "seeds": [
+     51,
+     52,
+     53,
+     54,
+     55
+    ],
+    "side": "Y",
+    "spearman": 1.0,
+    "threshold_level_mae": 1.33103e-05
+   },
+   {
+    "cell_median_R": -0.0202862,
+    "cell_median_leave_one_out_mae": 0.00606431,
+    "cell_median_mae": 0.00373174,
+    "group": "pulse",
+    "observed_sd": 0.00433835,
+    "ordering": {
+     "concordant": 9,
+     "discordant": 1,
+     "pairs": 10,
+     "ties_observed": 0,
+     "ties_predicted": 0
+    },
+    "pearson": 0.991518,
+    "seeds": [
+     56,
+     57,
+     58,
+     59,
+     60
+    ],
+    "side": "X",
+    "spearman": 0.9,
+    "threshold_level_mae": 0.00149399
+   },
+   {
+    "cell_median_R": 0.00294169,
+    "cell_median_leave_one_out_mae": 0.00146413,
+    "cell_median_mae": 0.0011166,
+    "group": "pulse",
+    "observed_sd": 0.00142381,
+    "ordering": {
+     "concordant": 10,
+     "discordant": 0,
+     "pairs": 10,
+     "ties_observed": 0,
+     "ties_predicted": 0
+    },
+    "pearson": 0.996743,
+    "seeds": [
+     56,
+     57,
+     58,
+     59,
+     60
+    ],
+    "side": "Y",
+    "spearman": 1.0,
+    "threshold_level_mae": 0.000512865
+   },
+   {
+    "cell_median_R": -0.0215333,
+    "cell_median_leave_one_out_mae": 0.00334936,
+    "cell_median_mae": 0.00300012,
+    "group": "density",
+    "observed_sd": 0.0050799,
+    "ordering": {
+     "concordant": 10,
+     "discordant": 0,
+     "pairs": 10,
+     "ties_observed": 0,
+     "ties_predicted": 0
+    },
+    "pearson": 0.99996,
+    "seeds": [
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "side": "X",
+    "spearman": 1.0,
+    "threshold_level_mae": 0.0013636
+   },
+   {
+    "cell_median_R": 0.00137283,
+    "cell_median_leave_one_out_mae": 0.00101973,
+    "cell_median_mae": 0.000703262,
+    "group": "density",
+    "observed_sd": 0.000857967,
+    "ordering": {
+     "concordant": 9,
+     "discordant": 1,
+     "pairs": 10,
+     "ties_observed": 0,
+     "ties_predicted": 0
+    },
+    "pearson": 0.966833,
+    "seeds": [
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "side": "Y",
+    "spearman": 0.9,
+    "threshold_level_mae": 0.000633646
+   }
+  ],
+  "centered_pearson_pooled": 0.992482,
+  "levels_n": 30,
+  "ordering_total": {
+   "concordant": 57,
+   "discordant": 3,
+   "pairs": 60,
+   "ties_observed": 0,
+   "ties_predicted": 0
+  },
+  "states_threshold_closer_than_cell_median": 17,
+  "threshold_level_mae": 0.00086555
+ },
+ "within_side": {
+  "X": {
+   "n": 15,
+   "observed_min_max": [
+    -0.022818,
+    -0.00903654
+   ],
+   "pearson": 0.994047,
+   "predicted_min_max": [
+    -0.0241413,
+    -0.0105478
+   ],
+   "spearman": 0.992857
+  },
+  "Y": {
+   "n": 15,
+   "observed_min_max": [
+    0.000180484,
+    0.00440762
+   ],
+   "pearson": 0.977016,
+   "predicted_min_max": [
+    0.000130527,
+    0.00514578
+   ],
+   "spearman": 0.985714
+  }
+ }
+}

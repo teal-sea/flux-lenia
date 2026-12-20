@@ -10,7 +10,9 @@ In the simulator studies, R is the response of one layout: the share of the star
 2. **A four-cell L shape was a guess, and the guess failed.** A rule fitted to that one pair (+0.0018233 pp per extra L) predicted zero gap for a new pair with equal L counts (70 vs 70). The observed gap was −0.008066 pp. On a four-pair panel the fitted rule had a mean absolute error of 0.006551 pp, worse than predicting zero (0.004728 pp), and got 2 of 4 signs right. [Marked-L report](marked_l/REPORT.md).
 3. **In exact toy models the answer depends on the statistic.** On a binary ring with consecutive windows, width 4 is needed. With arbitrary offsets, equal triples at every offset still allow different `0111` counts.
 4. **A frozen starting-state flow forecast predicted the gap on 12 new artificial pairs.** It beat both baselines and got 11 of 12 signs right. It does not identify a feeding threshold. Details below and in the [threshold-flow report](threshold_flow/REPORT.md).
-5. **The same frozen forecast transferred to 30 states the simulator reached on its own (15 same-seed pairs, one step).** Mean absolute error 0.001724 pp vs 0.020551 pp for zero and 0.076899 pp for equal feeding with sensing on; 15 of 15 signs, but every gap was positive, so signs are easy. Food-only and smooth weights got every sign wrong. It overshoots every gap. It does not show that the threshold itself matters. [Reached-flow report](reached_flow/REPORT.md).
+5. **The same forecast worked on 30 states the simulator reached on its own.** Across 15 same-seed pairs, it cut the average absolute error in the one-step gap by 91.6% compared with predicting no change (0.001724 vs 0.020551 pp). It beat all four preselected alternatives on every pair. But it overestimated every gap, and every gap was positive, so any positive guess would have got all the signs right. [Original report](reached_flow/REPORT.md) and [independent verification](reached_flow/verification/README.md).
+
+**Was the forecast just picking up the sensing history?** Among seeds that followed the same sensing schedule in the same experiment, the forecast correctly ranked the responses in 57 of 60 comparisons. These comparisons overlap and reuse the original data. The [history check and corrections](reached_flow/NOTES.md) also explain why the best constant for absolute error is the median, why the smooth comparison already depends on density, and why this test does not identify a unique threshold mechanism.
 
 ## Threshold-flow forecast (12 new pairs)
 
@@ -28,7 +30,7 @@ The rule required beating each baseline by more than M = 1e-12; both margins hel
 
 What it does not show.
 - **No threshold is identified.** Every site holds one of two fixed states, so the marginal-feeding weight takes only two values. The forecast then equals one constant, shared by all 24 layouts, times the change in mass the sensor moves onto the dense, low-food sites. The shape of the feeding curve near its threshold enters only through that constant. Any curve with the same two-point weights gives the same forecast. The test shows that this mass shift tracks the gap here; it does not show that a threshold mechanism drives it. See the [independent derivation](threshold_flow/independent/README.md#limitation-of-the-pullback-estimator-in-binary-worlds-derivation).
-- One step, one species, gain 10 vs 0, zero light, artificial periodic tiles from one construction family. Nothing here covers naturally reached states, longer runs or other species.
+- The 12-pair test covers one step, one species, gain 10 vs 0, zero light and artificial periodic tiles from one construction family. The [separate transfer test](reached_flow/NOTES.md) covers naturally reached states, still only for one step and one species.
 - The forecast is not cheap geometry. It uses the engine's fixed brain and sensor weights.
 
 Chronology and record issues are listed, without changing any frozen file, in [threshold_flow/NOTES.md](threshold_flow/NOTES.md). In short: the protocol registered "no reruns", but the report also describes a separate replay of the measurement in a detached worktree; the reported noise rounds to 6.94e-18, not 6.9e-18; and one sentence in the report's limits claims more mechanism than the test shows.
@@ -79,7 +81,7 @@ See [verification and interpretation](verification/README.md), [independent tile
 
 ## Evidence index
 
-Commit IDs inside the study files are source revisions from the private working history. [PROVENANCE.md](PROVENANCE.md) maps each one to its public commit and lists the privacy delta and later editorial corrections. Notes marked "editorial" inside reports were added after the results and do not change any measurement.
+[PROVENANCE.md](PROVENANCE.md) maps the original five studies' private source revisions to their public commits and lists the privacy changes and editorial corrections. The two flow studies are local follow-ups, outside that mapping. Notes and corrections do not change the original measurements.
 
 | Study | Code and evidence | Result commits |
 | --- | --- | --- |
@@ -88,7 +90,7 @@ Commit IDs inside the study files are source revisions from the private working 
 | [Exact model: all offsets](triple_law/WRITEUP.md) | [Protocol](triple_law/PROTOCOL.md), [checker](triple_law/verify_tiles.py), [search](triple_law/search.py), [results](triple_law/evidence_search.json), [tests](triple_law/test_triple_law.py), [tie-break replay](verification/tie_break_replay.json) | `8270ea0b`, then `9d6742ff` (corrected example, same result) |
 | [OSCILLIS: every pair matched](pair_response/REPORT.md) | [Protocol](pair_response/PROTOCOL.md), [runner](pair_response/run_fixture.py), [raw measurements](pair_response/results/raw.json) | `9c8b758e` |
 | [OSCILLIS: threshold-flow forecast, 12 pairs (pass, limited)](threshold_flow/REPORT.md) | [Protocol](threshold_flow/PROTOCOL.md), [runner](threshold_flow/run_fixture.py), [tests](threshold_flow/test_threshold_flow.py), [frozen predictions](threshold_flow/frozen/predictions.json), [raw measurements](threshold_flow/results/raw.json), [independent geometry check and scorer](threshold_flow/independent/README.md), [notes](threshold_flow/NOTES.md) | `6ce81f71` (protocol), `44ee794b` (predictions), `986ab4da` (results) |
-| [OSCILLIS: reached-state transfer, 15 pairs (pass, limited)](reached_flow/REPORT.md) | [Protocol](reached_flow/PROTOCOL.md), [runner](reached_flow/run_reached.py), [tests](reached_flow/test_reached_flow.py), [frozen predictions](reached_flow/frozen/predictions.json), [raw measurements](reached_flow/results/raw.json) | `6a5ab401` (protocol), `d986667c` (predictions), `23237f8f` (results) |
+| [OSCILLIS: reached-state transfer, 15 pairs (pass, limited)](reached_flow/REPORT.md) | [Protocol](reached_flow/PROTOCOL.md), [runner](reached_flow/run_reached.py), [tests](reached_flow/test_reached_flow.py), [frozen predictions](reached_flow/frozen/predictions.json), [raw measurements](reached_flow/results/raw.json), [independent archive check and scorer](reached_flow/independent/README.md), [corrections and history check](reached_flow/NOTES.md), [diagnostics script](reached_flow/diagnostics.py) and [output](reached_flow/diagnostics.json) | `6a5ab401` (protocol), `d986667c` (predictions), `23237f8f` (results) |
 | [Simplified ring: consecutive windows](response_law/WRITEUP.md) | [Protocol](response_law/PROTOCOL.md), [enumeration](response_law/pair_response_law.py), [tests](response_law/test_pair_response_law.py), [counts](response_law/evidence.json) | `04dcd7a2` |
 
 ### Scope of the two exact models
@@ -107,10 +109,13 @@ python3 study/replay.py --engine   # all groups, including engine (needs jax and
 
 `python3 study/replay.py engine` runs only the engine group in a temporary copy: the pair and triple fixtures, then the marked_l tests, `run_fixture.py --check` and the marked_l fixture. A clean one-core command, the check order, what is compared and the recorded passing run at `3106ba20` are in [PROVENANCE.md](PROVENANCE.md#replay). Use `replay.py` from `8503f0b4` or later; the earlier script could not show regeneration ([history](PROVENANCE.md#replay-history)).
 
-`replay.py` does not cover the threshold-flow study. Its own replay command (from a clean detached checkout of `44ee794b`) is in [its report](threshold_flow/REPORT.md#replay), and the independent geometry check and scorer commands are in [independent/README.md](threshold_flow/independent/README.md).
+`replay.py` does not cover the two flow studies:
+
+- **Artificial layouts:** [measurement replay](threshold_flow/REPORT.md#replay) from `44ee794b`, [geometry check and scorer](threshold_flow/independent/README.md).
+- **Reached states:** the [single verification replay](reached_flow/verification/README.md) from `d986667c` matched the first run in every non-timing field. See the [measurement command](reached_flow/REPORT.md#replay) and [independent scorer](reached_flow/independent/README.md). Rebuilding the inputs requires two local archive commits outside this branch's history. `python3 study/reached_flow/diagnostics.py --check` checks the post hoc numbers from the saved data without the engine or those archives.
 
 ## Next question
 
-On 30 reached states the frozen flow forecast tracked the one-step gap and beat food-only and smooth weights, but every gap had the same sign, the forecast overshot every pair, and no other density-shaped weight was tested.
+On 30 reached states the frozen flow forecast tracked the one-step gap, beat food-only and smooth weights, and, in a post hoc same-data check, also ordered seeds that share a history. But every gap had the same sign, the forecast overshot every pair, the histories are mixed historical configurations, and the within-history check was chosen after the outcomes were known.
 
-Next test (proposed, not run): on the same 30 frozen starting states, freeze before any new outcome two more weights on the same displacement fields, the saturation term alone and a threshold-shaped weight with θ moved off 0.3, and ask whether only the weight at the engine's own θ matches the measured gaps. The measured R values above are fixed, so this needs no new simulation outcome; it must be registered as a post-hoc comparison because the outcomes are already known.
+Next test (proposed, not run): fix one history, for example the density configuration with sensing on, and freeze the forecast for new checkpoints of that same history from fresh seeds before any of them is stepped. Register a within-history rule: the forecast must beat the median R of the existing five same-history states and order the new seeds by R. Details in [reached_flow/NOTES.md](reached_flow/NOTES.md#next-discriminating-test-proposed-not-run).
