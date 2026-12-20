@@ -4,7 +4,10 @@ This is the public entry point for the two OSCILLIS flow-forecast studies:
 [threshold_flow](threshold_flow/REPORT.md), on 12 constructed pairs of layouts, and
 [reached_flow](reached_flow/REPORT.md), on 15 pairs of states the simulator reached on its own.
 It gives the result and its limits together, says which run produced which number, and shows
-how to check the numbers from this repository without access to the original Git history.
+how to regenerate the forecasts and one-step measurements from tracked files. Two kinds of
+history must not be confused: the local Git history, whose commits recorded the order of the
+work, and the 300,000-step simulation histories that produced the reached states. The public
+replay needs neither and reruns no simulation history.
 
 ## Result and limits
 
@@ -58,7 +61,7 @@ These kinds of evidence are easy to confuse, and they are not equally strong.
 | First scored measurement | For each study, one `--measure` invocation from the commit holding the frozen forecasts. Its `results/raw.json` is the only source of every scored number. | Local evidence of order, not public preregistration ([Provenance](#provenance)). |
 | Threshold extra run | The threshold protocol says "no reruns". Before its report was committed, the measurement was run a second time from the frozen commit in a separate worktree. The report says it matched except for wall times; its output was then discarded. [Note 1](threshold_flow/NOTES.md#record-issues). | A departure from the literal protocol, not a compliant step. Not inspectable, since its output was not kept. It supplied no number. |
 | Reached verification replay | The reached protocol allowed at most one verification replay after the results commit. It was run once, from a clean worktree at the forecast commit. Its record is kept and matches the first run in every non-timing field ([record](reached_flow/verification/README.md#one-verification-replay)). | Not a second sample or a replication: same inputs, same code. |
-| Public reproduction | `study/replay_flow.py`, added for this public edition, regenerates both studies' forecasts and one-step measurements from tracked inputs and compares them with the tracked records ([below](#public-replay)). | Not a new sample, not a replication, and not a rerun of the 300,000-step histories that produced the reached states. No run of it is recorded in this file. |
+| Public replay | `study/replay_flow.py`, added for this public edition, regenerates both studies' forecasts and one-step measurements from tracked inputs and compares them with the tracked records. One completed run, after the study and in the environment below, passed all 25 checks ([record](#recorded-run)). | Software verification of the packaging, made after the study. Not the reached protocol's verification replay, not a new sample, not a replication, and not a rerun of the 300,000-step histories. |
 | Post hoc ranking | Among seeds with the same history, the forecast ordered 57 of 60 seed pairs correctly ([check](reached_flow/NOTES.md#same-data-check-for-history-confounding)). | Chosen after the outcomes were known, on the same 30 states. Descriptive, not a test. |
 | Fresh seeds | None reported. The proposed next test, new checkpoints of one history from fresh seeds with forecasts frozen before any step ([proposal](reached_flow/NOTES.md#next-discriminating-test-proposed-not-run)), is not part of this evidence. | Any fresh-seed result would need its own registration and report. |
 
@@ -75,6 +78,10 @@ and the two independent scorers.
 - The public history starts from `8747b22a` and does not include that local history. The
   study files appear in later public commits with new IDs and packaging dates. Neither the
   public IDs nor their dates timestamp the original work.
+- The public commits corresponding to the six local commits are `e9ce758c` (`6ce81f71`),
+  `83aa29ac` (`44ee794b`), `5bf6bfad` (`986ab4da`), `09c611b6` (`6a5ab401`), `ce335009`
+  (`d986667c`) and `00a213e2` (`23237f8f`). They let a reader find the frozen forecasts and
+  first results in the public history; they are not preregistration.
 - That the forecasts came before the outcomes rests on local Git order, the kept run logs
   ([reached first run](reached_flow/verification/first-run/)) and each runner's freeze guard,
   which replaced every transport and feeding step with a function that raises.
@@ -116,30 +123,63 @@ rerun anywhere here.
 
 ## Public replay
 
-`study/replay_flow.py` with no arguments regenerates, for both studies, the frozen forecasts
-and the one-step measurements, then compares each regenerated record with the tracked one.
-It works in a temporary copy with its own temporary Git repository, so it needs the `git`
-program but not this repository's history.
+`study/replay_flow.py` with no arguments replays both studies, threshold first. For each it
+works in a disposable temporary directory holding a real Git repository with only the
+runner's inputs committed, so the study's own forecast and outcome are absent:
 
-From the repository root, on Linux:
+1. The unmodified runner runs `--freeze`. It must exit 0, write only the forecast, and the
+   forecast must match the tracked one.
+2. The replay then puts the original frozen bytes back in place of the regenerated file,
+   commits them and runs `--measure` on that commit, so the runner's HEAD, clean-tree and
+   frozen-blob checks run on real Git. It must write only `results/raw.json`, matching the
+   tracked record.
+
+The 30 reached-state reads that the runner makes with `git show` from local archive commits
+are served from the bundled files ([inputs](reached_flow/inputs/README.md)); every other Git
+call goes to the temporary repository. So it needs the `git` program, not this repository's
+history.
+
+Command for that verified setup, from the repository root on Linux, pinned to CPU 0:
 
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu \
-  uv run --no-project --python 3.14.10 --with 'jax==0.12.1' --with 'numpy==2.5.5' \
-  python -B study/replay_flow.py
+  taskset -c 0 uv run --offline --no-project --python 3.14.10 \
+  --with 'jax==0.12.1' --with 'numpy==2.5.5' \
+  env HOME="$(mktemp -d)" python -B study/replay_flow.py
 ```
 
-To pin one core, put `taskset -c N` before `uv`, with N a CPU this process may use. Add
-`--offline` after `uv run` only when these packages are already in the local `uv` cache. The
-original runs used Python 3.14.10, jax 0.12.1 and numpy 2.5.5 on CPU with 64-bit floats.
+Use a CPU this process may use in place of `0`. `--offline` works only when these packages
+are already in the local `uv` cache; drop it to let `uv` download them. The empty `HOME` keeps
+user settings out of Python. The original runs used the same Python, jax and numpy versions,
+on CPU with 64-bit floats and one thread.
 
-What it compares: the data in each regenerated forecast and measurement record, including
-forecasts, digests, eaten amounts, gates, controls and scores, must equal the tracked record
-exactly. Only timings, Git fields and incidental CPU-affinity fields may differ, because they
-depend on the machine and checkout.
+What it compares: every field, value and JSON type of each regenerated record, including
+forecasts, digests, eaten amounts, gates, controls and scores. Only three kinds of field are
+set aside, each after it is validated: timings (finite, non-negative numbers), the CPU
+affinity list (distinct non-negative integers), and the commit heads. The regenerated
+forecast's `git.head` must be the temporary repository's HEAD at freeze time and the
+measurement's `frozen_sha` its frozen commit; in the tracked records they must be the pinned
+local commits. Other Git fields such as `git.dirty`, and the backend, 64-bit setting,
+devices, versions and thread settings, are compared.
+
+Exact equality has been verified only in the environment above. On another CPU, library build
+or thread count the last bits of some floats may differ, and the replay would then report a
+mismatch; exact floats are not promised elsewhere.
+
+### Recorded run
+
+On 20 December 2026 (UTC), after both studies were closed, the replay ran to completion once
+on Linux with `taskset -c 0`, `uv run --offline`, the pinned versions and an empty `HOME`, from
+an export of the packaged files (commit `b3a762ee`) outside
+any Git repository. It printed 25 checks, all PASS, and `OK: 0 failing check(s)`, with exit
+0 and nothing on stderr: the pinned references, `git` on PATH, 11 checks per study, and the
+inputs unchanged afterwards. In the same setup `study/test_replay_flow.py` ran 26 tests, all
+passing. An earlier wrapped attempt was stopped by SIGTERM before it reported any check and
+gave no result. This run checks the software and packaging; it is not one of the historical
+runs in [Which run is which](#which-run-is-which).
 
 Files it needs: `engine/`, `scripts/`, `outputs/species/SPECIES_001_OSCILLIS_genome.json`,
-`study/` and `density/results/modal-61-65/`. A sparse checkout:
+`study/` and `density/results/modal-61-65/`. A sparse checkout (not exercised for this guide):
 
 ```sh
 git clone --filter=blob:none --sparse https://github.com/teal-sea/flux-lenia.git
@@ -147,8 +187,8 @@ cd flux-lenia
 git sparse-checkout set engine scripts outputs/species study density/results/modal-61-65
 ```
 
-Of the density directory (about 39 MB) the replay reads only the ten `normal_off` and
-`normal_on` states, their `meta.json` files and `SHA256SUMS`.
+The density directory holds 40 tracked files, 42970279 bytes (about 43 MB). The replay reads
+only the ten `normal_off` and `normal_on` states, their `meta.json` files and `SHA256SUMS`.
 
 A pass shows that the tracked records regenerate from the tracked inputs and code. It does
 not show that the forecasts were frozen before the outcomes, and it is not independent
@@ -209,10 +249,11 @@ def payload(raw):
     return raw[start:]
 
 frozen = json.loads(Path("study/reached_flow/frozen/predictions.json").read_bytes())
+assert len(frozen["archive"]) == 30
 for e in frozen["archive"]:
     p = Path(e["path"])
-    if not p.exists():
-        p = Path("study/reached_flow/inputs") / e["path"]
+    if p.parts[0] in ("reversal", "pulse"):
+        p = Path("study/reached_flow/inputs") / p
     raw = p.read_bytes()
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         state = hashlib.sha256(b"".join(payload(z.read(k + ".npy")) for k in "AGF"))
@@ -223,8 +264,8 @@ print(len(frozen["archive"]), "inputs match the frozen file, meta and state dige
 PY
 ```
 
-This script was checked on the ten density states and on the 20 reversal and pulse states laid
-out as in `study/reached_flow/inputs/`, and it fails if one byte of an input changes.
+It reads the ten density states from `density/results/modal-61-65/` and the 20 reversal and
+pulse states from `study/reached_flow/inputs/`, and it fails if one byte of an input changes.
 
 ## What needs the original local history
 
@@ -236,7 +277,8 @@ recorded; use the public routes above instead.
   `39e9cbdc`, pulse `da3a140e`, density `288df9ec`).
 - The reached checker's `archive` command and the six archive tests in its `test_check.py`
   read those archive commits. Outside the local repository the other 19 tests run and the
-  archive tests fail at setup.
+  archive tests fail at setup. The runner's own test `test_archive_inventory_old_data_and_tamper`
+  in `reached_flow/test_reached_flow.py` also reads them with `git show`.
 - The reached scorer's frozen-commit check, run unless `--repo ''` is given, confirms that
   the local forecast commit holds the same predictions and no results file. In a public
   clone it fails and the scorer reports `gate_failure`.
@@ -244,6 +286,6 @@ recorded; use the public routes above instead.
   identity across the local source commits; it does not run the engine.
 
 What the public routes establish: the tracked inputs are the ones the forecasts were frozen
-on, the scores follow from the tracked records, and, once `replay_flow.py` is run, whether the
-forecasts and one-step measurements regenerate. What they cannot establish: that the forecasts
+on, the scores follow from the tracked records, and the forecasts and one-step measurements
+regenerate exactly in the verified environment. What they cannot establish: that the forecasts
 were frozen before the outcomes, or how the 300,000-step histories were produced.

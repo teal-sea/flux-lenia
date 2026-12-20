@@ -83,8 +83,9 @@ The `source` commits in `archive-identities.json` (`39e9cbdc` reversal, `da3a140
 recorded so the bundled bytes can be matched to them; they are not needed to run the checks
 above and are not expected to be fetchable. The density commit's files are byte identical in
 public `main` at `8747b22a`. `run_reached.py` and `independent/check.py` still read the
-originals with `git show`, so they need those commits; the bundled copies are for checking
-and for a replay that reads files from this folder.
+originals with `git show`, so they need those commits. The bundled copies are for checking
+and for the portable replay, `study/replay_flow.py`, which serves those reads from this
+folder ([public replay](../../FLOW_REPLAY.md#public-replay)).
 
 ## Limitations
 
