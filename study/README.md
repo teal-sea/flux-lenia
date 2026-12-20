@@ -1,6 +1,6 @@
 # What predicts a change in feeding?
 
-This directory holds six linked studies. Each asks whether a summary of a starting layout can predict how much turning on food sensing changes one OSCILLIS step of feeding. Four run the simulator on constructed pairs of layouts; two are exact toy models.
+This directory holds seven linked studies. Each asks whether a summary of a starting layout can predict how much turning on food sensing changes one OSCILLIS step of feeding. Four run the simulator on constructed pairs of layouts, one on states the simulator reached on its own; two are exact toy models.
 
 In the simulator studies, R is the response of one layout: the share of the starting food eaten in one step with food sensing on, minus the share eaten with it off. A gap is the difference in R between the two layouts of a pair. Gaps are in percentage points (pp) of starting food, so 0.01 pp is 1e-4 as a fraction.
 
@@ -10,6 +10,7 @@ In the simulator studies, R is the response of one layout: the share of the star
 2. **A four-cell L shape was a guess, and the guess failed.** A rule fitted to that one pair (+0.0018233 pp per extra L) predicted zero gap for a new pair with equal L counts (70 vs 70). The observed gap was −0.008066 pp. On a four-pair panel the fitted rule had a mean absolute error of 0.006551 pp, worse than predicting zero (0.004728 pp), and got 2 of 4 signs right. [Marked-L report](marked_l/REPORT.md).
 3. **In exact toy models the answer depends on the statistic.** On a binary ring with consecutive windows, width 4 is needed. With arbitrary offsets, equal triples at every offset still allow different `0111` counts.
 4. **A frozen starting-state flow forecast predicted the gap on 12 new artificial pairs.** It beat both baselines and got 11 of 12 signs right. It does not identify a feeding threshold. Details below and in the [threshold-flow report](threshold_flow/REPORT.md).
+5. **The same frozen forecast transferred to 30 states the simulator reached on its own (15 same-seed pairs, one step).** Mean absolute error 0.001724 pp vs 0.020551 pp for zero and 0.076899 pp for equal feeding with sensing on; 15 of 15 signs, but every gap was positive, so signs are easy. Food-only and smooth weights got every sign wrong. It overshoots every gap. It does not show that the threshold itself matters. [Reached-flow report](reached_flow/REPORT.md).
 
 ## Threshold-flow forecast (12 new pairs)
 
@@ -87,6 +88,7 @@ Commit IDs inside the study files are source revisions from the private working 
 | [Exact model: all offsets](triple_law/WRITEUP.md) | [Protocol](triple_law/PROTOCOL.md), [checker](triple_law/verify_tiles.py), [search](triple_law/search.py), [results](triple_law/evidence_search.json), [tests](triple_law/test_triple_law.py), [tie-break replay](verification/tie_break_replay.json) | `8270ea0b`, then `9d6742ff` (corrected example, same result) |
 | [OSCILLIS: every pair matched](pair_response/REPORT.md) | [Protocol](pair_response/PROTOCOL.md), [runner](pair_response/run_fixture.py), [raw measurements](pair_response/results/raw.json) | `9c8b758e` |
 | [OSCILLIS: threshold-flow forecast, 12 pairs (pass, limited)](threshold_flow/REPORT.md) | [Protocol](threshold_flow/PROTOCOL.md), [runner](threshold_flow/run_fixture.py), [tests](threshold_flow/test_threshold_flow.py), [frozen predictions](threshold_flow/frozen/predictions.json), [raw measurements](threshold_flow/results/raw.json), [independent geometry check and scorer](threshold_flow/independent/README.md), [notes](threshold_flow/NOTES.md) | `6ce81f71` (protocol), `44ee794b` (predictions), `986ab4da` (results) |
+| [OSCILLIS: reached-state transfer, 15 pairs (pass, limited)](reached_flow/REPORT.md) | [Protocol](reached_flow/PROTOCOL.md), [runner](reached_flow/run_reached.py), [tests](reached_flow/test_reached_flow.py), [frozen predictions](reached_flow/frozen/predictions.json), [raw measurements](reached_flow/results/raw.json) | `6a5ab401` (protocol), `d986667c` (predictions), `23237f8f` (results) |
 | [Simplified ring: consecutive windows](response_law/WRITEUP.md) | [Protocol](response_law/PROTOCOL.md), [enumeration](response_law/pair_response_law.py), [tests](response_law/test_pair_response_law.py), [counts](response_law/evidence.json) | `04dcd7a2` |
 
 ### Scope of the two exact models
@@ -109,6 +111,6 @@ python3 study/replay.py --engine   # all groups, including engine (needs jax and
 
 ## Next question
 
-The earlier question was whether a starting-state estimate of how sensing redirects mass toward food near the feeding threshold could predict the gap on new geometries. On 12 artificial two-state pairs it did, for one step. Because those layouts have only two densities, the test cannot tell a threshold-shaped feeding weight from any other weight with the same two values.
+On 30 reached states the frozen flow forecast tracked the one-step gap and beat food-only and smooth weights, but every gap had the same sign, the forecast overshot every pair, and no other density-shaped weight was tested.
 
-Next test (proposed, not run): use states the simulator reaches on its own, where density varies continuously across the feeding threshold. Freeze two forecasts before any outcome: this threshold-weighted flow forecast and a simpler food-only flow forecast that weighs destinations by food alone. Score both against zero and equal feeding. Only if the threshold-weighted forecast clearly beats the food-only one does the threshold earn a role.
+Next test (proposed, not run): on the same 30 frozen starting states, freeze before any new outcome two more weights on the same displacement fields, the saturation term alone and a threshold-shaped weight with θ moved off 0.3, and ask whether only the weight at the engine's own θ matches the measured gaps. The measured R values above are fixed, so this needs no new simulation outcome; it must be registered as a post-hoc comparison because the outcomes are already known.
