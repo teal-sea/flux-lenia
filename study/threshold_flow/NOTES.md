@@ -65,13 +65,25 @@ the repository earlier. The report's statement that none was rests on the `--fre
    MAEs: forecast 5.752e-06 (0.000575 pp), zero 2.694e-05 (0.002694 pp), equal feeding
    2.022e-05 (0.002022 pp).
 
-6. **Not precommitted.** Pearson r(g, forecast) = 0.983, the per-layout level comparison
-   (about 6% bias) and the decomposition are same-data descriptions.
+6. **Descriptive results.** Pearson r(g, forecast) = 0.983 and the per-layout level
+   comparison (about 6% bias) were not precommitted. The two-value decomposition is in
+   the protocol and its inputs are in the frozen file. It was not a separate success test.
 
-7. **Independent checker status.** The selection in `independent/geometry.json` lists the
-   same 12 (q, p) in the same order as `frozen/predictions.json`, with the same X and Y tiles. A run
-   of `independent/check.py score` on the frozen predictions and raw results is not recorded
-   in this repository.
+7. **Independent checker and acceptance.** The selection in `independent/geometry.json`
+   matches all 12 frozen pairs in order, including both tiles. The [independent scorer output](verification/independent-score.txt)
+   reproduces the errors and 11/12 signs from the committed files. To reproduce it from the repository root:
+
+   ```sh
+   s=study/threshold_flow
+   python3 -B "$s/independent/check.py" score --predictions "$s/frozen/predictions.json" \
+     --raw "$s/results/raw.json" --noise 6.938893903907228e-18
+   ```
+
+   The separate [raw-arm recount](verification/recount.json) checked the input digests,
+   controls, noise and pair scores. The forecast beat both baselines on 9 of 12 individual
+   pairs; the registered criterion was mean error across all 12. The [guarded forecast replay](verification/forecast-replay.json)
+   matched all 12 forecasts and 24 input and flow records with stepping disabled. Neither
+   check measured additional outcomes.
 
 8. **Replay coverage.** `study/replay.py` does not run this study. Use the command in
    `REPORT.md` (Replay); `--measure` refuses to run where `results/raw.json` already exists.

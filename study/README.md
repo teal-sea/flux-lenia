@@ -13,7 +13,7 @@ In the simulator studies, R is the response of one layout: the share of the star
 
 ## Threshold-flow forecast (12 new pairs)
 
-What was tested. A frozen rule picked 12 new pairs of 16x16 tiles (Q⊗P vs Q⊗rot180 P), each pair matched on every triple at every offset, none congruent to each other or to any earlier layout. For each layout the forecast ran two engine flow evaluations on the starting state only, one with the sensor on and one with it off, stopping before any transport or feeding step. It weighed where each displacement sends mass by a fixed marginal-feeding map and predicted the gap as R̂_Y − R̂_X. The 12 forecasts were committed in `44ee794b` before any outcome, including the sensor-off arms, was computed. The outcomes were then measured once from that commit (`986ab4da`).
+What was tested. A frozen rule picked 12 new pairs of 16x16 tiles (Q⊗P vs Q⊗rot180 P), each pair matched on every triple at every offset, none congruent to each other or to any earlier layout. For each layout the forecast ran two engine flow evaluations on the starting state only, one with the sensor on and one with it off, stopping before any transport or feeding step. It weighed where each displacement sends mass by a fixed marginal-feeding map and predicted the gap as R̂_Y − R̂_X. The 12 forecasts were committed in `44ee794b` before any outcome, including the sensor-off arms, was computed. The first measurement from that frozen revision supplied the results in `986ab4da`. A separate replay of the same inputs departed from the protocol's literal no-reruns rule and did not add observations.
 
 What passed. Errors are mean absolute errors over the 12 gaps, in percentage points of starting food (fraction × 100):
 
