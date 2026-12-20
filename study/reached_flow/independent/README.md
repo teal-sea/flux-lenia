@@ -1,5 +1,14 @@
 # Independent checker: reached-state one-step feeding forecast
 
+Public readers: `check.py archive` and the six archive tests in `test_check.py` read the
+original local archive commits, which are not in the public history. `check.py score` with
+`--repo ''` runs from the tracked files alone; without it, in a public clone, the score
+command below reports `gate_failure` because the local forecast commit is absent. See
+[FLOW_REPLAY.md](../../FLOW_REPLAY.md#offline-rescoring-no-git-needed).
+One caveat recorded in `archive_certificate.json` is wrong: the pulse X and Y states
+(`never` and `always`) share only the spawn state, not the first 1000 steps
+([correction](../NOTES.md#what-history-means-here)). The certificate is kept as recorded.
+
 Blind checker written from the frozen contract (sha256 `2181cc5a...1602`) at base
 `288df9ec`. It does not import the engine, JAX or any runner, and runs no simulation.
 NumPy 2.5.5 and stdlib only, CPU 0, single thread.

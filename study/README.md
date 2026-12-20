@@ -12,11 +12,13 @@ In the simulator studies, R is the response of one layout: the share of the star
 4. **A frozen starting-state flow forecast predicted the gap on 12 new artificial pairs.** It beat both baselines and got 11 of 12 signs right. It does not identify a feeding threshold. Details below and in the [threshold-flow report](threshold_flow/REPORT.md).
 5. **The same forecast worked on 30 states the simulator reached on its own.** Across 15 same-seed pairs, it cut the average absolute error in the one-step gap by 91.6% compared with predicting no change (0.001724 vs 0.020551 pp). It beat all four preselected alternatives on every pair. But it overestimated every gap, and every gap was positive, so any positive guess would have got all the signs right. [Original report](reached_flow/REPORT.md) and [independent verification](reached_flow/verification/README.md).
 
-**Was the forecast just picking up the sensing history?** Among seeds that followed the same sensing schedule in the same experiment, the forecast correctly ranked the responses in 57 of 60 comparisons. These comparisons overlap and reuse the original data. The [history check and corrections](reached_flow/NOTES.md) also explain why the best constant for absolute error is the median, why the smooth comparison already depends on density, and why this test does not identify a unique threshold mechanism.
+**Was the forecast just picking up the sensing history?** Among seeds that followed the same sensing schedule in the same experiment, the forecast correctly ranked the responses in 57 of 60 comparisons. These comparisons overlap and reuse the original data, and the check was chosen after the outcomes were known. The [history check and corrections](reached_flow/NOTES.md) also explain why the best constant for absolute error is the median, why the smooth comparison already depends on density, and why this test does not identify a unique threshold mechanism. No result from fresh seeds is reported.
+
+**Start here for the two flow studies:** [FLOW_REPLAY.md](FLOW_REPLAY.md) gives the result and its limits together, separates the first scored measurements from later replays and post hoc checks, lists the corrections, and gives a public replay and offline rescoring commands that do not need the original Git history.
 
 ## Threshold-flow forecast (12 new pairs)
 
-What was tested. A frozen rule picked 12 new pairs of 16x16 tiles (Q⊗P vs Q⊗rot180 P), each pair matched on every triple at every offset, none congruent to each other or to any earlier layout. For each layout the forecast ran two engine flow evaluations on the starting state only, one with the sensor on and one with it off, stopping before any transport or feeding step. It weighed where each displacement sends mass by a fixed marginal-feeding map and predicted the gap as R̂_Y − R̂_X. The 12 forecasts were committed in `44ee794b` before any outcome, including the sensor-off arms, was computed. The first measurement from that frozen revision supplied the results in `986ab4da`. A separate replay of the same inputs departed from the protocol's literal no-reruns rule and did not add observations.
+What was tested. A frozen rule picked 12 new pairs of 16x16 tiles (Q⊗P vs Q⊗rot180 P), each pair matched on every triple at every offset, none congruent to each other or to any earlier layout. For each layout the forecast ran two engine flow evaluations on the starting state only, one with the sensor on and one with it off, stopping before any transport or feeding step. It weighed where each displacement sends mass by a fixed marginal-feeding map and predicted the gap as R̂_Y − R̂_X. The 12 forecasts were committed in local commit `44ee794b` before any outcome, including the sensor-off arms, was computed. The first measurement from that frozen revision supplied the results in local commit `986ab4da`. A second run of the same measurement, made before the report was committed and then discarded, departed from the protocol's literal no-reruns rule and did not add observations. Local commit IDs record the order of work, not public preregistration ([provenance](FLOW_REPLAY.md#provenance)).
 
 What passed. Errors are mean absolute errors over the 12 gaps, in percentage points of starting food (fraction × 100):
 
@@ -34,6 +36,14 @@ What it does not show.
 - The forecast is not cheap geometry. It uses the engine's fixed brain and sensor weights.
 
 Chronology and record issues are listed, without changing any frozen file, in [threshold_flow/NOTES.md](threshold_flow/NOTES.md). In short: the protocol registered "no reruns", but the report also describes a separate replay of the measurement in a detached worktree; the reported noise rounds to 6.94e-18, not 6.9e-18; and one sentence in the report's limits claims more mechanism than the test shows.
+
+## Reached-state transfer (15 pairs)
+
+What was tested. The same frozen forecast, unchanged, on 30 full 300,000-step checkpoints from three earlier OSCILLIS experiments (seeds 51 to 65). Each pair is one seed: X ended its history with sensing off, Y with it on. Each state was stepped once with sensing on and once with it off, in the seed 442 world. The forecast was also computed with two simpler weights, food only and smooth saturation.
+
+What passed. MAE over the 15 gaps: forecast 0.001724 pp, no gap 0.020551, equal-on 0.076899, food only 0.023048, smooth 0.023966. The forecast was closer than each alternative on every pair.
+
+What it does not show. All 15 gaps were positive, so the 15 of 15 signs are easy. The forecast overshot every gap. The best constant chosen after the fact, the median gap, has MAE 0.003213 pp. Only the food-only weight ignores density, and no other density-dependent weight was tested, so the result does not single out the threshold. X and Y share different amounts of history in each experiment: 150,000 sensing-off steps for reversal, only the spawn state for pulse and density. Details, run labels and corrections: [FLOW_REPLAY.md](FLOW_REPLAY.md), [reached_flow/NOTES.md](reached_flow/NOTES.md).
 
 ## Two example simulator pairs
 
@@ -81,7 +91,7 @@ See [verification and interpretation](verification/README.md), [independent tile
 
 ## Evidence index
 
-[PROVENANCE.md](PROVENANCE.md) maps the original five studies' private source revisions to their public commits and lists the privacy changes and editorial corrections. The two flow studies are local follow-ups, outside that mapping. Notes and corrections do not change the original measurements.
+[PROVENANCE.md](PROVENANCE.md) maps the original five studies' private source revisions to their public commits and lists the privacy changes and editorial corrections. The two flow studies are outside that mapping; their provenance is in [FLOW_REPLAY.md](FLOW_REPLAY.md#provenance), and the commit IDs listed for them below are local IDs, not public commits. Notes and corrections do not change the original measurements.
 
 | Study | Code and evidence | Result commits |
 | --- | --- | --- |
@@ -109,13 +119,14 @@ python3 study/replay.py --engine   # all groups, including engine (needs jax and
 
 `python3 study/replay.py engine` runs only the engine group in a temporary copy: the pair and triple fixtures, then the marked_l tests, `run_fixture.py --check` and the marked_l fixture. A clean one-core command, the check order, what is compared and the recorded passing run at `3106ba20` are in [PROVENANCE.md](PROVENANCE.md#replay). Use `replay.py` from `8503f0b4` or later; the earlier script could not show regeneration ([history](PROVENANCE.md#replay-history)).
 
-`replay.py` does not cover the two flow studies:
+`replay.py` does not cover the two flow studies. For them, use [FLOW_REPLAY.md](FLOW_REPLAY.md):
 
-- **Artificial layouts:** [measurement replay](threshold_flow/REPORT.md#replay) from `44ee794b`, [geometry check and scorer](threshold_flow/independent/README.md).
-- **Reached states:** the [single verification replay](reached_flow/verification/README.md) from `d986667c` matched the first run in every non-timing field. See the [measurement command](reached_flow/REPORT.md#replay) and [independent scorer](reached_flow/independent/README.md). Rebuilding the inputs requires two local archive commits outside this branch's history. `python3 study/reached_flow/diagnostics.py --check` checks the post hoc numbers from the saved data without the engine or those archives.
+- **Public replay:** `study/replay_flow.py` regenerates both studies' forecasts and one-step measurements from the tracked inputs and compares them with the tracked records. It needs the `git` program but not this repository's history. It does not rerun the 300,000-step histories. [Command and scope](FLOW_REPLAY.md#public-replay).
+- **Offline rescoring:** the independent scorers, the post hoc diagnostics and an input digest check run from the tracked files, without Git or the engine. [Commands](FLOW_REPLAY.md#offline-rescoring-no-git-needed).
+- The Replay sections of the two original reports and the reached checker's archive rebuild name local commits that are not in the public history. They are kept as recorded; [what needs them](FLOW_REPLAY.md#what-needs-the-original-local-history).
 
 ## Next question
 
 On 30 reached states the frozen flow forecast tracked the one-step gap, beat food-only and smooth weights, and, in a post hoc same-data check, also ordered seeds that share a history. But every gap had the same sign, the forecast overshot every pair, the histories are mixed historical configurations, and the within-history check was chosen after the outcomes were known.
 
-Next test (proposed, not run): fix one history, for example the density configuration with sensing on, and freeze the forecast for new checkpoints of that same history from fresh seeds before any of them is stepped. Register a within-history rule: the forecast must beat the median R of the existing five same-history states and order the new seeds by R. Details in [reached_flow/NOTES.md](reached_flow/NOTES.md#next-discriminating-test-proposed-not-run).
+Next test (proposed in the notes; no fresh-seed result is part of this repository): fix one history, for example the density configuration with sensing on, and freeze the forecast for new checkpoints of that same history from fresh seeds before any of them is stepped. Register a within-history rule: the forecast must beat the median R of the existing five same-history states and order the new seeds by R. Details in [reached_flow/NOTES.md](reached_flow/NOTES.md#next-discriminating-test-proposed-not-run).

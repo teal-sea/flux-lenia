@@ -1,5 +1,9 @@
 # Independent scoring and replay of the reached-state forecast
 
+Public readers: the replay recorded here was the one verification replay the protocol
+allowed, run from the original local commits. For the public replay from tracked inputs and
+for rescoring without Git, see [FLOW_REPLAY.md](../../FLOW_REPLAY.md).
+
 **The forecast passed both frozen error tests on the original 15 pairs.** Its mean absolute error was 0.001724 percentage points of checkpoint food. The best registered baseline, no change in the feeding gap, missed by 0.020551 pp. All gaps had the same sign, so predicting the sign alone would have been easy. The forecast overshot every gap.
 
 ## What was checked

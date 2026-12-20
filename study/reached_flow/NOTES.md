@@ -1,5 +1,13 @@
 # Reached-state transfer: corrections and same-data history check
 
+Public readers: start at [FLOW_REPLAY.md](../FLOW_REPLAY.md), which gives the result with its
+limits, separates the first scored measurement, the one verification replay, the public
+replay and this post hoc check, and gives commands that work without Git. Commit IDs here are
+from the original local repository and are not public preregistration. The independent
+[archive certificate](independent/archive_certificate.json) says the pulse pairs "share the
+first 1000" steps; that is wrong for the pairs used here, and the table under
+[What "history" means here](#what-history-means-here) is correct.
+
 **The forecast distinguished seeds even when they followed the same sensing schedule.**
 It correctly predicted which of two seeds would respond more to sensing in 57 of 60
 comparisons. These comparisons reuse the same 30 states, not 60 independent trials.

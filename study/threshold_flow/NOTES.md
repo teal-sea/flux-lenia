@@ -1,5 +1,12 @@
 # Threshold-flow study — editorial notes
 
+Public readers: start at [FLOW_REPLAY.md](../FLOW_REPLAY.md), which gives the result with its
+limits and separates the first scored measurement from later replays. Commit IDs in this
+study are from the original local repository and are not public preregistration. The Replay
+section of `REPORT.md` and item 8 below check out local commit `44ee794b`, which is not in
+the public history; for a public replay and for rescoring without Git, see
+[FLOW_REPLAY.md](../FLOW_REPLAY.md#public-replay).
+
 Editorial, added after the results. These notes change no measurement and edit no frozen
 file. `PROTOCOL.md`, `run_fixture.py`, `test_threshold_flow.py`, `frozen/predictions.json`,
 `results/raw.json`, `REPORT.md` and `independent/` are left exactly as committed.
