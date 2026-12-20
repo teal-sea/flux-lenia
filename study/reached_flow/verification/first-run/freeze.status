@@ -1,0 +1,5 @@
+cmd env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu timeout 150s taskset -c 0 uv run --offline --no-project --python 3.14.10 --with jax==0.12.1 --with numpy==2.5.5 python -B study/reached_flow/run_reached.py --freeze
+returncode 0
+wall_s 22.4
+peak_rss_mb 382
+started_utc 2026-12-20T02:17:53Z

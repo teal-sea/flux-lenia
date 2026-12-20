@@ -1,0 +1,147 @@
+{
+  "description": "Current build_run non-state inputs only, no steps. Ordered byte hashes include parameters, kernel bank and zero light. Config and food checked against previous freeze. No historical trajectory replay.",
+  "identical_seeds": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "reference": {
+    "bank": [
+      [
+        "complex128",
+        [
+          16,
+          128,
+          65
+        ],
+        "2962d0e5ee797db7138c9f2a002a4c7bd96fbee28f33db145661532b77d87f80"
+      ],
+      [
+        "int32",
+        [
+          16
+        ],
+        "3c82fb1b1acc7694531780b0c311f74726fa61dbe8b75c4f7d7862d16bfaf15b"
+      ]
+    ],
+    "cfg": {
+      "advect_genome": true,
+      "alpha": 0.35,
+      "channels": 3,
+      "dt": 1.0,
+      "e_scale": 1.0,
+      "food_sense": 10.0,
+      "gain_max": 2.5,
+      "genome_dim": 9,
+      "genome_transport": "per_channel",
+      "hidden": 24,
+      "max_step": 0.85,
+      "n_kernels": 16,
+      "r_max": 45.0,
+      "r_min": 3.0,
+      "repulsion_genome_dims": 8,
+      "repulsion_kappa": 3.0,
+      "repulsion_radius": 8.0,
+      "size": 128,
+      "theta_max": 3.141592653589793
+    },
+    "food": {
+      "decay": 0.0005,
+      "diffusion": 0.1,
+      "enabled": true,
+      "threshold": 0.3,
+      "uptake": 0.05
+    },
+    "light": [
+      "float64",
+      [
+        128,
+        128
+      ],
+      "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    ],
+    "params": {
+      "W1": [
+        "float64",
+        [
+          36,
+          24
+        ],
+        "9ef2766a4666878cffd961b0d223a2c1c24c528a8c4c3a82376df7dec7259bcd"
+      ],
+      "W1f": [
+        "float64",
+        [
+          32,
+          24
+        ],
+        "219ee02ee2360b35a4532e3971f4ace7f0c8cd08acd2c85cf3e5f10e14c7f4b3"
+      ],
+      "W2": [
+        "float64",
+        [
+          24,
+          9
+        ],
+        "6f220f17c86a9b77849b672aa9d81a3c5ef59829844ab079b9f15139b49019b7"
+      ],
+      "Wg1": [
+        "float64",
+        [
+          9,
+          24
+        ],
+        "69cce3db6935fdc968d00f486c6fe397d83065a8e111178835f5b296995c97dd"
+      ],
+      "Wg2": [
+        "float64",
+        [
+          9,
+          24
+        ],
+        "88921c22bc98ac991ce1d8213a0b7e8a0610569ac6af3fe17499371efc2a805a"
+      ],
+      "b1": [
+        "float64",
+        [
+          24
+        ],
+        "b23046903a99e5ad18699bf5435cdb44c61c7523ac8d21e8170e31c0cb269f1a"
+      ],
+      "b2": [
+        "float64",
+        [
+          9
+        ],
+        "99d058c3f047d8a3ca06d1b7dbc597f6b3a1f55e33b688d3f0ea636af8c2c7ac"
+      ],
+      "bell_m": [
+        "float64",
+        [
+          16
+        ],
+        "637b4ba8058dbfc94017b108c02a49c822ebf76b4916802178a40eb5d6bbfc82"
+      ],
+      "bell_s": [
+        "float64",
+        [
+          16
+        ],
+        "a9a2b780ea84fe5983622268527dec7df2ad4931c272d0dddf34308fb1a42896"
+      ]
+    }
+  },
+  "seed": 442
+}
