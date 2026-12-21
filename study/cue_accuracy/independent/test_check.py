@@ -3,11 +3,15 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -203,6 +207,27 @@ class Records(unittest.TestCase):
             with self.subTest(gates):
                 self.raw["gates"] = gates
                 self.rejects("runner_gates")
+
+
+class EdibleMaps(unittest.TestCase):
+    def test_digests_follow_the_contract_formula(self):
+        root = "study/reached_flow/inputs/pulse/results/modal-56-60/records/58"
+        food = {}
+        for side, arm in (("X", "never"), ("Y", "always")):
+            blob = subprocess.run(["git", "cat-file", "blob", f"{syn.BASE}:{root}/{arm}.npz"],
+                                  cwd=syn.ROOT, capture_output=True, check=True).stdout
+            with np.load(io.BytesIO(blob)) as z:
+                food[side] = z["F"]
+        shifts = {"N": (-32, 0), "E": (0, 32), "S": (32, 0), "W": (0, -32)}
+        for me, other in (("X", "Y"), ("Y", "X")):
+            F_recipient, F_other = food[me], food[other]
+            foreign = F_other * (np.sum(F_recipient) / np.sum(F_other))
+            got = states()[58, me]["food"]
+            self.assertEqual(got["home", "H"], hashlib.sha256(F_recipient.tobytes()).hexdigest())
+            for p, by in shifts.items():
+                for source, m in (("own", F_recipient), ("foreign", foreign)):
+                    want = hashlib.sha256(np.roll(m, by, (0, 1)).astype("<f8").tobytes()).hexdigest()
+                    self.assertEqual(got[source, p], want, (me, source, p))
 
 
 class Statistics(unittest.TestCase):
