@@ -1,0 +1,44 @@
+test_arrivals_and_digests_swapped_but_not_meals (test_records.Evidence.test_arrivals_and_digests_swapped_but_not_meals) ... ok
+test_arrivals_swapped_without_digests (test_records.Evidence.test_arrivals_swapped_without_digests) ... ok
+test_bad_numbers_and_types (test_records.Evidence.test_bad_numbers_and_types) ... ok
+test_blind_must_have_no_cue_or_features (test_records.Evidence.test_blind_must_have_no_cue_or_features) ... ok
+test_calibration (test_records.Evidence.test_calibration) ... ok
+test_cue_construction_matches_a_loop_version (test_records.Evidence.test_cue_construction_matches_a_loop_version) ... ok
+test_features_and_displacements_bound_across_files (test_records.Evidence.test_features_and_displacements_bound_across_files) ... ok
+test_fixed_cues_ignore_food_and_hist_ignores_its_places (test_records.Evidence.test_fixed_cues_ignore_food_and_hist_ignores_its_places) ... ok
+test_full_outcome_swap_is_caught_by_the_transport_identity (test_records.Evidence.test_full_outcome_swap_is_caught_by_the_transport_identity) ... ok
+test_gate_not_true (test_records.Evidence.test_gate_not_true) ... ok
+test_good_evidence_is_accepted (test_records.Evidence.test_good_evidence_is_accepted) ... ok
+test_lost_mass (test_records.Evidence.test_lost_mass) ... ok
+test_mass_further_than_one_cell (test_records.Evidence.test_mass_further_than_one_cell) ... ok
+test_meal_eaten_from_the_cue_instead_of_food (test_records.Evidence.test_meal_eaten_from_the_cue_instead_of_food) ... ok
+test_mean_arm_must_report_the_unshifted_map (test_records.Evidence.test_mean_arm_must_report_the_unshifted_map) ... ok
+test_missing_duplicate_unknown_and_misordered_rows (test_records.Evidence.test_missing_duplicate_unknown_and_misordered_rows) ... ok
+test_negative_or_nonfinite_density (test_records.Evidence.test_negative_or_nonfinite_density) ... ok
+test_npy_format (test_records.Evidence.test_npy_format) ... ok
+test_one_motion_for_two_cues (test_records.Evidence.test_one_motion_for_two_cues) ... ok
+test_outcome_in_forecast_file (test_records.Evidence.test_outcome_in_forecast_file) ... ok
+test_packing_overlap_trade (test_records.Evidence.test_packing_overlap_trade) ... ok
+test_reported_drift (test_records.Evidence.test_reported_drift) ... ok
+test_state_and_food_identity (test_records.Evidence.test_state_and_food_identity) ... ok
+test_strict_json (test_records.Evidence.test_strict_json) ... ok
+test_tied_densities_rejected (test_records.Evidence.test_tied_densities_rejected) ... ok
+test_two_shift_cues_swapped_in_both_files (test_records.Evidence.test_two_shift_cues_swapped_in_both_files) ... ok
+test_wrong_gain (test_records.Evidence.test_wrong_gain) ... ok
+test_agreement_needs_twelve_and_three_per_group (test_records.Scoring.test_agreement_needs_twelve_and_three_per_group) ... ok
+test_all_seeds_pass (test_records.Scoring.test_all_seeds_pass) ... ok
+test_average_and_west_shift_are_reported_apart (test_records.Scoring.test_average_and_west_shift_are_reported_apart) ... ok
+test_conditions_must_hold_in_the_same_seed (test_records.Scoring.test_conditions_must_hold_in_the_same_seed) ... ok
+test_each_condition_is_needed (test_records.Scoring.test_each_condition_is_needed) ... ok
+test_end_to_end_positive_and_negative_worlds (test_records.Scoring.test_end_to_end_positive_and_negative_worlds) ... ok
+test_floor_is_strict_for_gains_and_inclusive_for_losses (test_records.Scoring.test_floor_is_strict_for_gains_and_inclusive_for_losses) ... ok
+test_forecast_rule (test_records.Scoring.test_forecast_rule) ... ok
+test_joint_component_counts_are_kept_when_the_rule_misses (test_records.Scoring.test_joint_component_counts_are_kept_when_the_rule_misses) ... ok
+test_max_shift_and_polarity_contrasts (test_records.Scoring.test_max_shift_and_polarity_contrasts) ... ok
+test_only_Y_decides_the_primary (test_records.Scoring.test_only_Y_decides_the_primary) ... ok
+test_restoration_subset (test_records.Scoring.test_restoration_subset) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 58.857s
+
+OK

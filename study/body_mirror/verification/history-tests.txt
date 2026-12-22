@@ -1,0 +1,22 @@
+test_arrival_rewritten (test_history.History.test_arrival_rewritten) ... ok
+test_command_line_accepts_valid_and_never_overwrites (test_history.History.test_command_line_accepts_valid_and_never_overwrites) ... ok
+test_engine_changed (test_history.History.test_engine_changed) ... ok
+test_forecast_committed_with_other_files (test_history.History.test_forecast_committed_with_other_files) ... ok
+test_forecast_rewritten (test_history.History.test_forecast_rewritten) ... ok
+test_good_history (test_history.History.test_good_history) ... ok
+test_merge_and_later_verification_files_are_fine (test_history.History.test_merge_and_later_verification_files_are_fine) ... ok
+test_missing_and_extra_arrival_files (test_history.History.test_missing_and_extra_arrival_files) ... ok
+test_new_module_with_the_outcome (test_history.History.test_new_module_with_the_outcome) ... ok
+test_outcome_rewritten (test_history.History.test_outcome_rewritten) ... ok
+test_predictions_digest (test_history.History.test_predictions_digest) ... ok
+test_real_inputs_with_invented_records_are_invalid (test_history.History.test_real_inputs_with_invented_records_are_invalid) ... ok
+test_score_or_report_with_the_outcome (test_history.History.test_score_or_report_with_the_outcome) ... ok
+test_source_changed_between_freeze_and_outcome (test_history.History.test_source_changed_between_freeze_and_outcome) ... ok
+test_untracked_and_changed_files (test_history.History.test_untracked_and_changed_files) ... ok
+test_wrong_freeze_id_or_protocol_id (test_history.History.test_wrong_freeze_id_or_protocol_id) ... ok
+test_published_panel (test_history.Inputs.test_published_panel) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 34.002s
+
+OK
