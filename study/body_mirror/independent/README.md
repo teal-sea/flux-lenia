@@ -69,3 +69,13 @@ and carried through movement, forecast and arrival alike would pass; that needs 
 engine. Runner gates are read as named true values. Local commit order does not show that nothing
 was run unrecorded. A pass concerns one meal on these 30 states, not a learned body map or a
 necessary mechanism.
+
+## Change after the first run
+
+The first committed version (`23114df6`) was written blind and needed no interface change: it
+accepted the measured record as it stood. Comparing its output with the study's own score then
+showed a naming fault in the checker. The aligned minus west contrast was stored as `A0_minus_W`,
+over the aligned minus average-shift value of the same name. Decisions, components, `J`, the
+packing and overlap parts and the forecast were computed separately and were not affected. The four
+single-shift contrasts are now named `A0_minus_shift_N`, `_E`, `_S` and `_W`, with a test. No check,
+tolerance or rule changed.

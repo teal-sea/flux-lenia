@@ -390,7 +390,7 @@ def state_record(cells, seed, side, family) -> dict:
     c["A0_minus_max_shift"] = q[f"{family}_H"] - shifts[best]
     c["max_shift_minus_M"] = shifts[best] - q[f"{family}_mean"]
     for p in SHIFTS:
-        c[f"A0_minus_{p}"] = q[f"{family}_H"] - shifts[p]
+        c[f"A0_minus_shift_{p}"] = q[f"{family}_H"] - shifts[p]
     cond = conditions(c)
     edge = {"J": c["J"] - P, "A0_minus_T": c["A0_minus_T"] + P, "W_minus_M": c["W_minus_M"] - P}
     return {"contrasts": c, "best_shift": best, "conditions": cond, "success": all(cond.values()),

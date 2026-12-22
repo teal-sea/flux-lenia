@@ -289,6 +289,14 @@ class Scoring(unittest.TestCase):
             self.assertAlmostEqual(r["contrasts"][k], v, 12, k)
         self.assertEqual(r["best_shift"], "S")
 
+    def test_average_and_west_shift_are_reported_apart(self):
+        r = check.score(table(lambda s, x: flat(mirror_W=.40)))["families"]["mirror"]["Y"]["per_seed"]["57"]
+        c = r["contrasts"]
+        self.assertAlmostEqual(c["A0_minus_W"], .07, 12)              # W is the average of the four
+        self.assertAlmostEqual(c["A0_minus_shift_W"], .10, 12)        # the west copy alone
+        self.assertAlmostEqual(c["A0_minus_W"], c["A0_minus_M"] - c["W_minus_M"], 12)
+        self.assertEqual(c["J"], min(c["A0_minus_W"], c["A0_minus_M"], c["A0_minus_B"]))
+
     def test_restoration_subset(self):
         s = check.score(table(lambda s, x: flat(real_mean=.4) if s < 58 else flat()))
         self.assertEqual(s["primary"]["with_native_gain_seeds"], list(range(51, 58)))
