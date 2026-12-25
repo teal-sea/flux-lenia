@@ -30,6 +30,9 @@ TOTAL_TOL = 1e-9        # replay, relative on totals
 BOOK_TOL = 1e-9         # 100-step books, relative
 CONSERVE_TOL = 1e-10    # body + food over the run, relative
 DECAY_TOL = 1e-12       # decay at logged single steps, relative
+BODY_FLOOR = 1e-6       # G_end is judged where the replayed body (all channels) is above this density
+LATE_JUDGED = ("A_end", "G_end_where_body", "F_end")
+PRACTICE_NA_GATES = ("first_meal", "step0_map", "sources_equal_manifest")
 LATE_SEEDS = (51, 56, 61)
 TEST_STEPS = 50000
 F64 = np.float64
@@ -195,22 +198,27 @@ def replay_first(d, start, copy, frozen, faults, tag) -> dict:
     return out
 
 
-def end_gaps(d, state) -> dict:
-    return {k: gap(d[k], a) for k, a in zip(END, state)}
+def end_gaps(d, state, held) -> dict:
+    """End-state differences. G_end covers every cell, G_end_where_body only the cells in `held`."""
+    out = {k: gap(d[k], a) for k, a in zip(END, state)}
+    out["G_end_where_body"] = float(np.max(np.abs(d["G_end"] - state[1])[:, held])) if held.any() else 0.0
+    return out
 
 
-def replay_late(d, copy, frozen, faults, tag) -> dict:
+def replay_late(d, copy, frozen, faults, tag, notes) -> dict:
     late = tuple(d[k] for k in LATE)
     state = R.run(*late, copy, 20, frozen)[:3]
-    out = end_gaps(d, state)
-    held = state[0].sum(axis=0) > 1e-6
-    out["G_end_where_body"] = float(np.max(np.abs(d["G_end"] - state[1])[:, held])) if held.any() else 0.0
-    for k in END:
+    held = state[0].sum(axis=0) > BODY_FLOOR
+    out = end_gaps(d, state, held)
+    if out["G_end"] > FIELD_TOL:
+        notes.append(f"{tag}: G_end differs by {out['G_end']:.3e} over all cells, "
+                     f"{out['G_end_where_body']:.3e} where there is body (only the latter is judged)")
+    for k in LATE_JUDGED:
         faults.need(out[k] <= FIELD_TOL, f"{tag}: replay of the last 20 steps differs in {k} by {out[k]:.3e}")
     other = {"live": "frozen", "frozen": "live"}.get(copy)
     if other:
-        wrong = end_gaps(d, R.run(*late, other, 20, frozen)[:3])
-        own, bad = max(out[k] for k in END), max(wrong.values())
+        wrong = end_gaps(d, R.run(*late, other, 20, frozen)[:3], held)
+        own, bad = max(out[k] for k in LATE_JUDGED), max(wrong[k] for k in LATE_JUDGED)
         out["wrong_rule"] = {"rule": other, **wrong, "largest": bad, "own_largest": own,
                              "times_larger": bad / own if own > 0 else None,
                              "test_can_tell": bad > FIELD_TOL >= own}
@@ -246,8 +254,10 @@ def check_meta(meta, seed, group, T, digests, repo, faults, notes):
     for c in R.COPIES:
         faults.need(isinstance(got, dict) and got.get(c) == digests[c], f"meta: wrong start digest for {c}")
     gates = meta.get("gates")
-    faults.need(isinstance(gates, dict) and gates and all(v is True for v in gates.values()),
-                "meta: not every gate is true")
+    practice_run = group == "outside" and seed not in R.TEST_SEEDS and meta.get("practice") is True
+    faults.need(isinstance(gates, dict) and gates and all(
+        v is True or (practice_run and k in PRACTICE_NA_GATES and v == "not applicable")
+        for k, v in gates.items()), "meta: not every gate is true")
     faults.need(meta.get("complete") is True, "meta: run not marked complete")
     sources = meta.get("source_sha256")
     faults.need(isinstance(sources, dict) and bool(sources), "meta: no source hashes")
@@ -303,7 +313,7 @@ def check_world(repo, runs, seed, outside=None) -> dict:
         books[c] = check_books(d, begin, start, c, T, faults, tag)
         first[c] = replay_first(d, begin, c, frozen, faults, tag)
         if "A_late" in d:
-            last[c] = replay_late(d, c, frozen, faults, tag)
+            last[c] = replay_late(d, c, frozen, faults, tag, notes)
         copies[c] = measures(d, start, T)
     if folder.is_dir():
         known = {f"{c}.npz" for c in R.COPIES} | {"meta.json"}

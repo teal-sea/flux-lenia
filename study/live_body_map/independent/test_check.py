@@ -23,6 +23,7 @@ import replay as R
 
 REPO = Path(__file__).resolve().parents[3]
 SEED = 66
+NA_GATES = ("first_meal", "step0_map", "sources_equal_manifest")
 _REAL_RUN, _CACHE = R.run, {}
 
 
@@ -161,6 +162,60 @@ class Faults(unittest.TestCase):
         good.write_text(json.dumps(score))
         self.caught("score: ", "--score", str(good))
 
+    def set_meta(self, gates, **top):
+        path = self.folder / "meta.json"
+        meta = json.loads(path.read_text())
+        meta.update(top)
+        meta["gates"] = {"finite": True, **gates}
+        path.write_text(json.dumps(meta))
+
+    def test_not_applicable_accepted_in_practice(self):
+        self.set_meta({g: "not applicable" for g in NA_GATES}, practice=True)
+        code, out, _ = self.main()
+        self.assertEqual((code, out["faults"]), (0, []))
+
+    def test_not_applicable_needs_practice_exactly_true(self):
+        for flag in (False, "true", 1):
+            self.set_meta({"first_meal": "not applicable"}, practice=flag)
+            self.caught("meta: not every gate is true")
+
+    def test_not_applicable_refused_for_any_other_gate_or_string(self):
+        for gates in ({"mass_conserved": "not applicable"}, {"first_meal": "n/a"}, {"step0_map": False}):
+            self.set_meta(gates, practice=True)
+            self.caught("meta: not every gate is true")
+
+    def nudge_genome(self, inside_body):
+        """Add 1e-7 to one G_end value of the first copy that has a cell of the wanted kind."""
+        for copy in R.COPIES:
+            with np.load(self.folder / f"{copy}.npz") as z:
+                body = z["A_end"].sum(axis=0)
+            cells = np.argwhere(body > 1e-3 if inside_body else body < 1e-9)
+            if len(cells):
+                y, x = cells[0]
+
+                def bump(d):
+                    d["G_end"][2, y, x] += 1e-7
+                self.edit(copy, bump)
+                return copy
+        self.fail("the practice run has no such cell")
+
+    def test_genome_error_inside_the_body(self):
+        copy = self.nudge_genome(True)
+        self.caught(f"{copy}: replay of the last 20 steps differs in G_end")
+
+    def test_genome_difference_in_nearly_empty_cells_is_only_reported(self):
+        copy = self.nudge_genome(False)
+        code, out, _ = self.main()
+        self.assertEqual((code, out["faults"]), (0, []))
+        world = out["worlds"][0]
+        last = world["replay_last20"][copy]
+        self.assertGreater(last["G_end"], 5e-8)
+        self.assertLessEqual(last["G_end_where_body"], 1e-9)
+        self.assertGreater(out["largest_differences"]["replay_last20.G_end"], 5e-8)
+        self.assertTrue(any(f"{copy}: G_end differs" in n for n in world["notes"]))
+        if "wrong_rule" in last:
+            self.assertTrue(last["wrong_rule"]["test_can_tell"])
+
     def test_score_as_a_list_of_records(self):
         _, out, _ = self.main()
         rows = [{"seed": SEED, "copy": c, "left": m["left"]}
@@ -191,6 +246,24 @@ class Faults(unittest.TestCase):
     def test_no_practice_on_test_seeds(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             practice.main(["--outside", str(OUTSIDE), "--seeds", "51", "--out", "unused"])
+
+
+class Gates(unittest.TestCase):
+    def faults(self, seed, group, outside_practice, gates):
+        meta = {"practice": outside_practice, "gates": gates}
+        found = C.Faults()
+        C.check_meta(meta, seed, group, 50000, {c: "" for c in R.COPIES}, REPO, found, [])
+        return "meta: not every gate is true" in found
+
+    def test_test_worlds_need_exactly_true(self):
+        for seed, group in ((51, "reversal"), (56, "pulse"), (65, "density")):
+            for name in NA_GATES:
+                self.assertTrue(self.faults(seed, group, True, {name: "not applicable"}))
+            self.assertTrue(self.faults(seed, group, True, {"finite": 1}))
+            self.assertFalse(self.faults(seed, group, True, {"finite": True}))
+        # a test seed passed off as an outside world
+        self.assertTrue(self.faults(51, "outside", True, {"first_meal": "not applicable"}))
+        self.assertFalse(self.faults(66, "outside", True, {"first_meal": "not applicable"}))
 
 
 class Seeds(unittest.TestCase):
