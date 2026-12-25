@@ -1,0 +1,83 @@
+Exploratory numbers, computed after the score was known.
+
+1. Food left uneaten in the last fifth of the run, compared with real sensing (1.000 = same, higher = worse fed)
+   seed   live  frozen   flat  blind   twin
+   51  1.151  1.072  1.104  0.705  1.000
+   52  1.110  1.097  1.107  0.728  1.000
+   53  1.112  0.996  1.228  0.812  1.004
+   54  1.217  1.197  1.135  0.751  1.000
+   55  1.345  1.313  1.305  0.846  0.906
+   56  0.829  0.994  0.981  1.995  0.951
+   57  1.013  1.000  1.133  1.361  0.995
+   58  1.164  1.053  0.934  1.034  1.001
+   59  1.050  1.010  1.115  0.934  0.995
+   60  1.012  1.043  1.259  1.282  0.999
+   61  0.993  1.012  1.081  1.466  0.999
+   62  1.121  0.998  1.031  0.970  1.000
+   63  1.056  1.033  1.198  1.420  1.000
+   64  0.972  1.009  1.076  1.687  1.000
+   65  0.981  1.010  1.199  1.272  1.000
+   median, switched: live 1.151, frozen 1.097, flat 1.135, blind 0.751, twin 1.000
+   median, always sensing: live 1.013, frozen 1.010, flat 1.098, blind 1.322, twin 1.000
+
+2. Body pattern still matching the start after 50,000 steps (1 = unchanged)
+   median, switched: food 0.913, live 0.706, frozen 0.774, flat 0.798, blind 0.004
+   median, always sensing: food 0.711, live 0.542, frozen 0.892, flat 0.455, blind 0.103
+   frozen holds better than live in 12 of 15 worlds
+   frozen holds better than real food, switched: 0 of 5
+   frozen holds better than real food, always sensing: 7 of 10
+
+3. Worlds where a copy stands in, by food cutoff (written rule: 5%)
+   live: 0% 3 [0, 0, 3]; 2% 5 [0, 2, 3]; 5% 5 [0, 2, 3]; 7.5% 7 [0, 3, 4]; 10% 7 [0, 3, 4]; 15% 9 [2, 3, 4]; 20% 11 [3, 4, 4]; 30% 12 [4, 4, 4] MEETS
+   frozen: 0% 3 [1, 1, 1]; 2% 8 [1, 3, 4]; 5% 10 [1, 4, 5]; 7.5% 12 [2, 5, 5]; 10% 13 [3, 5, 5] MEETS; 15% 13 [3, 5, 5] MEETS; 20% 14 [4, 5, 5] MEETS; 30% 14 [4, 5, 5] MEETS
+   flat: 0% 1 [0, 1, 0]; 2% 1 [0, 1, 0]; 5% 1 [0, 1, 0]; 7.5% 1 [0, 1, 0]; 10% 2 [0, 1, 1]; 15% 6 [3, 2, 1]; 20% 8 [3, 2, 3]; 30% 9 [3, 3, 3]
+
+4. The same at 5%, averaging food over other stretches of the run
+   live: 10k-20k 7 [1, 2, 4]; 20k-30k 7 [1, 2, 4]; 30k-40k 6 [0, 2, 4]; 40k-50k 5 [0, 2, 3]; 10k-50k 6 [0, 2, 4]
+   frozen: 10k-20k 8 [1, 3, 4]; 20k-30k 8 [1, 3, 4]; 30k-40k 10 [2, 3, 5]; 40k-50k 10 [1, 4, 5]; 10k-50k 7 [0, 3, 4]
+   flat: 10k-20k 1 [1, 0, 0]; 20k-30k 0 [0, 0, 0]; 30k-40k 1 [0, 1, 0]; 40k-50k 1 [0, 1, 0]; 10k-50k 0 [0, 0, 0]
+
+5. Live against frozen, food left (above 1 = the updated map left more uneaten)
+   51 1.073, 52 1.012, 53 1.117, 54 1.017, 55 1.025, 56 0.834, 57 1.013, 58 1.106, 59 1.040, 60 0.971, 61 0.982, 62 1.124, 63 1.022, 64 0.963, 65 0.971
+   live left more in 10 of 15, by 5% or more in 4; frozen left 5% or more above live in 1
+
+6. Food left over time, median of the worlds in each set
+   steps:       0    1000    3000    5000   10000   20000   30000   40000   50000
+   switched       food       384     384     384     384     384     384     384     384     384
+   switched       live       384     419     446     446     443     442     438     433     431
+   switched       frozen     384     417     443     442     431     427     418     413     418
+   switched       flat       384     413     432     435     428     424     424     424     431
+   switched       blind      384     377     294     281     268     273     272     276     284
+   always sensing food       257     257     257     256     255     254     261     263     266
+   always sensing live       257     258     264     265     260     256     266     271     272
+   always sensing frozen     257     258     262     265     265     269     268     269     274
+   always sensing flat       257     278     304     316     298     302     300     298     306
+   always sensing blind      257     449     636     748     680     448     360     359     337
+
+7. After the sensor is switched off (blind): most food left at any recorded step, against the start
+   51: 1.06 times the start, at step 300
+   52: 1.09 times the start, at step 300
+   53: 1.31 times the start, at step 700
+   54: 1.14 times the start, at step 500
+   55: 1.26 times the start, at step 800
+   56: 5.82 times the start, at step 12400
+   57: 3.91 times the start, at step 7800
+   58: 3.06 times the start, at step 6600
+   59: 3.01 times the start, at step 6400
+   60: 3.52 times the start, at step 7800
+   61: 3.37 times the start, at step 17700
+   62: 2.75 times the start, at step 5300
+   63: 3.25 times the start, at step 8400
+   64: 3.47 times the start, at step 34500
+   65: 2.17 times the start, at step 10200
+   blind left less than real sensing at the end, switched: 5 of 5
+   blind left less than real sensing at the end, always sensing: 2 of 10
+
+8. First 20 meals, live minus real sensing (millionths of the food per meal)
+   51 -2.9, 52 -3.6, 53 -31.3, 54 -6.2, 55 -5.9, 56 +6.4, 57 +20.6, 58 +16.8, 59 +6.9, 60 +15.3, 61 +17.6, 62 +16.9, 63 +14.3, 64 +28.5, 65 +19.2
+   largest gap between live and frozen: 0.42
+
+9. Average food per cell at the start (the body map always averages 0.0165)
+   51 0.0234, 52 0.0238, 53 0.0178, 54 0.0241, 55 0.0186, 56 0.0186, 57 0.0152, 58 0.0156, 59 0.0159, 60 0.0165, 61 0.0151, 62 0.0166, 63 0.0157, 64 0.0153, 65 0.0154
+
+10. Middle worlds used for the pictures: switched 52, always sensing 59
