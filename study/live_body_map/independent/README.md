@@ -70,7 +70,8 @@ python -B study/live_body_map/independent/calibrate.py --repo . --out calibratio
 # full check; NEW.json must not exist
 python -B study/live_body_map/independent/check.py --repo . --runs RUNS --out NEW.json --score SCORE.json
 
-# the same in two parts (recommended: one full run takes about four minutes on one core)
+# the same in two parts. Use this under a time limit of 280 seconds: a full run is estimated at
+# 240 to 270 seconds on one core, and each part at about 120 to 150
 python -B study/live_body_map/independent/check.py --repo . --runs RUNS --seeds 51-57 --out part1.json
 python -B study/live_body_map/independent/check.py --repo . --runs RUNS --seeds 58-65 --out part2.json
 python -B study/live_body_map/independent/check.py --merge part1.json part2.json --out NEW.json --score SCORE.json
