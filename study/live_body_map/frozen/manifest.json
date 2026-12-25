@@ -1,0 +1,309 @@
+{
+ "base_commit": "2875bc415d469d8ed5079838a8323b134d554812",
+ "code_commit": "75b51e158384f1c5c610c1b0162dded7132f472a",
+ "schema": "live-body-map-manifest/1",
+ "settings": {
+  "blind_gain": 0.0,
+  "cfg": {
+   "advect_genome": true,
+   "alpha": 0.35,
+   "channels": 3,
+   "dt": 1.0,
+   "e_scale": 1.0,
+   "food_sense": 10.0,
+   "gain_max": 2.5,
+   "genome_dim": 9,
+   "genome_transport": "per_channel",
+   "hidden": 24,
+   "max_step": 0.85,
+   "n_kernels": 16,
+   "r_max": 45.0,
+   "r_min": 3.0,
+   "repulsion_genome_dims": 8,
+   "repulsion_kappa": 3.0,
+   "repulsion_radius": 8.0,
+   "size": 128,
+   "theta_max": 3.141592653589793
+  },
+  "chunk": 100,
+  "copies": [
+   "food",
+   "live",
+   "frozen",
+   "flat",
+   "blind",
+   "twin"
+  ],
+  "food": {
+   "decay": 0.0005,
+   "diffusion": 0.1,
+   "enabled": true,
+   "threshold": 0.3,
+   "uptake": 0.05
+  },
+  "late_seeds": [
+   51,
+   56,
+   61
+  ],
+  "levels": [
+   0.012,
+   0.021,
+   16384
+  ],
+  "light": 0,
+  "species": "SPECIES_001_OSCILLIS",
+  "steps": 50000,
+  "tolerances": {
+   "books": 1e-09,
+   "decayed": 1e-12,
+   "first_meal": 1e-12,
+   "mass": 1e-10
+  },
+  "twin": [
+   7,
+   1e-09
+  ],
+  "world_seed": 442
+ },
+ "software": {
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "d2d4236d8dd982dd69428eb55dd026c4bb49bb32dc5d1139c613a34b9eeecb1a",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "e43c4efdd7ca2fa6bcb8b35ce43a170b682788ca107dde9379338901a6612cef",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "da33b57ea908e318e849aa6eaf22db4e5fb80fb871280ffd20e5f21cd8d070b5",
+  "study/body_mirror/frozen/predictions.json": "5c1575f9ad71fcbec52b8fb0c390ac2adceaeb5ed606425f98c760b01c1e057e",
+  "study/body_mirror/results/raw.json": "2df321cc16a26bef56f242e1c17a19bcbd49c6784dabd1d47e1e2ad8df21966e",
+  "study/cue_accuracy/run_cue.py": "193c49451c9b6d00d41ff5a64f71acdd98a49291869dc0209279967f36a9f172",
+  "study/cue_accuracy/score.py": "21ac36d6cabf4c5a6c88a23e12a4d31a012a76cfad192e071327bc47bb4fb63a",
+  "study/live_body_map/PROTOCOL.md": "db9df1c5c05260a3c36dcf0a34193fd86f24626717c1570f831e5de0f2894292",
+  "study/live_body_map/run_long.py": "09892521f2572ebad56d45cc24964c99625c517570d4b9cda03df4d7994c94f3",
+  "study/live_body_map/score.py": "599e32a76e348e7f711e3fb2ae35fec5267debd5148e10b30a1d98d269d23bc9",
+  "study/marked_l/run_fixture.py": "a4190af141900b486c62f4271c2d1ca0ef995dbc0ef88a6b3d5c543d843aa664",
+  "study/reached_flow/run_reached.py": "e2d881aba7f29fa00af37764b751fd48519a3f5ac18be12d819857d19c47f973",
+  "study/reached_flow/verification/archive-identities.json": "66740c5ebb2563c10f9dc11e36c3248f8f9ebe258bde84a3d059cf2382c6e2c8",
+  "study/threshold_flow/frozen/predictions.json": "3431b95d255c99447c99f6ff3499e5a14b8bf1e55c35a34291bb6064b29aa9fd",
+  "study/threshold_flow/run_fixture.py": "b38f7276f920ebb38a478b88c4c37041ee197472bccf073d5b5df87e712a83f6",
+  "study/triple_law/verify_tiles.py": "6bddd2266730c526797ac4db6f28d288195db7847b180599ab6d4bbafa160558",
+  "study/triple_response/run_fixture.py": "1eb979749c2535010c511a1d7518384ca3ff5e18f9748e91767fa9bf88a403fc"
+ },
+ "worlds": {
+  "51": {
+   "file_sha256": "45878f04390a22843cd49d678e4148b8dba418cbe69cd4da5aba8c48c82c8d59",
+   "first_meal": {
+    "blind": 0.003717681190350135,
+    "flat": 0.0037234574692989503,
+    "food": 0.0037245766399325595,
+    "frozen": 0.0037243810921499198,
+    "live": 0.0037243810921499198
+   },
+   "group": "reversal",
+   "map_sha256": "e46f3f3de1e3ee97f77d864b2f74fd80e946bb0d4440e331c5256ff6e7f87cb5",
+   "path": "study/reached_flow/inputs/reversal/results/modal-51-55/records/51/switch.npz",
+   "state_sha256": "b4e0f7663db76106e2101ccc89fdbdf812b4dbf8a35c1522e78b8fcad592f7de"
+  },
+  "52": {
+   "file_sha256": "2ba2a7e012565d2cac1f2950eeac6d896303d68873b7a733e7cf0c812e1a0469",
+   "first_meal": {
+    "blind": 0.0032874958888357863,
+    "flat": 0.00329369425421869,
+    "food": 0.0032946275626903683,
+    "frozen": 0.0032942793903547123,
+    "live": 0.0032942793903547123
+   },
+   "group": "reversal",
+   "map_sha256": "88c0d7bf07a9916aa901b3270427fd1ff22cbb56ccf162be07576d11098222eb",
+   "path": "study/reached_flow/inputs/reversal/results/modal-51-55/records/52/switch.npz",
+   "state_sha256": "59928c91f725790e8db2492edbb05f9cb33f050e117f5bbc33e8141535d6b7aa"
+  },
+  "53": {
+   "file_sha256": "086904b0af1dd6fb9990881d94ba291936ef2287dd7b71bf678cfdac9c10fe93",
+   "first_meal": {
+    "blind": 0.006449742343699369,
+    "flat": 0.006474898207432809,
+    "food": 0.006477648305956709,
+    "frozen": 0.006473947639293219,
+    "live": 0.006473947639293219
+   },
+   "group": "reversal",
+   "map_sha256": "eeb189d7bf2e670b2b5d0c4b84a2b0d8cd5acec35f0e43f01dae3e960d35d68d",
+   "path": "study/reached_flow/inputs/reversal/results/modal-51-55/records/53/switch.npz",
+   "state_sha256": "e3d016ec8275dea7e24bdf4a3dbb9a7cdaa2aca4a676f727894393d4a5d4d07f"
+  },
+  "54": {
+   "file_sha256": "73bee291720f7826850eb2f94d6ac4c93b278715464d4b1314d8095294b59887",
+   "first_meal": {
+    "blind": 0.00253286385940405,
+    "flat": 0.002538330350930638,
+    "food": 0.0025393574774094313,
+    "frozen": 0.002538748279506897,
+    "live": 0.002538748279506897
+   },
+   "group": "reversal",
+   "map_sha256": "fbf196d4ab5b3374b48f9d8dfa7c1354b2120f2834bd7c683c35bac09ee8ef58",
+   "path": "study/reached_flow/inputs/reversal/results/modal-51-55/records/54/switch.npz",
+   "state_sha256": "05c29543f548544dce4ff55d8ed40450828da7faf99a8b5fae0180afeb06d04b"
+  },
+  "55": {
+   "file_sha256": "7ae7d3eed2cd1d35fa4abdb80acd07fec3dc767dde67dd6b3e1a1adeaf1fbe42",
+   "first_meal": {
+    "blind": 0.005397582323960377,
+    "flat": 0.005423063235956315,
+    "food": 0.005423868712733498,
+    "frozen": 0.005422823833822816,
+    "live": 0.005422823833822816
+   },
+   "group": "reversal",
+   "map_sha256": "739d8d53a053c49affa501805ad767b920468238b6544dcad50aa5217001ac5a",
+   "path": "study/reached_flow/inputs/reversal/results/modal-51-55/records/55/switch.npz",
+   "state_sha256": "9e65b2e213279b6f5c7218ad8fece36971acc73cdb7a807cf851f7ba9069f967"
+  },
+  "56": {
+   "file_sha256": "5d0c1d96ef00eeb1a0152adcd5aaaacb549a66b660a496bb8a73ee5f67657973",
+   "first_meal": {
+    "blind": 0.003506727400504493,
+    "flat": 0.0035054418379382147,
+    "food": 0.003508532239872015,
+    "frozen": 0.0035105581895508962,
+    "live": 0.0035105581895508962
+   },
+   "group": "pulse",
+   "map_sha256": "dffbaae26fe46a9ec79d5a7dab73c9ab0aa67450d42dca203f1d97d067bc00ce",
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/56/always.npz",
+   "state_sha256": "5b3951d070fc6e55e2fe231100bae07fe930b2e72e4e70754155fc74787dfa31"
+  },
+  "57": {
+   "file_sha256": "7a545db5ad5e1f6a4becf4396798d5f0fce32e488ab36d183ca26850e8406404",
+   "first_meal": {
+    "blind": 0.006939890417054764,
+    "flat": 0.0069666957882453685,
+    "food": 0.006969307306922462,
+    "frozen": 0.006972928420818396,
+    "live": 0.006972928420818396
+   },
+   "group": "pulse",
+   "map_sha256": "70fcea33d1e311d89b6d19c257707a63619cf7eae7e404329288be03da4a10e7",
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/57/always.npz",
+   "state_sha256": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619"
+  },
+  "58": {
+   "file_sha256": "bfabd32ed5ec3947c6c40a18a6cb83e676f3b4a407f1e87094a16efcddf8893c",
+   "first_meal": {
+    "blind": 0.007557370072899858,
+    "flat": 0.007600790589632626,
+    "food": 0.007601446313740816,
+    "frozen": 0.007604326687707054,
+    "live": 0.007604326687707054
+   },
+   "group": "pulse",
+   "map_sha256": "e49d8127f7fe2c72aab31ca24fcb9a55708e883c5a3a52d82528c092bbae55eb",
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/58/always.npz",
+   "state_sha256": "360aca356bd6b2eb72890fcbbe492e2de36ff70a194f8fac74298c41469d5fd2"
+  },
+  "59": {
+   "file_sha256": "89994ef032e25593a48257cd3d7808022610660243c8ece434a39e8cb6268861",
+   "first_meal": {
+    "blind": 0.006003039954358121,
+    "flat": 0.006032467911988662,
+    "food": 0.006035418732587961,
+    "frozen": 0.006036764920927574,
+    "live": 0.006036764920927574
+   },
+   "group": "pulse",
+   "map_sha256": "225be71d37279018925474eba2684d85b9d47f6740333bf968c7fe148f915345",
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/59/always.npz",
+   "state_sha256": "37cc4e8a457af32a3b749e4872c1a556785241e39cf39e8181296281b7d209b0"
+  },
+  "60": {
+   "file_sha256": "f26ab6b4e880e680951e0bc9202a4f9d734651d070c6ae39e38ab05282b46d1d",
+   "first_meal": {
+    "blind": 0.0060323736775423215,
+    "flat": 0.006048355740917509,
+    "food": 0.006051193736406901,
+    "frozen": 0.006054083890420365,
+    "live": 0.006054083890420365
+   },
+   "group": "pulse",
+   "map_sha256": "8d1b8fa2ac8bd42537e7669963ec3e8a35e2e066cba5468ded3e45242555867c",
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/60/always.npz",
+   "state_sha256": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7"
+  },
+  "61": {
+   "file_sha256": "d88c1b09d859d4bbf06fd2db3158549edd418dbcd808d58eea7f8c8712749954",
+   "first_meal": {
+    "blind": 0.007469695243672994,
+    "flat": 0.0074793570604872895,
+    "food": 0.007481324363150571,
+    "frozen": 0.007484937743027138,
+    "live": 0.007484937743027138
+   },
+   "group": "density",
+   "map_sha256": "3a56973868373df9329def31455c4cc1314ab730f821a3445699c6812de47289",
+   "path": "density/results/modal-61-65/records/61/normal_on.npz",
+   "state_sha256": "47f1b04b6999782e0b9da5e990651fc0687561be52c848de8b5015a4b9d91fff"
+  },
+  "62": {
+   "file_sha256": "be0da718fbfce8703ac65fc15aec4cc5482735f3b44a947d2fdb9dca2756b595",
+   "first_meal": {
+    "blind": 0.005680347207654224,
+    "flat": 0.005710402627704638,
+    "food": 0.0057120520894461645,
+    "frozen": 0.005714701874993487,
+    "live": 0.005714701874993487
+   },
+   "group": "density",
+   "map_sha256": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+   "path": "density/results/modal-61-65/records/62/normal_on.npz",
+   "state_sha256": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68"
+  },
+  "63": {
+   "file_sha256": "141860d32cf75e24917a6335289f962282f78a59057c016dfbea24b853c45274",
+   "first_meal": {
+    "blind": 0.00696660464432584,
+    "flat": 0.006987244484945379,
+    "food": 0.00699018208290022,
+    "frozen": 0.006992866401751954,
+    "live": 0.006992866401751954
+   },
+   "group": "density",
+   "map_sha256": "4eef2ec9e85beb8523fc62b70ab1b8bab4caa3a8bbb40ae63a56e88ec84d1066",
+   "path": "density/results/modal-61-65/records/63/normal_on.npz",
+   "state_sha256": "03ec7f8a80ec1868dd3295e318ade1ef313cb455db435c569bb3ce273dfb11f1"
+  },
+  "64": {
+   "file_sha256": "9c41ffe0b5dcd65b03a8ee814775d0321b4f691271e2c4f90fbe4b438064c03b",
+   "first_meal": {
+    "blind": 0.007352786420129422,
+    "flat": 0.007363679276736002,
+    "food": 0.0073665147551466885,
+    "frozen": 0.007370909370973727,
+    "live": 0.007370909370973727
+   },
+   "group": "density",
+   "map_sha256": "6bd2323888b744960a5c95b87f1d6eb0da6217fee42a7a2a20f385253e41fd57",
+   "path": "density/results/modal-61-65/records/64/normal_on.npz",
+   "state_sha256": "804fcd21d06d98a7c7309caa742db61867ac3940595c6c2f4683b41419c08ecf"
+  },
+  "65": {
+   "file_sha256": "420726e7d43e43c3a9104fd3a559949a2fdc5ce3c898883176ff8b273bc58d57",
+   "first_meal": {
+    "blind": 0.00831849952816129,
+    "flat": 0.008324958948220398,
+    "food": 0.008326989619054934,
+    "frozen": 0.008330559271320873,
+    "live": 0.008330559271320873
+   },
+   "group": "density",
+   "map_sha256": "e5d2d8f7c76add93306923f4c6ebb96ee5ad08edc04de4ae7a8e9a95feee958a",
+   "path": "density/results/modal-61-65/records/65/normal_on.npz",
+   "state_sha256": "c73620e0863d5d55d6c456047a1581aec8a498bddbd0b8d68859dcd9ada1f81e"
+  }
+ }
+}
