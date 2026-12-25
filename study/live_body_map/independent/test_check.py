@@ -43,7 +43,9 @@ def synthetic_start():
     k = np.fft.fftfreq(128)
     smooth = np.exp(-(k[:, None] ** 2 + k[None, :129] ** 2) * 600.0)
     field = lambda: np.real(np.fft.ifft2(np.fft.fft2(rng.standard_normal((128, 128))) * smooth))
-    A = np.stack([np.maximum(field() * 8.0, 0.0) for _ in range(3)])
+    y, x = np.mgrid[:128, :128]
+    disc = (y - 64) ** 2 + (x - 64) ** 2 < 24 ** 2       # a body with empty room around it
+    A = np.stack([np.maximum(field() * 8.0, 0.0) * disc for _ in range(3)])
     G = np.stack([np.full((128, 128), v) for v in rng.standard_normal(9)])
     return A, G, np.full((128, 128), 0.02)
 
