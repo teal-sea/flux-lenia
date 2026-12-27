@@ -120,12 +120,14 @@ def measure(A, G, F, u) -> dict:
 
 
 def build_run(species: str, seed: int, arm: str, food_on: bool, transport: str = "mean",
-              kappa: float = 0.0, food_sense: float = 0.0) -> SimpleNamespace:
+              kappa: float = 0.0, food_sense: float = 0.0, *, genome_data=None) -> SimpleNamespace:
     """Everything one run needs before its first step (shared by scripts/gpu_batch.py).
 
     Returns a namespace with: data, w (World), cfg, params (numpy, tagged), p (jax), food, u,
     A, G, F (initial state), M0, total0, centres ((ya, xa), (yb, xb))."""
-    data = json.loads((ROOT / "outputs" / "species" / f"{species}_genome.json").read_text())
+    data = genome_data
+    if data is None:
+        data = json.loads((ROOT / "outputs" / "species" / f"{species}_genome.json").read_text())
     w = nf.World.from_json(data, seed=seed)
     w.cfg = dataclasses.replace(w.cfg, advect_genome=True, genome_transport=transport)
     cfg, params = nu.tagged(w.cfg, {k: np.asarray(v) for k, v in w.params.items()})

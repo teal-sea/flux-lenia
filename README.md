@@ -54,6 +54,18 @@ feeding threshold, every reached gap had the same sign, and it overshot every
 reached gap. Result, limits, run labels and a replay that needs no original Git
 history: [study/FLOW_REPLAY.md](study/FLOW_REPLAY.md).
 
+**Genome turnover studies:** [dragnet/REPLAY.md](dragnet/REPLAY.md) asks whether
+OSCILLIS worlds keep changing their mix of genome vectors over 300,000 steps.
+With mutation added where nearby genomes differ, a chase rule and local food
+readings, all five new worlds met the study's win rule against a matched run
+without mutation. With a map-wide signal instead of local food, four of five
+did. Two setups whose random mutation bursts ended at step 50,000 won in one
+of five and none of five. The mutation is an engineered rule, a control
+without the chase term also kept changing in all five worlds, and each
+condition ran once per world. The studies make no claim about species or
+predation. The saved statistics can be rescored offline with
+`python3 -B -m dragnet.replay`.
+
 ## Run it
 
 ```bash

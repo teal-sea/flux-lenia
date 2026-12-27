@@ -1,0 +1,22 @@
+{
+  "required": [
+    "engine/__init__.py",
+    "engine/mutation.py",
+    "engine/neural_field.py",
+    "engine/novelty_oracle.py",
+    "engine/nutrient.py",
+    "scripts/food_selection.py",
+    "scripts/gpu_batch.py",
+    "reversal/__init__.py",
+    "reversal/run.py",
+    "reversal/batch.py",
+    "common/__init__.py",
+    "common/batch.py",
+    "outputs/species/SPECIES_001_OSCILLIS_genome.json",
+    "unseen/inputs.json",
+    "climate/ops/guest_run.sh"
+  ],
+  "globs": [
+    "climate/*.py"
+  ]
+}

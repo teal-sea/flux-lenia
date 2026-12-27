@@ -126,6 +126,12 @@ class Config:
     # (last genome row) has zero FiLM weights and enters nowhere else.
     food_sense: float = 0.0
 
+    # Locality diagnostic (docs/OSCILLIS-LOCALITY.md). False leaves every path untouched. When
+    # True and food_sense != 0, engine.nutrient.transport replaces each extracted food feature
+    # channel by its unweighted spatial mean over the world's two map axes, broadcast to every
+    # cell before W1f. The food map itself and the feeding dynamics are never changed.
+    food_spatial_mean: bool = False
+
     @property
     def window(self) -> int:
         """Transport stencil radius. Bilinear splitting of a displacement

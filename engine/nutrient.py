@@ -46,6 +46,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from engine import neural_field as nf
+from engine.mutation import mutate_genome
 
 
 @dataclass(frozen=True)
@@ -79,12 +80,18 @@ def react(A, F, food: Food):
     return A_new, F_new
 
 
-def react_stats(A, F, food: Food):
-    """react, plus the totals eaten (sum of uptake) and decayed (sum of decay) this step."""
-    Atot = jnp.sum(A, axis=0)
+def uptake(Atot, F, food: Food):
+    """Food converted to body at each site of the transported field."""
     U = F * (1.0 - jnp.exp(-food.uptake * Atot))
     if food.threshold > 0.0:
         U = U * Atot ** 2 / (Atot ** 2 + food.threshold ** 2)
+    return U
+
+
+def react_stats(A, F, food: Food):
+    """react, plus the totals eaten (sum of uptake) and decayed (sum of decay) this step."""
+    Atot = jnp.sum(A, axis=0)
+    U = uptake(Atot, F, food)
     frac = jnp.where(Atot > 0.0, A / jnp.where(Atot > 0.0, Atot, 1.0), 0.0)
     gain = U[None] * frac                       # per channel, sums to U where body exists
     loss = food.decay * A
@@ -99,15 +106,22 @@ def diffuse(F, D: float):
     return F + D * lap
 
 
-def _step_core(A, Gf, F, light, p, bank, cfg: nf.Config, food: Food):
-    """One step; returns (A, Gf, F, eaten, decayed) with the step's food totals."""
+def transport(A, Gf, F, light, p, bank, cfg: nf.Config):
+    """Transport body and genome to their sites of food uptake."""
     khat, ksrc = bank
     U = nf.perceive(A, khat, ksrc)
     # food as brain input (off unless cfg.food_sense != 0: the branch is not traced at 0.0)
     Ff = nf.food_features(F, p, bank, cfg) if cfg.food_sense != 0.0 else None
+    # Locality diagnostic: per-channel map-wide mean of this world's features, never of F.
+    if cfg.food_spatial_mean and Ff is not None:
+        Ff = jnp.broadcast_to(jnp.mean(Ff, axis=(-2, -1), keepdims=True), Ff.shape)
     E, gain, theta = nf.sensorimotor(U, A, Gf, light, p, cfg, Ff)
     dy, dx = nf.flow_field(E, gain, theta, A, cfg, Gf)
-    A, Gf = nf.reintegrate(A, Gf, dy, dx, cfg)
+    return nf.reintegrate(A, Gf, dy, dx, cfg)
+
+
+def _step_core(A, Gf, F, light, p, bank, cfg: nf.Config, food: Food):
+    A, Gf = transport(A, Gf, F, light, p, bank, cfg)
     eaten = decayed = jnp.zeros(())
     if food.enabled:
         A, F, eaten, decayed = react_stats(A, F, food)
@@ -144,3 +158,31 @@ def rollout_logged(A, Gf, F, light, p, bank, cfg: nf.Config, food: Food, n_steps
     z = jnp.zeros(())
     (A, Gf, F, eaten, decayed), _ = jax.lax.scan(body, (A, Gf, F, z, z), None, length=n_steps)
     return A, Gf, F, eaten, decayed
+
+
+def rollout_mutating(A, Gf, F, light, p, bank, cfg, food, n_steps, *, key=None,
+                     start_step=0, mutation_rate=0.0, threshold=0.05, bound=1.0):
+    """Use a fixed run key and the number of completed steps across calls."""
+    if mutation_rate == 0.0:
+        return rollout_logged(A, Gf, F, light, p, bank, cfg, food, n_steps)
+    return _mutated_scan(A, Gf, F, light, p, bank, cfg, food, n_steps, key=key,
+                         start_step=start_step, mutation_rate=mutation_rate,
+                         threshold=threshold, bound=bound)
+
+
+@partial(jax.jit, static_argnames=("cfg", "food", "n_steps", "mutation_rate", "threshold", "bound"))
+def _mutated_scan(A, Gf, F, light, p, bank, cfg, food, n_steps, *, key=None,
+                   start_step=0, mutation_rate=0.0, threshold=0.05, bound=1.0):
+    if key is None or not cfg.advect_genome:
+        raise ValueError("heritable mutation needs a run key and genome advection")
+
+    def body(carry, _):
+        a, g, f, eaten, decayed, i = carry
+        a, g, f, e, d = _step_core(a, g, f, light, p, bank, cfg, food)
+        g = mutate_genome(a, g, jax.random.fold_in(key, i), cfg.repulsion_genome_dims,
+                          mutation_rate, threshold, bound)
+        return (a, g, f, eaten + e, decayed + d, i + 1), None
+
+    z = jnp.zeros(())
+    state, _ = jax.lax.scan(body, (A, Gf, F, z, z, start_step), None, length=n_steps)
+    return state[:5]
