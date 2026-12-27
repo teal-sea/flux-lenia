@@ -1,0 +1,20 @@
+{
+  "arm_idx": 3,
+  "arm": "shutoff_fusion_fixed69",
+  "mut_mode": "burst_mild",
+  "shutoff_step": 50000,
+  "interact_mode": "fusion_block",
+  "sense_mode": "fixed69",
+  "primary_control": "ctrl_fusion_fixed69",
+  "world": 84,
+  "steps": 300000,
+  "recorded_steps": 300000,
+  "invalid": false,
+  "reason": null,
+  "max_drift": 1.5725506850276662e-14,
+  "wall_seconds": 5184.779377577,
+  "sha256": {
+    "series.npz": "b5ba55139e6a7bee1495b88e60db775e8874729661ec47d176ffab5247d47787",
+    "frames.npz": "4e4b09f3295fc1beb86578991c2685d2798361a4322e014f8470eb94177f75c3"
+  }
+}

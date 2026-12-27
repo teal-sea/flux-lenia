@@ -1,0 +1,20 @@
+{
+  "arm_idx": 2,
+  "arm": "shutoff_chase_climate",
+  "mut_mode": "burst_wild",
+  "shutoff_step": 50000,
+  "interact_mode": "chase_run",
+  "sense_mode": "climate",
+  "primary_control": "ctrl_chase_climate",
+  "world": 83,
+  "steps": 300000,
+  "recorded_steps": 300000,
+  "invalid": false,
+  "reason": null,
+  "max_drift": 1.6547397147507366e-14,
+  "wall_seconds": 5411.818024337001,
+  "sha256": {
+    "series.npz": "00d0ce6d32a3bab50b200ce75139374e71d98314a5cd3206c0b205381fdf83c2",
+    "frames.npz": "25287d0d6685f9d9e3788c3b277f86efd727a30313d38e8be73a00783dcb8244"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "commit": "315e2d83c09fd13a10ca1e63c4035864d2c611fb",
+  "files": {
+    "climate/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "climate/audit.py": {
+      "bytes": 14242,
+      "sha256": "fe9b5ef1f682236bc64a791fb0ae9d1898e6f55e48acdc8f21fa4a4ca29062e0"
+    },
+    "climate/compare.py": {
+      "bytes": 4072,
+      "sha256": "ae1eeb7c863992ecf24a1c58b587046cb98bd0070574e4dae1160f2b4760da28"
+    },
+    "climate/figures.py": {
+      "bytes": 10873,
+      "sha256": "a523bf532e459a033da2f4244118e1cd8760f5fcdcdc5059b862e39bbeb3663f"
+    },
+    "climate/local.py": {
+      "bytes": 10160,
+      "sha256": "7e478badbde0d04923d47d7f730523e3ff212da070086b127b7d9d94699c1e38"
+    },
+    "climate/ops/guest_run.sh": {
+      "bytes": 3886,
+      "sha256": "fa303f293217f83aeaa3750f488e26c154d2bde206fcf28216939f70cb2554bf"
+    },
+    "climate/recount.py": {
+      "bytes": 14600,
+      "sha256": "50c855eb0eec4bf9c8029f4e20ef84acb7a53adae9d6c5715ff662bd8fe684b2"
+    },
+    "climate/run.py": {
+      "bytes": 30282,
+      "sha256": "0cda3259b3b2be2d919394f05ad3f5f44d16bd50e0831157fd19b698be1996fe"
+    },
+    "common/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "common/batch.py": {
+      "bytes": 34254,
+      "sha256": "4e2acfa6a7e88cf9eba38684d8529183de770eba35aca13a1565337d34b17e54"
+    },
+    "dragnet/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dragnet/boat_fleet.py": {
+      "bytes": 18202,
+      "sha256": "5f6a638aca187c1bab32bdea740e5f799ad74db008d4ed0c77444b65253cb068"
+    },
+    "dragnet/guest_shard.sh": {
+      "bytes": 2219,
+      "sha256": "03cdf5166f5549c0a67312fd8a6a8dae80f9f830dd2d8090b61d5e13ea0c8ce2"
+    },
+    "dragnet/render.py": {
+      "bytes": 5636,
+      "sha256": "917e4673276f67c385906c005695d9cbd875a48cd2fec3f7c7f299189212f754"
+    },
+    "dragnet/sweep.py": {
+      "bytes": 18802,
+      "sha256": "073d08c8783e94829b82dcaf94e6bcf57b8d62bcad7670baf63601efb8e04c4b"
+    },
+    "engine/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "engine/mutation.py": {
+      "bytes": 1403,
+      "sha256": "e39a50eb75af617a904dc4b3f27706d692b8480917505d413c258304f7ac4404"
+    },
+    "engine/neural_field.py": {
+      "bytes": 31385,
+      "sha256": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1"
+    },
+    "engine/novelty_oracle.py": {
+      "bytes": 26111,
+      "sha256": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b"
+    },
+    "engine/nutrient.py": {
+      "bytes": 8521,
+      "sha256": "c6496efaedc9c6d85f32b0b9ab85f6dc372f4988d43c6afa71cfa9d78ea7a87e"
+    },
+    "outputs/species/SPECIES_001_OSCILLIS_genome.json": {
+      "bytes": 48673,
+      "sha256": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb"
+    },
+    "reversal/__init__.py": {
+      "bytes": 59,
+      "sha256": "20580708735b4c4e6f7cc99fa5f7424a40addc71ae7ab1a10c6833dbf3ffff5e"
+    },
+    "reversal/batch.py": {
+      "bytes": 10484,
+      "sha256": "1d173a65cb3820f592b81f75428c81113f3c2d86e8ed3d08988c7c7a390c303b"
+    },
+    "reversal/run.py": {
+      "bytes": 10336,
+      "sha256": "89428d528d60f2ef3692db5d723b8314481d5279f149b375a138f41718f4b324"
+    },
+    "scripts/food_selection.py": {
+      "bytes": 12092,
+      "sha256": "6128842c6ea4f2fd712209a4d7270e7acd229490b8d786f7956adea69e0af14f"
+    },
+    "scripts/gpu_batch.py": {
+      "bytes": 17860,
+      "sha256": "e2154e4202d2831abdb933b8712af5aae4c33ec78bf8d84951d79fde6aa52631"
+    },
+    "unseen/inputs.json": {
+      "bytes": 6455,
+      "sha256": "200e19d610c5856c32b69926999e60837ffbd385b69ab4165b2c476972991569"
+    }
+  },
+  "guest_sha256": "03cdf5166f5549c0a67312fd8a6a8dae80f9f830dd2d8090b61d5e13ea0c8ce2",
+  "tarball_sha256": "92f67cb758957a5018c38c9c808fe553537f3b2bcd8e74c7376f31ae549f6325"
+}
