@@ -1,16 +1,20 @@
 # flux-lenia
 
-![Four 128 by 128 dishes of OSCILLIS world 57 after 50,000 steps when the frozen starting body map is slid 32 cells north, east, south or west at 1 cell per 500 steps. Dotted outlines mark the starting spot; cyan outlines mark the 32-cell shifted map spot; warm density shows the relocated creature inside each shifted outline. Beside it: 40 of 40 slid runs within 2.2 cells, 7.9e-15 max relative mass drift, 2,736 of 2,736 values and verdicts matched between the scorer and a blind NumPy checker.](docs/figures/hero.svg)
+A continuous cellular automaton where simulated creatures move, eat and divide in a closed dish. Food becomes body mass, and decay turns it back into food. A small network with fixed random weights controls movement. Nothing is trained.
 
-*What the picture shows: the earlier **straight** 32-cell slide ([`gradual_body_map`](study/gradual_body_map/README.md)) on reused seeds `56` to `65`, world 57 drawn. It is not the newer square-loop test. "Within 2.2 cells" is the best-matching body shift, measured after scoring. The 2,736 matched values compare two scorings of the saved runs, not a second simulation of them.*
+**Can you steer a creature without moving its food?** For OSCILLIS, we replaced the signal at its food sensor with an inverted picture of its own starting shape. The body followed that picture across the dish. On a harder [square route](study/loop_body_map/REPORT.md), it matched the starting pattern at the end of every tour but sometimes missed a corner along the way.
 
-Mass-conserving continuous cellular automata with an advected per-cell genome field and closed-dish nutrient cycling. The local update is a small sensory-motor network with fixed, randomly drawn weights (nothing is trained), wrapped in flux-form reintegration transport, so mass is conserved to floating-point rounding (largest relative drift in the earlier 50,000-step studies with food uptake, decay and diffusion: `1.1e-14`).
+[Reproduce the results](#reproduce) · [Browse 16 studies](study/README.md) · [How the simulator works](#how-the-dynamics-work)
 
-**In short**
+![Four copies of OSCILLIS world 57 after a straight slide north, east, south or west. Warm colors show body density, dotted outlines mark the start and cyan outlines mark the target.](docs/figures/hero.svg)
 
-- **Conservation is architectural, not penalized.** Each cell's mass moves to a sub-cell destination and splits bilinearly across a partition of unity, while food uptake and body decay exchange equal and opposite quantities.
+*The [straight slide](study/gradual_body_map/README.md), not the square route. World 57 is shown. On worlds 56 to 65, the best pattern match finished within 2.2 cells of the target in all 40 runs, measured after scoring. The 2,736 comparisons are two scorings of the same records, not a second simulation.*
+
+## What the experiments show
+
+- **Mass stays in the dish.** Each cell distributes its mass among neighboring cells. What one cell gains, another cell or the food supply loses. In the 50,000-step steering studies, the largest relative change in total mass was `1.1e-14`.
 - **A map of the creature's own body, fed to its food sensor, can hold and move it ([`study/`](study/README.md), 16 studies, 9 on sensor cues and steering).** Frozen at the start, it can be jumped or slid 32 cells and the body mostly follows. This was shown on reused worlds `56` to `65`.
-- **New: round a square and home, on 10 worlds new to steering: missed.** Both directions completed in `7/10` worlds (`2/5` and `5/5` by group); the rule needed `8/10` and at least 3 per group. An [independent replay](study/loop_body_map/verification/README.md) reproduced the score. [Protocol](study/loop_body_map/PROTOCOL.md), [score](study/loop_body_map/results/score.json), [report](study/loop_body_map/REPORT.md).
+- **New: round a square and back.** Both directions completed in `7/10` worlds (`2/5` and `5/5` by group). That missed the requirement of `8/10` overall and at least 3 in each group. An [independent checker](study/loop_body_map/verification/README.md) replayed short sections and reproduced the score from the saved runs. [Protocol](study/loop_body_map/PROTOCOL.md) · [Score](study/loop_body_map/results/score.json) · [Report](study/loop_body_map/REPORT.md).
 - **Two-lineage selection and genome turnover ([`docs/`](docs/GPU-CAMPAIGN-2026-11-18.md), [`dragnet/`](dragnet/REPLAY.md)).** Replacing mean genome advection with exact per-channel transport removed an earlier `10`-point neutral drift artifact (`<= 3.4e-15`). Across a 7,173-run 30-species scan and 300,000-step horizons, OSCILLIS met the takeover rule with food sensing both on and off (opposite winners), and sensing did not significantly raise the 30-species selection count (`p = 0.1185`). A setup with localized boundary mutation and a chase term sustained genome-vector turnover in `5/5` unseen worlds.
 - **Misses stay listed beside passes.** Sensor and steering protocols were committed locally before their test runs (not a public preregistration). See each study for what its independent check covers.
 
@@ -77,7 +81,7 @@ Nine studies ([index](study/README.md#part-ii-sensor-cues-and-body-map-steering-
 | Both loops completed and each body left at most `5%` more food than with the unmoved map | `6/10` worlds |
 | Unmoved map held the body / stood in for real sensing | `10/10` / `7/10` worlds |
 
-The final pattern hit is a correlation test. It does not mean the body returned to the exact spot: the median circular center-of-mass offset was `17.15` cells (a different measure from the straight slide's `2.2`-cell best shift). The two directions share one starting world, so they are not independent trials.
+The final pattern hit measures how closely the arrangement of denser and thinner regions resembles the starting pattern. It does not mean all the mass returned to its original position. The median circular center-of-mass offset was `17.15` cells, compared with `10.6` even when the map stayed still. [See the pattern and the mass side by side](study/loop_body_map/figures/return_vs_com.png). The two directions share one starting world, so they are not independent trials.
 
 | Sudden 32-cell jump (`study/moved_body_map`) | Gradual 1-cell / 500-step slide (`study/gradual_body_map`) |
 | --- | --- |
@@ -134,6 +138,7 @@ The November 2026 two-lineage selection series ([`docs/GPU-CAMPAIGN-2026-11-18.m
 | `engine/` | `neural_field.py` (perception, FiLM MLP, flow, reintegration), `nutrient.py` (food, neutral tag, mutation), `novelty_oracle.py`, `render.py` |
 | `study/` | 16 mechanistic studies on spatial response, flow forecasts, sensor cues and body-map steering ([`study/README.md`](study/README.md)) |
 | `dragnet/`, `climate/` | 300,000-step genome-turnover search, 5-world confirmation and offline rescoring ([`dragnet/REPLAY.md`](dragnet/REPLAY.md)) |
+| `chase/`, `timeleague/`, `tournament/` | Matched contests, their starting conditions and the [chase reversal study](docs/OSCILLIS-CHASE.md) |
 | `density/`, `locality/`, `fixed/`, `late/`, `reversal/` | 300,000-step OSCILLIS feeding-threshold and sensory-signal follow-ups (saved checkpoints `51` to `65` are reused in `study/`) |
 | `hunts/`, `outputs/` | 2026-08-28 discovery campaign records, curated species genomes (`outputs/species/`), and November campaign logs |
 | `docs/` | Architecture ([`ARCHITECTURE.md`](docs/ARCHITECTURE.md)), measurement post-mortems ([`FINDINGS.md`](docs/FINDINGS.md)), [`ROADMAP.md`](docs/ROADMAP.md), and dated campaign design/result docs |

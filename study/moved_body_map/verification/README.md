@@ -30,6 +30,8 @@ The checker's full output is [independent-check.json](independent-check.json).
 
 ## One single-cell genome replay note (world 56, south)
 
+**Correction:** The original explanation below is superseded by the [transport erratum](#erratum-added-after-the-run-genome-transport). The measured discrepancy stands; its cause is unknown.
+
 In `per_channel` genome transport, genome components 0 to 2 belong to channel 0, 3 to 5 to channel 1, and 6 to 8 to channel 2; each group divides by its own channel's density plus `1e-8`. The protocol masked `G_end` where *total* body density `A_end.sum(axis=0)` exceeds `1e-6`, rather than where that channel's own density exceeds `1e-6`.
 
 In `world 56, south` at cell `(row 18, col 40)`, total density is `8.0e-6` while channel 2's density is `6.7e-61`. At that empty-channel cell, genome component 8 differs by `2.04e-9` against the `1e-9` limit (even replaying in JAX on a different CPU differs by `1.13e-9` there, while `A_end` agrees to `9.8e-11`, `F_end` to `4.5e-14`, and `G_end` in world 61 agrees to `4.7e-14`).
