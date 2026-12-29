@@ -2,7 +2,7 @@
 
 Yes, in these matchups. Reversing the chase rule changed the winner in 51 of 80, and in 49 of them the win went to the side newly assigned to move away. See the [findings](../chase/results/boat-cpu-92001-92040/README.md).
 
-This page is a plain-English public version of the protocol. The question, game list, scoring and pass marks were fixed on 29 December 2026, before any of the new games. They did not change. The [run itself did](#what-changed-during-the-run).
+This page is a plain-English public version of the protocol. The question, game list, scoring and pass marks were fixed on 29 December 2026 UTC, before any of the new games. They did not change. The [run itself did](#what-changed-during-the-run).
 
 **On timing:** the order of events comes from our own local records. There is no independent public timestamp, so this is not a public preregistration.
 

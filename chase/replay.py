@@ -1,4 +1,4 @@
-"""Check the public chase evidence and reproduce every published number from it.
+"""Check the public chase evidence and reproduce the scores, diagnostics and matchup table.
 
     python -B -m chase.replay
 
