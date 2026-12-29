@@ -24,7 +24,15 @@ Turn on light sensitivity in the middle or at the edge of the same simulated sha
 
 A passive tracer followed material that was blind at the start; it did not prevent that material from responding later where it mixed with sensing material. By step 400, a median **94.2%** of the mass in scattered runs was in locations with **30% to 50%** local sensitivity. That band was chosen **post hoc** to describe the saved frames, not to decide success. In 10/12 starts, the whole pattern approached more under a lamp dimmed to 40% with all material sensing than with scattered sensitivity under the full lamp. That is consistent with spreading a weaker signal through the pattern; it does not establish that scattering and dimming are equivalent.
 
-**Separate proposed test.** Qualify a pattern that stays intact throughout a dark trial. Then compare a fixed minority whose light response remains tied to that material, rather than averaging into its blind neighbors, with matched dim-light and dark controls. This would test whether the minority can pull the rest along without spreading the light response. It is not part of the results here.
+## Completed follow-up: intact hosts, no steering
+
+The dark screen tested two starts for each of 31 candidate types: **9 of 62** starts passed, and only **TENDRIL, NODULUS and BIFIDA** passed on both starts. The follow-up gave a fixed 40% of material a permanent light response without passing that response to the blind 60%. Across the six admitted starts, two layouts and three lamp directions, **30 of 36** permanent-minority trials stayed intact, but **none met the steering rule**. Layouts and directions reuse the same starts.
+
+The best intact whole-body approach closed **0.8914%** of the starting distance; the blind material in that trial closed **1.7188%** of its own starting distance. Both had to exceed **5%** as well as beat matched darkness. Even full-body sensing reached only **0.5474%** whole-body approach at best. Dark stability did not establish mobility under these lamps, so this miss does not isolate a limitation of minority sensing.
+
+<img src="visuals/intact/overview.png" width="760" alt="Tendril, Nodulus and Bifida at lamp onset. Thirty of 36 trials with 40% sensing stayed intact; none passed the steering test. The best approaches were 0.8914% with minority sensing and 0.5474% with full sensing, from different trials, both below the 5% mark.">
+
+[Full findings and all dark failures](results/intact/FINDINGS.md) · [Recorded observations](visuals/intact/hosts.gif) · [Offline replay](REPLAY_INTACT.md)
 
 ## Methods and offline replay
 
@@ -34,6 +42,8 @@ From the repository root, follow the prerequisites in [REPLAY.md](REPLAY.md):
 python -B -m study.light.replay
 ```
 
-This verifies four canonical raw archives and reproduces all 372 held-out scores offline from saved observations. It does not rerun the simulations. The discovery protocols for [sensitivity placement](graft/PROTOCOL.md), [contact and mixing](fusion/PROTOCOL.md) and [timed flashes](flash/PROTOCOL.md), and the [held-out protocol](fable/PROTOCOL.md) document the design. Collection records, hardware descriptions and source manifests accompany the raw archives. Local freeze and capture stamps describe the order recorded during the study, not independently verifiable timestamps or public preregistration. `fable/` and `results/fable/` are historical paths for the held-out placement test.
+This verifies four canonical raw archives and reproduces all 372 held-out scores offline from saved observations. It does not rerun the simulations. The discovery protocols for [sensitivity placement](graft/PROTOCOL.md), [contact and mixing](fusion/PROTOCOL.md) and [timed flashes](flash/PROTOCOL.md), and the [held-out protocol](fable/PROTOCOL.md) document the design. Collection records, hardware descriptions and source manifests accompany the raw archives. Local freeze and capture stamps describe the order recorded during those earlier runs, not independently verifiable timestamps or public preregistration. `fable/` and `results/fable/` are historical paths for the held-out placement test.
+
+For the [intact-host follow-up](REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore the 62 dark-screen and 156 assay records offline. The [pre-run protocol](intact/PROTOCOL.md) gives the qualification and steering rules.
 
 [Back to the study index](../README.md)
