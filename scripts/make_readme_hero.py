@@ -106,7 +106,7 @@ def build_svg(font_style_block: str) -> str:
     lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" role="img" aria-labelledby="t d">',
         '<title id="t">flux-lenia: mass-conserving neural cellular automata steered by a sliding frozen body map</title>',
-        '<desc id="d">Left: four 128 by 128 dishes of OSCILLIS world 57 after 50,000 steps when the frozen starting body map is slid 32 cells north, east, south or west at 1 cell per 500 steps. Dotted outlines mark the old home spot; cyan outlines mark the 32-cell shifted map spot; warm density shows the relocated creature inside each shifted outline. Right: 40 of 40 slid runs settle within 2.2 cells of target, 7.9e-15 max relative mass drift, 2,736 values and verdicts matched between JAX and the independent NumPy checker.</desc>',
+        '<desc id="d">Left: four 128 by 128 dishes of OSCILLIS world 57 after 50,000 steps when the frozen starting body map is slid 32 cells north, east, south or west at 1 cell per 500 steps. Dotted outlines mark the old home spot; cyan outlines mark the 32-cell shifted map spot; warm density shows the relocated creature inside each shifted outline. Right: 40 of 40 slid runs settle within 2.2 cells of target, 7.9e-15 max relative mass drift, 2,736 values and verdicts matched between two scorings of the saved data: the scorer and the independent NumPy checker.</desc>',
         '<rect width="840" height="500" fill="#000000"/>',
         font_style_block,
     ]
@@ -170,7 +170,7 @@ def build_svg(font_style_block: str) -> str:
         '<line x1="492" y1="331" x2="820" y2="331" stroke="#2b2b2b"/>',
         '<text x="492" y="388" font-family="Manrope, Arial, sans-serif" font-size="48" font-weight="520" fill="#f3f3f3" letter-spacing="-1.8" style="font-variant-numeric:tabular-nums">2,736 / 2,736</text>',
         '<text x="492" y="416" font-family="Manrope, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#f3f3f3">values &amp; verdicts matched</text>',
-        '<text x="492" y="441" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="500" fill="#898989">JAX engine vs blind NumPy checker</text>',
+        '<text x="492" y="441" font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="500" fill="#898989">two scorings of saved data</text>',
         '<text x="492" y="484" font-family="Manrope, Arial, sans-serif" font-size="13" font-weight="500" fill="#898989">0.80 target match · +1.6% food · 7/10 at 5% bar</text>',
         '</svg>',
     ]

@@ -30,6 +30,10 @@ These are local commits. Their order is not a public preregistration.
 
 The checker's full output is [independent-check.json](independent-check.json).
 
+## Erratum, added after the run: genome transport
+
+The pinned `per_channel` code in [`engine/neural_field.py`](../../../engine/neural_field.py) (`reintegrate`, lines 475 to 488) sums the arriving mass over the three channels and applies it to all 9 shared genome rows. There are no separate blocks of genome rows per channel (`g // 3`), and nothing is divided by one channel's density. The `g // 3` in the independent replay is that checker's choice of which cells to mask for each genome row, not how genomes are transported. "per-channel `G_end`" above names the transport mode. The measured values, the mask and the decisions stand; no code, data or score has changed.
+
 ## Machine logs
 
 During staging, machines with other processor steppings (`26/68`, `25/17`, `25/160`) were rejected and deleted within seconds before any files were uploaded, so both groups ran on the same `AMD EPYC` `26/2` processor model and pinned software bundle used in `study/moved_body_map` and `study/live_body_map`. Both final machines finished on the first attempt (`guest-pulse.txt` in 37.3 minutes, `guest-density.txt` in 44.6 minutes). All six copies of every world ran on one machine. The script they ran is [guest_run.sh](guest_run.sh).
