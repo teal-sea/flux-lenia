@@ -1,0 +1,114 @@
+{
+ "complete": true,
+ "copies": [
+  "home",
+  "north",
+  "east",
+  "south",
+  "west",
+  "twin"
+ ],
+ "final_map_sha256": {
+  "east": "929aefee5431eb2066a4407c5582fd8d947df34ed156ca4f9c23c509c93a30dd",
+  "home": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+  "north": "a50eb3ac4316f65279275329d41c0f3747b5530f2f7c4ca6ed450ade03471504",
+  "south": "62782f2a07f93a9586eee2e08f6462250b8bf9507f5a8c70dd12e42e3e96d5ea",
+  "twin": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+  "west": "b127921fab3749b3a883e1db2eab9abdc152218e09c6583c4c76ad637bbc326a"
+ },
+ "first_meal": {
+  "east": "not applicable",
+  "home": {
+   "abs": 0.0,
+   "arm": "mirror_H",
+   "got": 0.005714701874993487,
+   "published": 0.005714701874993487
+  },
+  "north": "not applicable",
+  "south": "not applicable",
+  "twin": "not applicable",
+  "west": "not applicable"
+ },
+ "gates": {
+  "archive_and_settings": true,
+  "books_balanced": true,
+  "decayed_equals_rate_times_arrived": true,
+  "finite": true,
+  "first_meal": true,
+  "manifest": true,
+  "map_digests": true,
+  "mass_conserved": true,
+  "no_negative_density": true,
+  "same_machine": true,
+  "schedule": true
+ },
+ "group": "density",
+ "machine": {
+  "cpu": "AMD EPYC",
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "max_rel_drift": {
+  "east": 4.450551981425372e-15,
+  "home": 2.562439019608547e-15,
+  "north": 3.101899865841926e-15,
+  "south": 3.101899865841926e-15,
+  "twin": 2.5624390196703343e-15,
+  "west": 3.641360712075304e-15
+ },
+ "max_shift": 32,
+ "practice": false,
+ "seed": 62,
+ "slide_period": 500,
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "d2d4236d8dd982dd69428eb55dd026c4bb49bb32dc5d1139c613a34b9eeecb1a",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "e43c4efdd7ca2fa6bcb8b35ce43a170b682788ca107dde9379338901a6612cef",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "da33b57ea908e318e849aa6eaf22db4e5fb80fb871280ffd20e5f21cd8d070b5",
+  "study/body_mirror/results/raw.json": "2df321cc16a26bef56f242e1c17a19bcbd49c6784dabd1d47e1e2ad8df21966e",
+  "study/cue_accuracy/run_cue.py": "193c49451c9b6d00d41ff5a64f71acdd98a49291869dc0209279967f36a9f172",
+  "study/cue_accuracy/score.py": "21ac36d6cabf4c5a6c88a23e12a4d31a012a76cfad192e071327bc47bb4fb63a",
+  "study/gradual_body_map/PROTOCOL.md": "4e7136c9e2ae44ac4942629fb1c0078dc24c5380a0d39b9885f21018d682edcd",
+  "study/gradual_body_map/run_gradual.py": "ac43fc2d2bb89fd7e6e520cfbff6655864a1b1ab140cd4eb98ae9f9d96630e4a",
+  "study/gradual_body_map/score.py": "9acc2a4a026ad0e93ca4f73a205c5f2a8971ca57a9ce768283f19f0b10ea8d59",
+  "study/marked_l/run_fixture.py": "a4190af141900b486c62f4271c2d1ca0ef995dbc0ef88a6b3d5c543d843aa664",
+  "study/moved_body_map/results/score.json": "c315e97ba760977eacecf6a50dfcb1f20fc90a1b5e1f48d6c2d6e6de30875d7c",
+  "study/reached_flow/run_reached.py": "e2d881aba7f29fa00af37764b751fd48519a3f5ac18be12d819857d19c47f973",
+  "study/reached_flow/verification/archive-identities.json": "66740c5ebb2563c10f9dc11e36c3248f8f9ebe258bde84a3d059cf2382c6e2c8",
+  "study/threshold_flow/frozen/predictions.json": "3431b95d255c99447c99f6ff3499e5a14b8bf1e55c35a34291bb6064b29aa9fd",
+  "study/threshold_flow/run_fixture.py": "b38f7276f920ebb38a478b88c4c37041ee197472bccf073d5b5df87e712a83f6",
+  "study/triple_law/verify_tiles.py": "6bddd2266730c526797ac4db6f28d288195db7847b180599ab6d4bbafa160558",
+  "study/triple_response/run_fixture.py": "1eb979749c2535010c511a1d7518384ca3ff5e18f9748e91767fa9bf88a403fc"
+ },
+ "start_file": null,
+ "start_sha256": {
+  "east": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68",
+  "home": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68",
+  "north": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68",
+  "south": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68",
+  "twin": "67673125df448a16bb7528a8d7c90df27347c508f3c2ef2d4d201e9e3c7014ad",
+  "west": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68"
+ },
+ "start_state_sha256": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68",
+ "step1_map_sha256": {
+  "east": "2326ef269743f34763ad2c97182e979d15cfc287cabe91aadb9c783d614da4ae",
+  "home": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+  "north": "5629e5c6ecde11f52b026cf9a46a4b84fd7dfee07444aac33c1911f4813c2260",
+  "south": "c74cba340a17d812fb3d6ef9eaa4bf3075987594d0a10dfe93d8ac11802733b6",
+  "twin": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+  "west": "e3b4509f281badc108fce0dab438e0b6aa416c3aa85b76c164cc9b20d8af3e5b"
+ },
+ "steps": 50000,
+ "wall_seconds": {
+  "east": 591.968018793,
+  "home": 606.816353639,
+  "north": 601.246659524,
+  "south": 593.9089231989999,
+  "twin": 594.693780574,
+  "west": 587.4760636890001
+ }
+}
