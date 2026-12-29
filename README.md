@@ -4,7 +4,17 @@
 
 Mass-conserving continuous cellular automata with learned local dynamics, an advected per-cell genome field, and closed-dish nutrient cycling. The local update is a differentiable sensory-motor network wrapped in flux-form reintegration transport, so mass is conserved to floating-point rounding (`~1e-16` relative without food, `<= 7.9e-15` over 50,000 steps with food uptake, decay and diffusion).
 
-**In short**
+## Does it matter which part senses light?
+
+Moving the same light sensitivity from the middle of a simulated pattern to its edge changed where the material ended up. In the [held-out light study](study/light/results/fable/FINDINGS.md), edge sensing beat core sensing on whole-pattern approach in **11 of 12 matched starts**, by a median **5.38 percentage points**. Scattered sensing passed the rule for moving initially blind material in **5 of 12 starts** (10 required). No intact swimmer was demonstrated: 11 starts were already unsuitable, and the remaining pattern split even in darkness.
+
+<img src="study/light/visuals/placement.gif" width="760" alt="Five saved steps of three copies of start 2101 under a north lamp. The same 40% sensing mass starts in the core, at the edge or scattered. Blue means zero local sensitivity, amber means full sensitivity and pale means 40%. The scattered copy turns pale as the material mixes.">
+
+*Watch the speckles in the right dish fade. The white ring marks the lamp. This is one held-out example, not the average: for this particular lamp, the core beat the edge.*
+
+[See all 12 starts](study/light/results/fable/FINDINGS.md) · [Static comparison](study/light/visuals/mixing.png) · [Study and film](study/light/README.md) · [Offline replay](study/light/REPLAY.md)
+
+## In short
 
 - **Conservation is architectural, not penalized.** Each cell's mass moves to a sub-cell destination and splits bilinearly across a partition of unity, while food uptake and body decay exchange equal and opposite quantities.
 - **Sensor maps lock onto the body and steer it across the dish ([`study/`](study/README.md), 15 studies).** On unfamiliar food layouts, showing the true food map gave no one-step feeding gain (`0/15` seeds passed), whereas an inverted map of the creature's own body density increased one-step intake in lifelong-sensing states (`10/10` pulse and density seeds, `10/15` overall) and held those 10 creatures in place over 50,000 steps. Shifting that frozen starting body map 32 cells steered the creature to the new location in `10/10` worlds (`39/40` direction runs when slid 1 cell per 500 steps; `40/40` within `2.2` cells of target, `+1.6%` median late food cost, `7/10` worlds inside the strict `5%` bar where `8` were needed).
@@ -26,6 +36,7 @@ Each study fixed its decision rule before running its test panel. Detailed limit
 | Live vs frozen body map (50k steps) | Can a live or frozen body map replace real food sensing over 50,000 steps? | 15 worlds x 6 copies | **missed overall** (`6/15` live, `10/15` frozen; `12` needed); frozen map held **9/10** lifelong worlds within `5%` on food and **10/10** in place | [`live_body_map`](study/live_body_map/README.md) |
 | Sudden 32-cell map jump (50k steps) | Does shifting the frozen starting body map 32 cells steer the creature? | 10 lifelong worlds x 6 copies | **steers (`10/10` worlds, `36/40` runs)**; `5%` food check **missed (`2/10`, `+5.9%` median food left)** | [`moved_body_map`](study/moved_body_map/README.md) |
 | Gradual 32-cell map slide (50k steps) | Does sliding the frozen map 1 cell per 500 steps eliminate the feeding cost? | 10 lifelong worlds x 6 copies | **steers (`10/10`, `39/40`, `40/40` within `2.2` cells)**; food cost cut to **`+1.6%` median**, **`7/10` at `5%` bar** (missed `8/10` by 1 world) | [`gradual_body_map`](study/gradual_body_map/README.md) |
+| Light-sensitivity placement | Does it matter where the same 40% of mass starts sensing light? | One-start discovery; 12 matched held-out starts | Edge beat core for the whole pattern: **`11/12`, median `+5.38 pp`**. Scattered sensing missed the initially blind-material rule: **`5/12`**, `10` required. No intact swimmer. | [Light study](study/light/README.md), [held-out report](study/light/results/fable/FINDINGS.md) |
 | Genome turnover at 300k steps | Does localized boundary mutation sustain genome-vector turnover on new worlds? | 96-run search + 5 unseen worlds | **passed (`5/5` worlds with local food, `4/5` map-wide)**; engineered mutation rule, control without chase also turned over in `5/5` | [`dragnet/REPLAY.md`](dragnet/REPLAY.md), [`OSCILLIS-CONFIRM`](docs/OSCILLIS-CONFIRM.md) |
 | Chase reversal | Does changing which side chases change who wins? | 80 OSCILLIS matchups x 3 chase settings x 2 positions, from 5 source histories | **supported**: reversing the rule changed the winner in `51/80`, `49` of them toward the side newly pushed away; its direction, not tracked movement, was tested | [`findings`](chase/results/boat-cpu-92001-92040/README.md), [`OSCILLIS-CHASE`](docs/OSCILLIS-CHASE.md), [`chase/replay.py`](chase/replay.py) |
 
@@ -39,6 +50,8 @@ python3 -B study/replay.py          # exact-math spatial studies: ring, law, til
 python3 -B -m dragnet.replay        # rescore the 96-run search and 5-world confirmation
 python3 -B -m chase.replay          # rescore the chase reversal games (Python 3.13.5, NumPy 2.5.2)
 ```
+
+For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline.
 
 Run the JAX engine, full one-step simulator replays, discovery loop and interactive viewport:
 
@@ -115,6 +128,7 @@ The November 2026 two-lineage selection series ([`docs/GPU-CAMPAIGN-2026-11-18.m
 | --- | --- |
 | `engine/` | `neural_field.py` (perception, FiLM MLP, flow, reintegration), `nutrient.py` (food, neutral tag, mutation), `novelty_oracle.py`, `render.py` |
 | `study/` | 15 self-contained mechanistic studies on spatial response, flow forecasts, sensor cues and body-map steering ([`study/README.md`](study/README.md)) |
+| `study/light/` | Separate light-sensitivity discovery and held-out study, recordings and offline rescoring ([`study/light/README.md`](study/light/README.md)) |
 | `dragnet/`, `climate/` | 300,000-step genome-turnover search, 5-world confirmation and offline rescoring ([`dragnet/REPLAY.md`](dragnet/REPLAY.md)) |
 | `density/`, `locality/`, `fixed/`, `late/`, `reversal/` | 300,000-step OSCILLIS feeding-threshold and sensory-signal follow-ups (checkpoints `51` to `65` reused in `study/`) |
 | `hunts/`, `outputs/` | 2026-08-28 discovery campaign records, curated species genomes (`outputs/species/`), and November campaign logs |

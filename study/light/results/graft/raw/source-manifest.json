@@ -1,0 +1,198 @@
+{
+  "commit": "60a705708a0024a122d92177637ac402a8111b72",
+  "lane": "graft",
+  "files": {
+    "engine/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "engine/mutation.py": {
+      "bytes": 1403,
+      "sha256": "e39a50eb75af617a904dc4b3f27706d692b8480917505d413c258304f7ac4404"
+    },
+    "engine/neural_field.py": {
+      "bytes": 31385,
+      "sha256": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1"
+    },
+    "engine/novelty_oracle.py": {
+      "bytes": 26111,
+      "sha256": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b"
+    },
+    "engine/nutrient.py": {
+      "bytes": 8521,
+      "sha256": "c6496efaedc9c6d85f32b0b9ab85f6dc372f4988d43c6afa71cfa9d78ea7a87e"
+    },
+    "engine/oracle.py": {
+      "bytes": 10202,
+      "sha256": "710e1a3edfda6ceca5e79b3768090a87166ce4937a4b160c8484f2028e11d689"
+    },
+    "engine/physics.py": {
+      "bytes": 10955,
+      "sha256": "c935ae1fabda81f47351829d942d094d4c9f6308c08049c106b212d782bb95a2"
+    },
+    "engine/render.py": {
+      "bytes": 6948,
+      "sha256": "86e5ebd56f66a673a07f095a431bc3f98e5934adb6e7218fb9db0257d4448d27"
+    },
+    "outputs/species/SPECIES_001_OSCILLIS_genome.json": {
+      "bytes": 48673,
+      "sha256": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb"
+    },
+    "outputs/species/SPECIES_002_MITOSA_genome.json": {
+      "bytes": 48675,
+      "sha256": "4c1338e822582ec601f9981d08a1fb4d54adb3244770976a9f5927545a387005"
+    },
+    "outputs/species/SPECIES_003_VAGRANT_genome.json": {
+      "bytes": 48657,
+      "sha256": "27f1c26b9f5175db0f0c0cb99481e37ee7ecdaba2888d0421f42fc444953b688"
+    },
+    "outputs/species/SPECIES_004_CORONA_genome.json": {
+      "bytes": 48621,
+      "sha256": "0da285bf22b6a4ba4aad54b9be69e605544e3ff677b79d7028fbedf20fea50e2"
+    },
+    "outputs/species/SPECIES_005_SPLITTER_genome.json": {
+      "bytes": 48612,
+      "sha256": "f429a8f57f95cee69d9cb45b07493432853b03d544bf81e734388bcfecb023ca"
+    },
+    "outputs/species/SPECIES_006_DRIFTER_genome.json": {
+      "bytes": 48675,
+      "sha256": "506c620f88ecc35643654745d64f04817a7293cf92f354df0cc818ce4d5ca51f"
+    },
+    "outputs/species/SPECIES_007_NUCLEUS_genome.json": {
+      "bytes": 48611,
+      "sha256": "80eeac3d74c15ec04a7198eabb2c7dd0aba418d98f25109c8716f06abdbfb41c"
+    },
+    "outputs/species/SPECIES_008_TENDRIL_genome.json": {
+      "bytes": 48651,
+      "sha256": "ece1c21950a49fe5e556e9080ea6974db3b251859a11e064b85311eefce6d057"
+    },
+    "outputs/species/SPECIES_009_ARBORIS_genome.json": {
+      "bytes": 48648,
+      "sha256": "29aec7005262788f916cb7a83c4644152efe6fe6ec3baff85f9a80f8d36d37d3"
+    },
+    "outputs/species/SPECIES_010_CILIATA_genome.json": {
+      "bytes": 48581,
+      "sha256": "bedd35db272bed5282a9b2a5cc35baa6f9672bcdb9e70606feb5f827d37b4252"
+    },
+    "outputs/species/SPECIES_011_FLAGELLA_genome.json": {
+      "bytes": 48591,
+      "sha256": "605b408266e55ca548862266bb8732f6d5ddb188cae860e03a9d38808e664a30"
+    },
+    "outputs/species/SPECIES_012_GLOBULA_genome.json": {
+      "bytes": 48619,
+      "sha256": "df90679ba2b8925adec4a5838d565c4cd0735131b8e3d56760b7d37817c65796"
+    },
+    "outputs/species/SPECIES_013_HELIX_genome.json": {
+      "bytes": 48660,
+      "sha256": "a8a1ef53ffccaad7ef14ec8aab9435dc288045fae776357947c3eb9112af16e6"
+    },
+    "outputs/species/SPECIES_014_LUMINA_genome.json": {
+      "bytes": 48569,
+      "sha256": "771ab56323112ec2b10c93f81a60e0305c4077712d141abc1df47afded39d17f"
+    },
+    "outputs/species/SPECIES_015_MEDUSA_genome.json": {
+      "bytes": 48706,
+      "sha256": "28c670df2522ec71aca6ad3cd6a56ad2f62851441c287ad4ec7cdca60ec9ce69"
+    },
+    "outputs/species/SPECIES_016_NODULUS_genome.json": {
+      "bytes": 48725,
+      "sha256": "d21145f0623fa45bb40b1ce62482e7fe07d8ca411e1de05a8db11f5478a55ce4"
+    },
+    "outputs/species/SPECIES_017_ORBITA_genome.json": {
+      "bytes": 48746,
+      "sha256": "ca4f3eb9cb9e955d57660e90deb6fb668e5f14a4b43a9465d3bf3d09b19fce83"
+    },
+    "outputs/species/SPECIES_018_PULSARA_genome.json": {
+      "bytes": 48497,
+      "sha256": "323dddce26e74b7aaf24f910d0b6562a2f2961b54d7ff89bd31de3005a4dc32d"
+    },
+    "outputs/species/SPECIES_019_QUASARIA_genome.json": {
+      "bytes": 48555,
+      "sha256": "d1dce6e0dc7ce30fe2dba6c0c9aefcdf0744c4d59a4dfa788cea1f448abba9de"
+    },
+    "outputs/species/SPECIES_020_RADIATA_genome.json": {
+      "bytes": 48608,
+      "sha256": "d35ffb2ab69f74213affc79e174ec6dda486dcc04e51ccaaeaa1c80fdc8c6d14"
+    },
+    "outputs/species/SPECIES_021_SPIRALIS_genome.json": {
+      "bytes": 48612,
+      "sha256": "cf41f344511eba32de436284d2aea96ba404125d971d1b2c335c56c345b193e3"
+    },
+    "outputs/species/SPECIES_022_TORQUATA_genome.json": {
+      "bytes": 48617,
+      "sha256": "9e8a071e4f8d227ca77de24fa79c2075ecba3d37fc7d6912a045dba2cf5fc8ef"
+    },
+    "outputs/species/SPECIES_023_UNDULA_genome.json": {
+      "bytes": 48630,
+      "sha256": "ca4e7de16256b133fcb61ecc1c2ced1ce2fd64827840f8ce0e69b26e44726d8b"
+    },
+    "outputs/species/SPECIES_024_VESICA_genome.json": {
+      "bytes": 48591,
+      "sha256": "c72c3f5d917113adea8940b427016f17283357b6ba2935714024978bf9784517"
+    },
+    "outputs/species/SPECIES_025_XENIA_genome.json": {
+      "bytes": 48647,
+      "sha256": "bcc3e843d0969f92b1935553401955d755c825d24924e71a50534ed10fba362d"
+    },
+    "outputs/species/SPECIES_026_YGGRA_genome.json": {
+      "bytes": 48528,
+      "sha256": "6aac710ffc47646ac84bbcec721619c4b0cb0077b72a2ac23ebfcb1ec5ce214f"
+    },
+    "outputs/species/SPECIES_027_ZONATA_genome.json": {
+      "bytes": 48637,
+      "sha256": "2b9d6bd252e5e4c9ab71f0d32199c3578e7e6d23d84d30e4e357e9929bc4ef65"
+    },
+    "outputs/species/SPECIES_028_ANTENNA_genome.json": {
+      "bytes": 48676,
+      "sha256": "601556818fc8a6897743e0214241c53a94c0923599c181800f11d017019d43ec"
+    },
+    "outputs/species/SPECIES_029_BIFIDA_genome.json": {
+      "bytes": 48638,
+      "sha256": "ba752f54a2aee34630d9e48ebac7a200c8bf11d7125f7a1eb39f85f75f1de040"
+    },
+    "outputs/species/SPECIES_030_CATENA_genome.json": {
+      "bytes": 48570,
+      "sha256": "88637546a7b3fe423340a85da4e67c27907fdb37fc4544dbd2cca69b9fa0e13d"
+    },
+    "study/light/SPEC.md": {
+      "bytes": 5745,
+      "sha256": "c4a5e074cef2fbc6fe10265e0f525693375d3a20065510639c75125fc7ab7791"
+    },
+    "study/light/graft/PROTOCOL.md": {
+      "bytes": 9944,
+      "sha256": "d6f5a28d809bd2292691545bb32b2cafe89f0f0a7c29fbaba4078697860233da"
+    },
+    "study/light/graft/helpers.py": {
+      "bytes": 30743,
+      "sha256": "a16048a9d08bc8e438c5882e23606a3afe9f742cb40ca7f73669ca3a5f47299c"
+    },
+    "study/light/graft/run.py": {
+      "bytes": 16017,
+      "sha256": "86e7d60f0f2ef9757bed1142c88ed598ba6880b66aad723c5d77d4a544005007"
+    },
+    "study/light/graft/score.py": {
+      "bytes": 21335,
+      "sha256": "8cdbe3776106219863c86cc9d1ffc0823235d9ae0c996eccff880f46dfa0a804"
+    },
+    "study/light/graft/test_graft.py": {
+      "bytes": 21987,
+      "sha256": "2388ab8608e37c663c624598d995919c363ebfbeaf63952b258e33b5eb57ad07"
+    },
+    "study/light/inputs/SPECIES_901_SYNTH001_genome.json": {
+      "bytes": 33771,
+      "sha256": "b9f727129f10419652352e8028ebf30f13340bbef32f6877c3bffa2f30a55e5e"
+    },
+    "study/light/inputs/roster.json": {
+      "bytes": 517180,
+      "sha256": "e70046b90eb13cfd948b8f3dcbf59f2bbfabdac5bc0ff19c3c51364d9e04b36f"
+    },
+    "study/light/ops/guest_run.sh": {
+      "bytes": 3672,
+      "sha256": "72a528dd0849afb67c017679535659d9d267ebd8fb68cd661d2c5cacd2f7900b"
+    }
+  },
+  "tarball_sha256": "4845774d81bb97a9184de5ee295a68f9afb73cdfa8b7d0c82e0d969de051926f",
+  "tarball_bytes": 606622,
+  "guest_sha256": "72a528dd0849afb67c017679535659d9d267ebd8fb68cd661d2c5cacd2f7900b",
+  "file_count": 47
+}

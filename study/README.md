@@ -1,11 +1,13 @@
 # Spatial response, sensor cues and body-map steering
 
-This directory holds **15 linked studies** on OSCILLIS (`SPECIES_001_OSCILLIS`, seed 442 world, exact mass-and-nutrient conservation). They split into two parts:
+The **15-study OSCILLIS arc** (`SPECIES_001_OSCILLIS`, seed 442 world, exact mass-and-nutrient conservation) splits into two parts:
 
 1. **One-step spatial patterns and flow forecasts (7 studies):** what geometric features or pre-transport flow fields of a starting layout predict how switching on food sensing changes one step of feeding (`triple_response`, `marked_l`, `triple_law`, `pair_response`, `threshold_flow`, `reached_flow`, `response_law`).
 2. **Sensor cues and 50,000-step body-map steering (8 studies):** what the food sensor actually responds to on 300,000-step reached checkpoints, whether an inverted map of the creature's own body replaces food coordinates, and whether shifting or sliding that frozen body map steers the creature across the dish (`cue_accuracy`, `body_mirror`, `donor_mirror`, `scaled_donor`, `donor_total`, `live_body_map`, `moved_body_map`, `gradual_body_map`).
 
-Offline verification across the repository root (needs only Python 3 and NumPy; runs no simulation):
+**Separate study: [Where light sensitivity starts](light/README.md).** A one-start screen led to a held-out test on 12 matched starts. Edge sensing beat core sensing on whole-pattern approach in 11 of 12 (median +5.38 percentage points), but scattered sensing missed the initially blind-material rule (5 of 12, 10 required). The study did not demonstrate an intact swimmer. See the [recordings and results](light/README.md) and [offline replay](light/REPLAY.md).
+
+Offline verification for the OSCILLIS arc, from the repository root (needs only Python 3 and NumPy; runs no simulation):
 
 ```sh
 python3 -B study/verify_arc.py     # checksums, blind NumPy comparisons & report claims for the 8-study cue/steering arc
