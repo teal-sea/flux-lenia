@@ -36,6 +36,10 @@ In `world 56, south` at cell `(row 18, col 40)`, total density is `8.0e-6` while
 
 Tolerances are never widened after a run, so `independent-check.json` leaves world 56 marked invalid (9 valid worlds) while `score.json` scores all 10. **No study verdict or reading changes:** with world 56 treated as an open invalid slot, `world_follows` still passes (9 of 10, with 4 of 5 in `pulse` and 5 of 5 in `density`), `steers_and_feeds` still misses (at most 2 of 10), both controls still pass (9 of 10 each), every single direction still passes `follows` (8 or 9 of 10), and the reading is still `steers at a feeding cost`.
 
+## Erratum, added after the run: genome transport
+
+The pinned `per_channel` code in [`engine/neural_field.py`](../../../engine/neural_field.py) (`reintegrate`, lines 475 to 488) sums the arriving mass over the three channels and applies it to all 9 shared genome rows. There are no separate blocks of genome rows per channel (`g // 3`), and nothing is divided by one channel's density. The first two paragraphs of the world 56 note above say otherwise and are wrong: that explanation of the difference is unsupported. The measured values, the total-density mask and the decisions stand. World 56 is still invalid in the independent check, its cause is not established here, and no tolerance, code, data or score has changed.
+
 ## Machine logs
 
 During staging, one rented machine had a different processor stepping (`26/68` instead of `26/2`) and was deleted in 6 seconds before anything was uploaded. Both final machines (`pulse` and `density`) used the same `AMD EPYC` `26/2` processor and pinned software bundle and finished on the first attempt (`guest-pulse.txt` in 45.9 minutes, `guest-density.txt` in 32.8 minutes). All six copies of every world ran on one machine. The script they ran is [guest_run.sh](guest_run.sh).
