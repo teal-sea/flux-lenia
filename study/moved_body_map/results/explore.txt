@@ -1,0 +1,52 @@
+Exploratory numbers, computed after the score was known.
+
+1. Match to the shifted map vs match to the old home after 50,000 steps (40 shifted runs)
+   unmoved home match to start: median 0.892 (range 0.564 to 0.938)
+   shifted copies match to their own target: median 0.591 (range 0.403 to 0.787)
+   shifted copies match to old home: median 0.043 (range -0.183 to 0.416)
+   target match exceeds home match in 40 of 40 shifted runs
+
+2. The 4 shifted runs (out of 40) that missed the written 'follows' rule
+   world 59 east : target 0.441, home 0.267 (gap +0.174), nearest other south 0.470 (gap -0.029), half home 0.437
+   world 60 west : target 0.429, home 0.122 (gap +0.307), nearest other north 0.236 (gap +0.193), half home 0.469
+   world 62 north: target 0.587, home 0.416 (gap +0.170), nearest other south 0.286 (gap +0.301), half home 0.446
+   world 64 south: target 0.530, home -0.033 (gap +0.562), nearest other north 0.430 (gap +0.100), half home 0.397
+
+3. Best 2D rank-correlation grid shift (dy, dx) of final body vs starting body
+   home  target ( +0, +0): median error 0.0 cells, within 5 cells in 10 of 10 worlds (max 1.4)
+   north target (-32, +0): median error 1.0 cells, within 5 cells in 10 of 10 worlds (max 3.0)
+   east  target ( +0,+32): median error 1.4 cells, within 5 cells in 9 of 10 worlds (max 48.1)
+   south target (+32, +0): median error 1.2 cells, within 5 cells in 10 of 10 worlds (max 2.2)
+   west  target ( +0,-32): median error 1.7 cells, within 5 cells in 10 of 10 worlds (max 3.2)
+   twin  target ( +0, +0): median error 0.0 cells, within 5 cells in 10 of 10 worlds (max 1.4)
+
+4. Crossover time (first step where match to shifted map overtakes match to old home)
+   crossed over in 40 of 40 shifted runs: median step 6600, interquartile 4800 to 9750, range 2400 to 20400
+
+5. Food left uneaten in the last fifth (40,100 to 50,000), divided by unmoved home (1.000 = same)
+   seed   north   east  south   west   twin   mean_shift
+   56   0.949  0.962  0.929  0.941  0.997     0.945
+   57   1.073  1.165  1.056  1.175  1.000     1.117
+   58   0.920  1.097  0.929  0.927  0.995     0.968
+   59   1.059  1.053  1.168  1.155  0.999     1.109
+   60   1.109  1.097  0.980  1.190  1.000     1.094
+   61   1.084  1.081  1.120  1.059  0.998     1.086
+   62   1.014  0.999  1.161  0.953  1.000     1.032
+   63   1.098  1.233  1.014  1.196  1.002     1.135
+   64   1.040  1.052  1.031  1.042  1.000     1.041
+   65   1.101  1.047  1.085  1.103  1.000     1.084
+   40 shifted runs: median 1.0594 (+5.9%), IQR 1.0105 to 1.1048, range 0.9202 to 1.2325
+   better fed than home (<1.00): 10 of 40; within 5%: 16 of 40; within 10%: 28 of 40; within 15%: 32 of 40
+
+6. Sensitivity of 'steers and feeds' to the food cutoff and averaging window
+   by food cutoff (40k-50k): 2% 2/10 (11/40); 5% 2/10 (14/40); 7.5% 3/10 (19/40); 10% 4/10 (25/40); 12.5% 6/10 (29/40); 15% 6/10 (29/40); 20% 10/10 (35/40) MEETS
+   at 5% across windows: 0k-10k 1/10 (4/40); 10k-20k 1/10 (4/40); 20k-30k 2/10 (9/40); 30k-40k 2/10 (13/40); 40k-50k 2/10 (14/40)
+
+7. Food bump during transit vs after arrival (median food left across all 10 worlds)
+   steps:        0    1000    3000    5000   10000   20000   30000   40000   50000
+   home:     256.8   258.2   262.4   265.3   264.5   268.9   268.3   268.8   273.9
+   shifts:   256.8   283.3   309.7   309.5   302.4   299.0   291.9   286.9   285.3
+   peak food during run vs start: shifted median 1.26x (max 1.75x)
+
+8. Correlation across the 40 shifted runs between target match and food ratio: r = -0.078
+   Middle worlds picked for figures: pulse 60, density 65
