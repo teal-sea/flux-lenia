@@ -27,6 +27,7 @@ Each study fixed its decision rule before running its test panel. Detailed limit
 | Sudden 32-cell map jump (50k steps) | Does shifting the frozen starting body map 32 cells steer the creature? | 10 lifelong worlds x 6 copies | **steers (`10/10` worlds, `36/40` runs)**; `5%` food check **missed (`2/10`, `+5.9%` median food left)** | [`moved_body_map`](study/moved_body_map/README.md) |
 | Gradual 32-cell map slide (50k steps) | Does sliding the frozen map 1 cell per 500 steps eliminate the feeding cost? | 10 lifelong worlds x 6 copies | **steers (`10/10`, `39/40`, `40/40` within `2.2` cells)**; food cost cut to **`+1.6%` median**, **`7/10` at `5%` bar** (missed `8/10` by 1 world) | [`gradual_body_map`](study/gradual_body_map/README.md) |
 | Genome turnover at 300k steps | Does localized boundary mutation sustain genome-vector turnover on new worlds? | 96-run search + 5 unseen worlds | **passed (`5/5` worlds with local food, `4/5` map-wide)**; engineered mutation rule, control without chase also turned over in `5/5` | [`dragnet/REPLAY.md`](dragnet/REPLAY.md), [`OSCILLIS-CONFIRM`](docs/OSCILLIS-CONFIRM.md) |
+| Chase reversal | Does changing which side chases change who wins? | 80 OSCILLIS matchups x 3 chase settings x 2 positions, from 5 source histories | **supported**: reversing the rule changed the winner in `51/80`, `49` of them toward the side newly pushed away; its direction, not tracked movement, was tested | [`findings`](chase/results/boat-cpu-92001-92040/README.md), [`OSCILLIS-CHASE`](docs/OSCILLIS-CHASE.md), [`chase/replay.py`](chase/replay.py) |
 
 ## Reproduce
 
@@ -36,6 +37,7 @@ Rescore and verify the committed studies offline from tracked files (needs only 
 python3 -B study/verify_arc.py      # checksums, blind NumPy comparisons & report numbers for the body-map arc (~10 s)
 python3 -B study/replay.py          # exact-math spatial studies: ring, law, tiles (stdlib only)
 python3 -B -m dragnet.replay        # rescore the 96-run search and 5-world confirmation
+python3 -B -m chase.replay          # rescore the chase reversal games (Python 3.13.5, NumPy 2.5.2)
 ```
 
 Run the JAX engine, full one-step simulator replays, discovery loop and interactive viewport:
