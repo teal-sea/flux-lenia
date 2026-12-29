@@ -80,7 +80,8 @@ class Practice(unittest.TestCase):
         good = self.report["recomputed_score"]
         changes = {
             "value": lambda s: s["values"][0]["copies"]["north"].update(left=s["values"][0]["copies"]["north"]["left"] * 1.001),
-            "flag": lambda s: s["worlds"][0]["north"].update(follows=not s["worlds"][0]["north"]["follows"]),
+            "flag": lambda s: s["worlds"][0]["directions"]["north"].update(
+                follows=not s["worlds"][0]["directions"]["north"]["follows"]),
             "type": lambda s: s["direction_totals"].update(of=0.0),
             "null": lambda s: s.update(reading=False),
             "missing": lambda s: s.pop("first20"),
@@ -139,6 +140,34 @@ class Practice(unittest.TestCase):
         self.assertEqual(score["worlds"], [{"seed": self.seed, "group": "outside", "valid": False}])
         self.assertEqual(score["values"], [{"seed": self.seed, "copies": None}])
 
+    def test_incomplete_record_is_left_out_of_the_score(self):
+        runs = self.tmp / "partial"
+        folder = runs / str(self.seed)
+        folder.mkdir(parents=True)
+        for name in ("meta.json", "home.npz"):
+            shutil.copy(self.folder / name, folder / name)
+        (folder / "home.run.json").write_text("{}")
+        out = self.tmp / "partial.json"
+        code = quiet(["--repo", str(ROOT), "--runs", str(runs), "--outside", str(self.outside),
+                      "--out", str(out)])
+        report = json.loads(out.read_text())
+        self.assertEqual(code, 1)
+        self.assertIn(f"seed {self.seed}: north: file is missing", report["faults"])
+        self.assertFalse([n for n in report["worlds"][0]["notes"] if "unexpected file" in n])
+        score = report["recomputed_score"]
+        self.assertEqual((score["worlds"], score["values"], score["unscored"]), ([], [], []))
+
+    def test_what_counts_as_incomplete(self):
+        folder = self.tmp / "marks"
+        shutil.copytree(self.folder, folder)
+        self.assertFalse(check.incomplete(folder))
+        meta = json.loads((folder / "meta.json").read_text())
+        (folder / "meta.json").write_text(json.dumps({**meta, "complete": False}))
+        self.assertTrue(check.incomplete(folder))
+        (folder / "meta.json").write_text(json.dumps(meta))
+        (folder / "twin.npz").unlink()
+        self.assertTrue(check.incomplete(folder))
+
 
 class TestWorldRecords(unittest.TestCase):
     """Meta, manifest and first meal checks of a test world, without stepping one."""
@@ -186,6 +215,15 @@ class TestWorldRecords(unittest.TestCase):
 
 
 class Parts(unittest.TestCase):
+    def test_incomplete_test_world_is_unscored(self):
+        def record(seed, partial):
+            return {"seed": seed, "group": "pulse", "valid": False, "copies": None, "faults": ["x"],
+                    "incomplete": partial}
+        score = check.assemble([record(56, True), record(57, False)], [56, 57], [], False)["recomputed_score"]
+        self.assertEqual(score["worlds"], [{"seed": 57, "group": "pulse", "valid": False}])
+        self.assertEqual(score["values"], [{"seed": 57, "copies": None}])
+        self.assertEqual(score["unscored"], [56, *range(58, 66)])
+
     def test_merge_accounts_for_every_test_seed(self):
         part = {"worlds": [], "expected_seeds": list(range(56, 61)), "run_faults": [], "outside": False}
         _, expected, faults, _ = check.merge([part])

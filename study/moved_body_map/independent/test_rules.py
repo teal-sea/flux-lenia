@@ -110,10 +110,33 @@ class Study(unittest.TestCase):
         s = rules.evaluate([world(x) for x in range(56, 65)])
         self.assertEqual(s["unscored"], [65])
 
+    def test_directions_are_nested(self):
+        entry = rules.judge(world(56))
+        self.assertEqual(set(entry["directions"]), set(rules.DIRS))
+        self.assertFalse(set(rules.DIRS) & set(entry))
+        s = rules.evaluate([world(x, follow=("north",)) for x in rules.TEST_SEEDS])
+        self.assertEqual(s["by_direction"]["north"]["follows"]["count"], 10)
+        self.assertEqual(s["by_direction"]["east"]["follows"]["count"], 0)
+
+    def test_outside_worlds_add_nothing_to_study_counts(self):
+        tests = [world(x) for x in rules.TEST_SEEDS]
+        self.assertEqual(rules.evaluate(tests)["controls"],
+                         rules.evaluate(tests + [world(68)])["controls"])
+        self.assertEqual(rules.evaluate(tests + [world(68)])["primary"]["count"], 10)
+        self.assertEqual(rules.evaluate(tests + [world(68)])["primary"]["valid"], 10)
+
+    def test_no_scored_world(self):
+        self.assertEqual(rules.evaluate([], outside=False)["unscored"], list(rules.TEST_SEEDS))
+        self.assertEqual(rules.evaluate([], outside=True)["unscored"], [])
+
     def test_practice_only(self):
         s = rules.evaluate([world(68)])
         self.assertEqual(s["unscored"], [])
         self.assertIsNone(s["primary"]["met"])
+        self.assertEqual((s["primary"]["count"], s["primary"]["valid"]), (0, 0))
+        self.assertEqual(s["by_direction"]["west"]["follows"]["count"], 0)
+        self.assertEqual([s["controls"][k]["count"] for k in ("c1_home_anchor", "c2_noise")], [0, 0])
+        self.assertEqual((len(s["worlds"]), len(s["values"])), (1, 1))
         self.assertIsNone(s["controls"]["c2_noise"]["met"])
         self.assertIsNone(s["reading"])
         self.assertEqual(s["direction_totals"]["of"], 0)

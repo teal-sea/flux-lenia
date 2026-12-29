@@ -305,6 +305,15 @@ def check_first_meal(tables, copies_data, published, seed, practice, faults):
 
 
 # ------------------------------- one world -------------------------------
+def incomplete(folder) -> bool:
+    """A record not marked complete, or without all six copy files, is not scored at all."""
+    try:
+        done = json.loads((folder / "meta.json").read_text()).get("complete") is True
+    except Exception:
+        done = False
+    return not (done and all((folder / f"{c}.npz").is_file() for c in R.COPIES))
+
+
 def check_world(repo, runs, seed, outside=None) -> dict:
     t0 = time.time()
     faults, notes = Faults(), []
@@ -344,7 +353,7 @@ def check_world(repo, runs, seed, outside=None) -> dict:
             last[c] = replay_late(d, c, feats, faults, notes, c)
         values[c] = rules.copy_values(d, ref, T)
     check_first_meal(tables, loaded, published, seed, bool(outside), faults)
-    known = {f"{c}.npz" for c in R.COPIES} | {"meta.json"}
+    known = {f"{c}.npz" for c in R.COPIES} | {f"{c}.run.json" for c in R.COPIES} | {"meta.json"}
     notes += [f"unexpected file {p.name}" for p in sorted(folder.iterdir()) if p.name not in known]
     world.update(books=books, replay_first20=first, replay_last20=last,
                  copies=values if len(values) == len(R.COPIES) else None, seconds=time.time() - t0)
@@ -355,11 +364,13 @@ def check_world(repo, runs, seed, outside=None) -> dict:
 def guarded(repo, runs, seed, outside=None) -> dict:
     """A crash while checking a world is a failed check of that world."""
     try:
-        return check_world(repo, runs, seed, outside)
+        world = check_world(repo, runs, seed, outside)
     except Exception as e:
-        return {"seed": seed, "group": "outside" if outside else rules.group_of(seed),
-                "valid": False, "notes": [], "copies": None,
-                "faults": [f"check failed: {type(e).__name__}: {e}"]}
+        world = {"seed": seed, "group": "outside" if outside else rules.group_of(seed),
+                 "valid": False, "notes": [], "copies": None,
+                 "faults": [f"check failed: {type(e).__name__}: {e}"]}
+    world["incomplete"] = incomplete(Path(runs) / str(seed))
+    return world
 
 
 # ------------------------------- whole run -------------------------------
@@ -450,7 +461,8 @@ def compare_score(score, mine) -> dict:
 def assemble(worlds, expected, run_faults, outside) -> dict:
     worlds = sorted(worlds, key=lambda w: w["seed"])
     faults = list(run_faults) + [f"seed {w['seed']}: {f}" for w in worlds for f in w["faults"]]
-    score = clean(rules.evaluate(worlds)) if worlds else None
+    scored = [w for w in worlds if not w.get("incomplete")]
+    score = clean(rules.evaluate(scored, outside))
     return {"valid": not faults, "faults": faults, "outside": outside, "run_faults": list(run_faults),
             "expected_seeds": sorted(expected),
             "invalid_worlds": [w["seed"] for w in worlds if not w["valid"]],
@@ -540,9 +552,8 @@ def report(out):
     for f in out["faults"][:40]:
         print("  fault:", f)
     s = out["recomputed_score"]
-    if s:
-        print("controls", s["controls"], "| primary", s["primary"]["verdict"],
-              "| steers_and_feeds", s["steers_and_feeds"]["verdict"], "| reading", s["reading"])
+    print("controls", s["controls"], "| primary", s["primary"]["verdict"],
+          "| steers_and_feeds", s["steers_and_feeds"]["verdict"], "| reading", s["reading"])
     print("largest differences", json.dumps(clean(out["largest_differences"])))
     if "score_comparison" in out:
         c = out["score_comparison"]

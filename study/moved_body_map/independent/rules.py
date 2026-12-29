@@ -105,7 +105,7 @@ def judge(world) -> dict:
         return out
     copies = world["copies"]
     dirs = {d: direction_flags(copies, d) for d in DIRS}
-    out.update(dirs)
+    out["directions"] = dirs
     n_follows = sum(f["follows"] for f in dirs.values())
     n_both = sum(f["steers_and_feeds"] for f in dirs.values())
     out.update(n_follows=n_follows, n_fed=sum(f["fed"] for f in dirs.values()),
@@ -126,8 +126,7 @@ def tally(rows, flag) -> dict:
         if w["valid"]:
             seen[w["group"]] += 1
             got[w["group"]] += bool(flag(w))
-    out = {"count": sum(bool(flag(w)) for w in rows if w["valid"]),
-           "valid": sum(bool(w["valid"]) for w in rows), "by_group": got, "met": None}
+    out = {"count": sum(got.values()), "valid": sum(seen.values()), "by_group": got, "met": None}
     if not test:
         return out
 
@@ -175,8 +174,9 @@ def reading(primary, both, totals):
     return None
 
 
-def evaluate(worlds) -> dict:
-    """The complete score of a list of worlds."""
+def evaluate(worlds, outside=None) -> dict:
+    """The complete score of a list of worlds. outside says whether this is a practice run, which
+    lists no unscored test seeds; by default it is read from the groups."""
     seeds = [w["seed"] for w in worlds]
     if len(set(seeds)) != len(seeds):
         raise ValueError("a world is listed twice")
@@ -189,22 +189,24 @@ def evaluate(worlds) -> dict:
         t = tally(rows, lambda w: w[key])
         with_verdict[name] = {"verdict": verdict_of(t, c1, c2), **t}
     scored = [(w, r) for w, r in zip(worlds, rows) if r["valid"] and r["group"] in GROUPS]
+    held = {k: sum(bool(r[k]) for r in rows if r["valid"] and r["group"] in GROUPS) for k in ("c1", "c2")}
     totals = {"follows": sum(r["n_follows"] for _, r in scored),
               "steers_and_feeds": sum(r["n_steers_and_feeds"] for _, r in scored),
               "home_preferred": sum(w["copies"][d]["matches"]["home"] > w["copies"][d]["matches"][d]
                                     for w, _ in scored for d in DIRS),
               "of": 4 * len(scored)}
     totals = {k: int(v) for k, v in totals.items()}
-    practice_only = all(w["group"] == "outside" for w in worlds)
+    if outside is None:
+        outside = bool(worlds) and all(w["group"] == "outside" for w in worlds)
     return {
         "schema": SCHEMA,
-        "unscored": [] if practice_only else sorted(set(TEST_SEEDS) - set(seeds)),
+        "unscored": [] if outside else sorted(set(TEST_SEEDS) - set(seeds)),
         "controls": {
-            "c1_home_anchor": {"met": c1, "count": sum(bool(r["c1"]) for r in rows if r["valid"])},
-            "c2_noise": {"met": c2, "count": sum(bool(r["c2"]) for r in rows if r["valid"])}},
+            "c1_home_anchor": {"met": c1, "count": held["c1"]},
+            "c2_noise": {"met": c2, "count": held["c2"]}},
         **with_verdict,
         "all_four_follow": tally(rows, lambda w: w["all_four_follow"]),
-        "by_direction": {d: {k: tally(rows, lambda w, d=d, k=k: w[d][k])
+        "by_direction": {d: {k: tally(rows, lambda w, d=d, k=k: w["directions"][d][k])
                              for k in ("follows", "steers_and_feeds")} for d in DIRS},
         "direction_totals": totals,
         "first20": {"home_beats_all_shifts": tally(rows, lambda w: w["first20_home_beats_all_shifts"])},

@@ -48,15 +48,17 @@ misses does not change the exit code.
 The contract does not fix the layout of every score entry. This checker uses:
 
 - `primary` and `steers_and_feeds`: the tally fields plus `verdict`.
-- A valid entry of `worlds`: `seed`, `group`, `valid`, one object per direction (`left_home`,
+- A valid entry of `worlds`: `seed`, `group`, `valid`, `directions` with one object per direction (`left_home`,
   `right_way`, `formed`, `follows`, `fed`, `steers_and_feeds`, `first20_home_minus_dir_1e6`), then
   the counts, the world flags and `c1`, `c2`. `other_max` is not stored.
 - `values`: `{"seed", "copies": {copy: {"left", "matches", "first20", "course"}}}`, with course keys
   as strings holding `held_home`, `held_target`, `food`.
-- `worlds` and `values` are lists ordered by seed. A world with a record that fails a check is
-  listed as invalid. `unscored` lists test seeds that have no record at all, and is empty for
-  practice runs.
-- Tally `count` and `valid`, and the control counts, include all listed valid worlds.
+- `worlds` and `values` are lists ordered by seed. A complete record (marked complete, all six
+  copy files) that fails a check is listed as invalid. A missing or incomplete record is left out
+  of both, its fault is still reported, and on test runs its seed is listed in `unscored`.
+  `unscored` is empty for practice runs.
+- Tally `count` and `valid`, and the control counts, include valid test worlds only, so practice
+  runs report zero.
 
 ## Commands
 
