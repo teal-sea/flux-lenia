@@ -1,0 +1,122 @@
+{
+ "complete": true,
+ "copies": [
+  "home",
+  "north",
+  "east",
+  "south",
+  "west",
+  "twin"
+ ],
+ "first_meal": {
+  "east": {
+   "abs": 0.0,
+   "arm": "mirror_E",
+   "got": 0.006965807470208311,
+   "published": 0.006965807470208311
+  },
+  "home": {
+   "abs": 0.0,
+   "arm": "mirror_H",
+   "got": 0.006972928420818396,
+   "published": 0.006972928420818396
+  },
+  "north": {
+   "abs": 8.673617379884035e-19,
+   "arm": "mirror_N",
+   "got": 0.006965465324713455,
+   "published": 0.0069654653247134555
+  },
+  "south": {
+   "abs": 0.0,
+   "arm": "mirror_S",
+   "got": 0.006965809244071613,
+   "published": 0.006965809244071613
+  },
+  "twin": "not applicable",
+  "west": {
+   "abs": 0.0,
+   "arm": "mirror_W",
+   "got": 0.006966282278349004,
+   "published": 0.006966282278349004
+  }
+ },
+ "gates": {
+  "archive_and_settings": true,
+  "books_balanced": true,
+  "decayed_equals_rate_times_arrived": true,
+  "finite": true,
+  "first_meal": true,
+  "manifest": true,
+  "mass_conserved": true,
+  "no_negative_density": true,
+  "same_machine": true,
+  "step0_map": true
+ },
+ "group": "pulse",
+ "machine": {
+  "cpu": "AMD EPYC",
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "map_sha256": {
+  "east": "d8fe3154c35328d37bc24e894dd16cbdee6935df3a58bc0874635dbc5075c7b1",
+  "home": "70fcea33d1e311d89b6d19c257707a63619cf7eae7e404329288be03da4a10e7",
+  "north": "044b96383a509cbc141c42c7a252d30c76faee500f04d4baff749d3f0561f8fc",
+  "south": "dede6e8965e957a2173d7aad9d7e1661d38f15af96157c2684a064a1808f0484",
+  "twin": "70fcea33d1e311d89b6d19c257707a63619cf7eae7e404329288be03da4a10e7",
+  "west": "561e19b8db5a2fd3b583f0bc1c56e9421f23674021112cf4f898446e97d75e92"
+ },
+ "max_rel_drift": {
+  "east": 4.046993625075187e-15,
+  "home": 2.943268090963773e-15,
+  "north": 2.5753595795933014e-15,
+  "south": 3.5564489432478924e-15,
+  "twin": 3.188540431872236e-15,
+  "west": 4.169629795532012e-15
+ },
+ "practice": false,
+ "seed": 57,
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "d2d4236d8dd982dd69428eb55dd026c4bb49bb32dc5d1139c613a34b9eeecb1a",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "e43c4efdd7ca2fa6bcb8b35ce43a170b682788ca107dde9379338901a6612cef",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "da33b57ea908e318e849aa6eaf22db4e5fb80fb871280ffd20e5f21cd8d070b5",
+  "study/body_mirror/results/raw.json": "2df321cc16a26bef56f242e1c17a19bcbd49c6784dabd1d47e1e2ad8df21966e",
+  "study/cue_accuracy/run_cue.py": "193c49451c9b6d00d41ff5a64f71acdd98a49291869dc0209279967f36a9f172",
+  "study/cue_accuracy/score.py": "21ac36d6cabf4c5a6c88a23e12a4d31a012a76cfad192e071327bc47bb4fb63a",
+  "study/marked_l/run_fixture.py": "a4190af141900b486c62f4271c2d1ca0ef995dbc0ef88a6b3d5c543d843aa664",
+  "study/moved_body_map/PROTOCOL.md": "1d7694b7351f0c45a94a964006c201c169a6c7ef60efa77c0f13abdc86efb8be",
+  "study/moved_body_map/run_moved.py": "919c23904cf296c1d19af8878418d90c9d255c33979548cd9f689e8f0fe35d4b",
+  "study/moved_body_map/score.py": "bff9d6424abbdf8ea805fcbf3142ae6cf6904e6665cb4382c67aef94793ec09e",
+  "study/reached_flow/run_reached.py": "e2d881aba7f29fa00af37764b751fd48519a3f5ac18be12d819857d19c47f973",
+  "study/reached_flow/verification/archive-identities.json": "66740c5ebb2563c10f9dc11e36c3248f8f9ebe258bde84a3d059cf2382c6e2c8",
+  "study/threshold_flow/frozen/predictions.json": "3431b95d255c99447c99f6ff3499e5a14b8bf1e55c35a34291bb6064b29aa9fd",
+  "study/threshold_flow/run_fixture.py": "b38f7276f920ebb38a478b88c4c37041ee197472bccf073d5b5df87e712a83f6",
+  "study/triple_law/verify_tiles.py": "6bddd2266730c526797ac4db6f28d288195db7847b180599ab6d4bbafa160558",
+  "study/triple_response/run_fixture.py": "1eb979749c2535010c511a1d7518384ca3ff5e18f9748e91767fa9bf88a403fc"
+ },
+ "start_file": null,
+ "start_sha256": {
+  "east": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619",
+  "home": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619",
+  "north": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619",
+  "south": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619",
+  "twin": "6cb80b6ac59cc87f1ebb79260e8bb3c8b12fab388893a9afde364b4f143403bb",
+  "west": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619"
+ },
+ "start_state_sha256": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619",
+ "steps": 50000,
+ "wall_seconds": {
+  "east": 695.308479882,
+  "home": 682.042684772,
+  "north": 687.394119372,
+  "south": 705.601944429,
+  "twin": 695.2277066409999,
+  "west": 680.0904618999999
+ }
+}
