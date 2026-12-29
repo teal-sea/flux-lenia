@@ -1,0 +1,332 @@
+{
+ "base_commit": "fc31f1a32d82ecbae14f9b81c3fe63bd70443d2e",
+ "code_commit": "3619283e2c1e1b2b4302b1004cec8255b3e39529",
+ "schema": "moved-body-map-manifest/1",
+ "settings": {
+  "cfg": {
+   "advect_genome": true,
+   "alpha": 0.35,
+   "channels": 3,
+   "dt": 1.0,
+   "e_scale": 1.0,
+   "food_sense": 10.0,
+   "gain_max": 2.5,
+   "genome_dim": 9,
+   "genome_transport": "per_channel",
+   "hidden": 24,
+   "max_step": 0.85,
+   "n_kernels": 16,
+   "r_max": 45.0,
+   "r_min": 3.0,
+   "repulsion_genome_dims": 8,
+   "repulsion_kappa": 3.0,
+   "repulsion_radius": 8.0,
+   "size": 128,
+   "theta_max": 3.141592653589793
+  },
+  "chunk": 100,
+  "copies": [
+   "home",
+   "north",
+   "east",
+   "south",
+   "west",
+   "twin"
+  ],
+  "food": {
+   "decay": 0.0005,
+   "diffusion": 0.1,
+   "enabled": true,
+   "threshold": 0.3,
+   "uptake": 0.05
+  },
+  "late_seeds": [
+   56,
+   61
+  ],
+  "levels": [
+   0.012,
+   0.021,
+   16384
+  ],
+  "light": 0,
+  "offsets": {
+   "east": [
+    0,
+    32
+   ],
+   "home": [
+    0,
+    0
+   ],
+   "north": [
+    -32,
+    0
+   ],
+   "south": [
+    32,
+    0
+   ],
+   "twin": [
+    0,
+    0
+   ],
+   "west": [
+    0,
+    -32
+   ]
+  },
+  "species": "SPECIES_001_OSCILLIS",
+  "steps": 50000,
+  "tolerances": {
+   "books": 1e-09,
+   "decayed": 1e-12,
+   "first_meal": 1e-12,
+   "mass": 1e-10
+  },
+  "twin": [
+   7,
+   1e-09
+  ],
+  "world_seed": 442
+ },
+ "software": {
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "d2d4236d8dd982dd69428eb55dd026c4bb49bb32dc5d1139c613a34b9eeecb1a",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "e43c4efdd7ca2fa6bcb8b35ce43a170b682788ca107dde9379338901a6612cef",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "da33b57ea908e318e849aa6eaf22db4e5fb80fb871280ffd20e5f21cd8d070b5",
+  "study/body_mirror/results/raw.json": "2df321cc16a26bef56f242e1c17a19bcbd49c6784dabd1d47e1e2ad8df21966e",
+  "study/cue_accuracy/run_cue.py": "193c49451c9b6d00d41ff5a64f71acdd98a49291869dc0209279967f36a9f172",
+  "study/cue_accuracy/score.py": "21ac36d6cabf4c5a6c88a23e12a4d31a012a76cfad192e071327bc47bb4fb63a",
+  "study/marked_l/run_fixture.py": "a4190af141900b486c62f4271c2d1ca0ef995dbc0ef88a6b3d5c543d843aa664",
+  "study/moved_body_map/PROTOCOL.md": "1d7694b7351f0c45a94a964006c201c169a6c7ef60efa77c0f13abdc86efb8be",
+  "study/moved_body_map/run_moved.py": "919c23904cf296c1d19af8878418d90c9d255c33979548cd9f689e8f0fe35d4b",
+  "study/moved_body_map/score.py": "bff9d6424abbdf8ea805fcbf3142ae6cf6904e6665cb4382c67aef94793ec09e",
+  "study/reached_flow/run_reached.py": "e2d881aba7f29fa00af37764b751fd48519a3f5ac18be12d819857d19c47f973",
+  "study/reached_flow/verification/archive-identities.json": "66740c5ebb2563c10f9dc11e36c3248f8f9ebe258bde84a3d059cf2382c6e2c8",
+  "study/threshold_flow/frozen/predictions.json": "3431b95d255c99447c99f6ff3499e5a14b8bf1e55c35a34291bb6064b29aa9fd",
+  "study/threshold_flow/run_fixture.py": "b38f7276f920ebb38a478b88c4c37041ee197472bccf073d5b5df87e712a83f6",
+  "study/triple_law/verify_tiles.py": "6bddd2266730c526797ac4db6f28d288195db7847b180599ab6d4bbafa160558",
+  "study/triple_response/run_fixture.py": "1eb979749c2535010c511a1d7518384ca3ff5e18f9748e91767fa9bf88a403fc"
+ },
+ "worlds": {
+  "56": {
+   "file_sha256": "5d0c1d96ef00eeb1a0152adcd5aaaacb549a66b660a496bb8a73ee5f67657973",
+   "first_meal": {
+    "east": 0.0035051376045226934,
+    "home": 0.0035105581895508962,
+    "north": 0.0035050041666838346,
+    "south": 0.0035053040183042334,
+    "west": 0.0035055557173362386
+   },
+   "group": "pulse",
+   "map_sha256": {
+    "east": "b066e02c9259be46d52d25a039987599d85e090ce49339b5b9b1ca3bf11c3d03",
+    "home": "dffbaae26fe46a9ec79d5a7dab73c9ab0aa67450d42dca203f1d97d067bc00ce",
+    "north": "12a9299af6ccd0227faa78143bdfcce16f9726e1677db43e5cc6617e691e59c9",
+    "south": "63bb03b2100c02c84a1b5d31096e2ddf5d5f076ef030d031525d3d8945d43667",
+    "twin": "dffbaae26fe46a9ec79d5a7dab73c9ab0aa67450d42dca203f1d97d067bc00ce",
+    "west": "0ca2399e56ebe85654a24d4b7e5da96c28334ceabb463f529e81a541787cced4"
+   },
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/56/always.npz",
+   "state_sha256": "5b3951d070fc6e55e2fe231100bae07fe930b2e72e4e70754155fc74787dfa31"
+  },
+  "57": {
+   "file_sha256": "7a545db5ad5e1f6a4becf4396798d5f0fce32e488ab36d183ca26850e8406404",
+   "first_meal": {
+    "east": 0.006965807470208311,
+    "home": 0.006972928420818396,
+    "north": 0.0069654653247134555,
+    "south": 0.006965809244071613,
+    "west": 0.006966282278349004
+   },
+   "group": "pulse",
+   "map_sha256": {
+    "east": "d8fe3154c35328d37bc24e894dd16cbdee6935df3a58bc0874635dbc5075c7b1",
+    "home": "70fcea33d1e311d89b6d19c257707a63619cf7eae7e404329288be03da4a10e7",
+    "north": "044b96383a509cbc141c42c7a252d30c76faee500f04d4baff749d3f0561f8fc",
+    "south": "dede6e8965e957a2173d7aad9d7e1661d38f15af96157c2684a064a1808f0484",
+    "twin": "70fcea33d1e311d89b6d19c257707a63619cf7eae7e404329288be03da4a10e7",
+    "west": "561e19b8db5a2fd3b583f0bc1c56e9421f23674021112cf4f898446e97d75e92"
+   },
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/57/always.npz",
+   "state_sha256": "731ef0493afa8ac48771e2fa855fcf66f6b3c7f19a1a0a779a212a13c7cb8619"
+  },
+  "58": {
+   "file_sha256": "bfabd32ed5ec3947c6c40a18a6cb83e676f3b4a407f1e87094a16efcddf8893c",
+   "first_meal": {
+    "east": 0.007600224292447668,
+    "home": 0.007604326687707054,
+    "north": 0.007599413390860855,
+    "south": 0.007600112079039837,
+    "west": 0.007599661190724769
+   },
+   "group": "pulse",
+   "map_sha256": {
+    "east": "e35d7bd2ada5782de9e874f8ad32183d32d202aa3a1b50c03f9d3e591e15753f",
+    "home": "e49d8127f7fe2c72aab31ca24fcb9a55708e883c5a3a52d82528c092bbae55eb",
+    "north": "0cb7fcedffcc27109257b42c51d9cb3034e24b391948305a9be16699c13b3300",
+    "south": "28c210654e78eb217fee69e191a6950a0e10d456a05afc204a33770df35d5a69",
+    "twin": "e49d8127f7fe2c72aab31ca24fcb9a55708e883c5a3a52d82528c092bbae55eb",
+    "west": "41742afd65f21e70659d8d2d3fb34252ce25672c129cf0480dca17f529d741fb"
+   },
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/58/always.npz",
+   "state_sha256": "360aca356bd6b2eb72890fcbbe492e2de36ff70a194f8fac74298c41469d5fd2"
+  },
+  "59": {
+   "file_sha256": "89994ef032e25593a48257cd3d7808022610660243c8ece434a39e8cb6268861",
+   "first_meal": {
+    "east": 0.006031385207830584,
+    "home": 0.006036764920927574,
+    "north": 0.006031515353440619,
+    "south": 0.006032283142732981,
+    "west": 0.006032037917067628
+   },
+   "group": "pulse",
+   "map_sha256": {
+    "east": "5f0ff180cfb4c9d9471ea1d89091a9fa2a9bd2c1b7c401edef64706854cb95d0",
+    "home": "225be71d37279018925474eba2684d85b9d47f6740333bf968c7fe148f915345",
+    "north": "319ff55d18e925a4bc65bff54708406c7dadf6b9f111bd8dac896a8a98f0c171",
+    "south": "4d8ebb9a53666875cbab47e764e30f96ad25a2bb5016135cd40f0e2b1ce9196c",
+    "twin": "225be71d37279018925474eba2684d85b9d47f6740333bf968c7fe148f915345",
+    "west": "f7fdd9fd49f786047cb63058f8ce16af6f08768b97487eef8d14c0a2296b1df4"
+   },
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/59/always.npz",
+   "state_sha256": "37cc4e8a457af32a3b749e4872c1a556785241e39cf39e8181296281b7d209b0"
+  },
+  "60": {
+   "file_sha256": "f26ab6b4e880e680951e0bc9202a4f9d734651d070c6ae39e38ab05282b46d1d",
+   "first_meal": {
+    "east": 0.006047636976703479,
+    "home": 0.006054083890420365,
+    "north": 0.006047848846543467,
+    "south": 0.006047815020977831,
+    "west": 0.00604752195367828
+   },
+   "group": "pulse",
+   "map_sha256": {
+    "east": "9d13813d09ebe9281a70d14079a5cdca4b8875312231603a95c68eef871ebdd5",
+    "home": "8d1b8fa2ac8bd42537e7669963ec3e8a35e2e066cba5468ded3e45242555867c",
+    "north": "e80efb0d2de14816bbf5c5f3cf1cf101aee6c0c2654dee66462f335db6041c6b",
+    "south": "8e9774c3942fe07198c3ba0e15096a378d229bfb0d8d0b14819b12b02e6d86a5",
+    "twin": "8d1b8fa2ac8bd42537e7669963ec3e8a35e2e066cba5468ded3e45242555867c",
+    "west": "716e764fb51d9586d197666936bd97f1dce9cfc4a78394390340b0ff1af6330b"
+   },
+   "path": "study/reached_flow/inputs/pulse/results/modal-56-60/records/60/always.npz",
+   "state_sha256": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7"
+  },
+  "61": {
+   "file_sha256": "d88c1b09d859d4bbf06fd2db3158549edd418dbcd808d58eea7f8c8712749954",
+   "first_meal": {
+    "east": 0.007478094868453448,
+    "home": 0.007484937743027138,
+    "north": 0.007478199267990752,
+    "south": 0.007477934302282451,
+    "west": 0.007478463012408037
+   },
+   "group": "density",
+   "map_sha256": {
+    "east": "6b3483bdb35014fc265d49202fe02e2c0e7bfbcb7722e4428b0e36e00bf34904",
+    "home": "3a56973868373df9329def31455c4cc1314ab730f821a3445699c6812de47289",
+    "north": "950dd301f7daf36d536a5bbc5aeee916935f502f07e88acb6e5a9e0003f97758",
+    "south": "b5aa8190a6adacee8af1d542871173f459e492e0fac268b0b16727bfe210fafe",
+    "twin": "3a56973868373df9329def31455c4cc1314ab730f821a3445699c6812de47289",
+    "west": "8f297c27bb85e34750f03ca7f7d3686eee7f20227825084cd76503f9e6444a06"
+   },
+   "path": "density/results/modal-61-65/records/61/normal_on.npz",
+   "state_sha256": "47f1b04b6999782e0b9da5e990651fc0687561be52c848de8b5015a4b9d91fff"
+  },
+  "62": {
+   "file_sha256": "be0da718fbfce8703ac65fc15aec4cc5482735f3b44a947d2fdb9dca2756b595",
+   "first_meal": {
+    "east": 0.005709491596599614,
+    "home": 0.005714701874993487,
+    "north": 0.005710370694107482,
+    "south": 0.005709550277131151,
+    "west": 0.005709741618763384
+   },
+   "group": "density",
+   "map_sha256": {
+    "east": "929aefee5431eb2066a4407c5582fd8d947df34ed156ca4f9c23c509c93a30dd",
+    "home": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+    "north": "a50eb3ac4316f65279275329d41c0f3747b5530f2f7c4ca6ed450ade03471504",
+    "south": "62782f2a07f93a9586eee2e08f6462250b8bf9507f5a8c70dd12e42e3e96d5ea",
+    "twin": "85e591912f96e05c335456751d06eb275a2208dc214fd069277f68a636b7f14e",
+    "west": "b127921fab3749b3a883e1db2eab9abdc152218e09c6583c4c76ad637bbc326a"
+   },
+   "path": "density/results/modal-61-65/records/62/normal_on.npz",
+   "state_sha256": "79701c81aa03fef56ea600e020f6986235f0883642dcc02efe56c9f263e91b68"
+  },
+  "63": {
+   "file_sha256": "141860d32cf75e24917a6335289f962282f78a59057c016dfbea24b853c45274",
+   "first_meal": {
+    "east": 0.006987524049003309,
+    "home": 0.006992866401751954,
+    "north": 0.006985570169088702,
+    "south": 0.006985099090368906,
+    "west": 0.006987695285400358
+   },
+   "group": "density",
+   "map_sha256": {
+    "east": "8e3f3aab1ac2e2e09a61139220f50bb849a964f4097a3edbda89ec7e05fd5b45",
+    "home": "4eef2ec9e85beb8523fc62b70ab1b8bab4caa3a8bbb40ae63a56e88ec84d1066",
+    "north": "cd0337f3b32b851ee3e00a42184398c8684dfee75cf11bb59105d0b063f5c2ae",
+    "south": "7b8abfb342317b4548b59a3df1ca7d8d0323d2e6615bf4a80213e7e526387f09",
+    "twin": "4eef2ec9e85beb8523fc62b70ab1b8bab4caa3a8bbb40ae63a56e88ec84d1066",
+    "west": "031ef9f159297075104ec5069813b96ada71f26e08790cfdfe455d644173efce"
+   },
+   "path": "density/results/modal-61-65/records/63/normal_on.npz",
+   "state_sha256": "03ec7f8a80ec1868dd3295e318ade1ef313cb455db435c569bb3ce273dfb11f1"
+  },
+  "64": {
+   "file_sha256": "9c41ffe0b5dcd65b03a8ee814775d0321b4f691271e2c4f90fbe4b438064c03b",
+   "first_meal": {
+    "east": 0.007363224909463985,
+    "home": 0.007370909370973727,
+    "north": 0.007363009782333006,
+    "south": 0.007362446792636098,
+    "west": 0.007362986567003441
+   },
+   "group": "density",
+   "map_sha256": {
+    "east": "fb343551a8492bbbf30d22aa7298ae843f7c22b964e04f1bf1af138f48a1a17f",
+    "home": "6bd2323888b744960a5c95b87f1d6eb0da6217fee42a7a2a20f385253e41fd57",
+    "north": "3b55bd23d3f0d8e3d34a3bc6a26727493c4c4af3bc7141b779618268c9a8eb91",
+    "south": "e0e92923b4f60caf365b86ba4c54d88ce150b2cc1a08f78d66570f79fcde8405",
+    "twin": "6bd2323888b744960a5c95b87f1d6eb0da6217fee42a7a2a20f385253e41fd57",
+    "west": "affe0f6fc00326faf32176596579d598c9e7e2d6dad2aa1712ac2e1199714602"
+   },
+   "path": "density/results/modal-61-65/records/64/normal_on.npz",
+   "state_sha256": "804fcd21d06d98a7c7309caa742db61867ac3940595c6c2f4683b41419c08ecf"
+  },
+  "65": {
+   "file_sha256": "420726e7d43e43c3a9104fd3a559949a2fdc5ce3c898883176ff8b273bc58d57",
+   "first_meal": {
+    "east": 0.00832286907662489,
+    "home": 0.008330559271320873,
+    "north": 0.008324585709325932,
+    "south": 0.008324931157708224,
+    "west": 0.008322712946681906
+   },
+   "group": "density",
+   "map_sha256": {
+    "east": "cb10f55a01f9093c138eed549c510908d9caf5672d65b540f3c29829c604cb7b",
+    "home": "e5d2d8f7c76add93306923f4c6ebb96ee5ad08edc04de4ae7a8e9a95feee958a",
+    "north": "c6a0185263489d054c72a39f4911bb5ede7a1b483aa069b1ed8890e6179fbcea",
+    "south": "dfda98a6c52a5a07289dae650457397cecf84bda79be45844c57b5c4e98b7a90",
+    "twin": "e5d2d8f7c76add93306923f4c6ebb96ee5ad08edc04de4ae7a8e9a95feee958a",
+    "west": "83a8f2cb1fb51e8b8ac3d5e3f6b8dcfd6eb50298569ed5ea9161810760b7c92b"
+   },
+   "path": "density/results/modal-61-65/records/65/normal_on.npz",
+   "state_sha256": "c73620e0863d5d55d6c456047a1581aec8a498bddbd0b8d68859dcd9ada1f81e"
+  }
+ }
+}

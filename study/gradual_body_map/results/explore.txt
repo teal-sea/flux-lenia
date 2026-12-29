@@ -1,0 +1,59 @@
+Exploratory numbers, computed after the score was known.
+
+1. Arrival fidelity and grid accuracy: gradual slide vs sudden 32-cell jump (40 shifted runs)
+   unmoved home match to start: median 0.892 (range 0.565 to 0.938)
+   gradual target match: median 0.796 (IQR 0.731 to 0.847, range 0.535 to 0.934)
+   sudden-jump target match: median 0.591 (IQR 0.518 to 0.669, range 0.403 to 0.787)
+   gradual beats sudden jump on target match in 38 of 40 runs
+   gradual match to old home: median 0.051
+   grid shift home  ( +0, +0): median error 0.0 cells, within 5 cells in 10 of 10 worlds (max 1.4)
+   grid shift north (-32, +0): median error 0.5 cells, within 5 cells in 10 of 10 worlds (max 2.0)
+   grid shift east  ( +0,+32): median error 1.0 cells, within 5 cells in 10 of 10 worlds (max 1.0)
+   grid shift south (+32, +0): median error 1.0 cells, within 5 cells in 10 of 10 worlds (max 2.2)
+   grid shift west  ( +0,-32): median error 1.0 cells, within 5 cells in 10 of 10 worlds (max 1.4)
+   grid shift twin  ( +0, +0): median error 0.0 cells, within 5 cells in 10 of 10 worlds (max 1.4)
+
+2. The single shifted run (out of 40) that missed 'follows'
+   world 56 south: target 0.535, home -0.072, nearest other north 0.470 (gap +0.065), half home 0.282, best grid shift (32, 0)
+
+3. Tracking lock during the 16,000-step slide (median held_current across the 40 shifted runs)
+   step:             0   1000   3000   5000   8000  10000  13000  15500  20000  30000  40000  50000
+   current_map:  1.000  0.949  0.908  0.876  0.832  0.802  0.756  0.716  0.736  0.739  0.760  0.796
+   final_spot:  -0.023 -0.025  0.011  0.054  0.164  0.249  0.459  0.687  0.736  0.739  0.760  0.796
+   minimum held_current over entire 50,000-step run: median 0.690 (IQR 0.597 to 0.718, min 0.513)
+
+4. Late uneaten food (steps 40,100 to 50,000) divided by home: gradual slide vs sudden jump
+   seed   north   east  south   west   grad_mean  jump_mean  n_steers_feeds
+   56   0.960  0.955  0.990  1.016     0.980      0.945          3/4
+   57   1.012  0.995  0.989  0.990     0.996      1.117          4/4
+   58   1.037  0.991  1.032  1.108     1.042      0.968          3/4
+   59   1.023  1.057  0.990  1.083     1.038      1.109          2/4
+   60   0.990  0.970  0.996  0.971     0.982      1.094          4/4
+   61   1.073  1.109  1.106  1.068     1.089      1.086          0/4
+   62   1.016  1.024  1.078  0.979     1.024      1.032          3/4
+   63   1.057  1.022  1.100  1.076     1.064      1.135          1/4
+   64   1.012  1.013  0.996  0.989     1.002      1.041          4/4
+   65   1.046  1.028  1.036  1.015     1.031      1.084          4/4
+   gradual 40 runs: median 1.0157 (+1.6%), IQR 0.9903 to 1.0570, range 0.9546 to 1.1086
+   jump    40 runs: median 1.0594 (+5.9%), IQR 1.0105 to 1.1048, range 0.9202 to 1.2325
+   better fed than home (<1.00): gradual 15/40 vs jump 10/40
+   within 5% (<=1.05): gradual 29/40 (28/40 also follow) vs jump 16/40 (14/40 also follow)
+   within 10% (<=1.10): gradual 36/40 vs jump 28/40
+   within 11% (<=1.11): gradual 40/40 vs jump 31/40
+
+5. Sensitivity of 'steers and feeds' to the food cutoff and post-slide window
+   by food cutoff (40k-50k): 2% 4/10 (20/40); 5% 7/10 (28/40); 6% 8/10 (30/40) MEETS; 7.5% 8/10 (32/40) MEETS; 8% 9/10 (34/40) MEETS; 10% 9/10 (35/40) MEETS; 11% 10/10 (39/40) MEETS
+   at 5% across windows: 0k-10k 10/10 (39/40) MEETS; 10k-20k 4/10 (15/40); 20k-30k 5/10 (18/40); 30k-40k 8/10 (31/40) MEETS; 40k-50k 7/10 (28/40); 45k-50k 7/10 (29/40)
+
+6. Transit hunger peak and diffusive relaxation after the slide
+   gradual peak food / start: median 1.136x (IQR 1.078x to 1.185x, max 1.288x)
+   jump    peak food / start: median 1.261x (IQR 1.196x to 1.345x, max 1.754x)
+   gradual had lower peak food than sudden jump in 40 of 40 runs
+   median food left over time:
+   step:         0   3000   5000  10000  15500  20000  30000  40000  50000
+   home:     256.8  262.4  265.3  264.5  267.0  268.9  268.3  268.8  273.9
+   gradual:  256.8  263.6  268.2  278.4  286.0  287.6  280.3  277.1  276.0
+   jump:     256.8  309.7  309.5  302.4  305.1  299.0  291.9  286.9  285.3
+
+7. Correlation across the 40 gradual runs between target match and late food ratio: r = -0.177
+   Middle worlds picked for figures: pulse 57, density 65

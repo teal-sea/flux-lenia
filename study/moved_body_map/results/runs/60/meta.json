@@ -1,0 +1,122 @@
+{
+ "complete": true,
+ "copies": [
+  "home",
+  "north",
+  "east",
+  "south",
+  "west",
+  "twin"
+ ],
+ "first_meal": {
+  "east": {
+   "abs": 0.0,
+   "arm": "mirror_E",
+   "got": 0.006047636976703479,
+   "published": 0.006047636976703479
+  },
+  "home": {
+   "abs": 0.0,
+   "arm": "mirror_H",
+   "got": 0.006054083890420365,
+   "published": 0.006054083890420365
+  },
+  "north": {
+   "abs": 0.0,
+   "arm": "mirror_N",
+   "got": 0.006047848846543467,
+   "published": 0.006047848846543467
+  },
+  "south": {
+   "abs": 0.0,
+   "arm": "mirror_S",
+   "got": 0.006047815020977831,
+   "published": 0.006047815020977831
+  },
+  "twin": "not applicable",
+  "west": {
+   "abs": 0.0,
+   "arm": "mirror_W",
+   "got": 0.00604752195367828,
+   "published": 0.00604752195367828
+  }
+ },
+ "gates": {
+  "archive_and_settings": true,
+  "books_balanced": true,
+  "decayed_equals_rate_times_arrived": true,
+  "finite": true,
+  "first_meal": true,
+  "manifest": true,
+  "mass_conserved": true,
+  "no_negative_density": true,
+  "same_machine": true,
+  "step0_map": true
+ },
+ "group": "pulse",
+ "machine": {
+  "cpu": "AMD EPYC",
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "map_sha256": {
+  "east": "9d13813d09ebe9281a70d14079a5cdca4b8875312231603a95c68eef871ebdd5",
+  "home": "8d1b8fa2ac8bd42537e7669963ec3e8a35e2e066cba5468ded3e45242555867c",
+  "north": "e80efb0d2de14816bbf5c5f3cf1cf101aee6c0c2654dee66462f335db6041c6b",
+  "south": "8e9774c3942fe07198c3ba0e15096a378d229bfb0d8d0b14819b12b02e6d86a5",
+  "twin": "8d1b8fa2ac8bd42537e7669963ec3e8a35e2e066cba5468ded3e45242555867c",
+  "west": "716e764fb51d9586d197666936bd97f1dce9cfc4a78394390340b0ff1af6330b"
+ },
+ "max_rel_drift": {
+  "east": 2.3118574080902823e-15,
+  "home": 2.568730453433647e-15,
+  "north": 3.3393495894637412e-15,
+  "south": 3.853095680150471e-15,
+  "twin": 2.697166976132025e-15,
+  "west": 3.853095680150471e-15
+ },
+ "practice": false,
+ "seed": 60,
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "d2d4236d8dd982dd69428eb55dd026c4bb49bb32dc5d1139c613a34b9eeecb1a",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "e43c4efdd7ca2fa6bcb8b35ce43a170b682788ca107dde9379338901a6612cef",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "da33b57ea908e318e849aa6eaf22db4e5fb80fb871280ffd20e5f21cd8d070b5",
+  "study/body_mirror/results/raw.json": "2df321cc16a26bef56f242e1c17a19bcbd49c6784dabd1d47e1e2ad8df21966e",
+  "study/cue_accuracy/run_cue.py": "193c49451c9b6d00d41ff5a64f71acdd98a49291869dc0209279967f36a9f172",
+  "study/cue_accuracy/score.py": "21ac36d6cabf4c5a6c88a23e12a4d31a012a76cfad192e071327bc47bb4fb63a",
+  "study/marked_l/run_fixture.py": "a4190af141900b486c62f4271c2d1ca0ef995dbc0ef88a6b3d5c543d843aa664",
+  "study/moved_body_map/PROTOCOL.md": "1d7694b7351f0c45a94a964006c201c169a6c7ef60efa77c0f13abdc86efb8be",
+  "study/moved_body_map/run_moved.py": "919c23904cf296c1d19af8878418d90c9d255c33979548cd9f689e8f0fe35d4b",
+  "study/moved_body_map/score.py": "bff9d6424abbdf8ea805fcbf3142ae6cf6904e6665cb4382c67aef94793ec09e",
+  "study/reached_flow/run_reached.py": "e2d881aba7f29fa00af37764b751fd48519a3f5ac18be12d819857d19c47f973",
+  "study/reached_flow/verification/archive-identities.json": "66740c5ebb2563c10f9dc11e36c3248f8f9ebe258bde84a3d059cf2382c6e2c8",
+  "study/threshold_flow/frozen/predictions.json": "3431b95d255c99447c99f6ff3499e5a14b8bf1e55c35a34291bb6064b29aa9fd",
+  "study/threshold_flow/run_fixture.py": "b38f7276f920ebb38a478b88c4c37041ee197472bccf073d5b5df87e712a83f6",
+  "study/triple_law/verify_tiles.py": "6bddd2266730c526797ac4db6f28d288195db7847b180599ab6d4bbafa160558",
+  "study/triple_response/run_fixture.py": "1eb979749c2535010c511a1d7518384ca3ff5e18f9748e91767fa9bf88a403fc"
+ },
+ "start_file": null,
+ "start_sha256": {
+  "east": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7",
+  "home": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7",
+  "north": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7",
+  "south": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7",
+  "twin": "474870df8c790ada0269b2c207778573a7d1ce73fa85762a0452ceff62e24c38",
+  "west": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7"
+ },
+ "start_state_sha256": "1c0d349da2bdc3d12b02a368ef7d69de102a10e1c525a9b8c14626a16b3268b7",
+ "steps": 50000,
+ "wall_seconds": {
+  "east": 580.3894252059999,
+  "home": 599.1657226110001,
+  "north": 585.536614607,
+  "south": 582.3600293929999,
+  "twin": 587.6204288479998,
+  "west": 582.8319707229998
+ }
+}

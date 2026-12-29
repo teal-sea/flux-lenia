@@ -1,0 +1,38 @@
+test_pins_and_identities (test_run_mirror.Archive.test_pins_and_identities) ... ok
+test_mirror_never_uses_food_and_hist_uses_only_its_histogram (test_run_mirror.Cues.test_mirror_never_uses_food_and_hist_uses_only_its_histogram) ... ok
+test_mirror_ranks_and_levels (test_run_mirror.Cues.test_mirror_ranks_and_levels) ... ok
+test_raw_cue_moves_only_the_cue (test_run_mirror.Cues.test_raw_cue_moves_only_the_cue) ... ok
+test_second_recipe_agrees_for_every_arm (test_run_mirror.Cues.test_second_recipe_agrees_for_every_arm) ... ok
+test_ties_are_refused (test_run_mirror.Cues.test_ties_are_refused) ... ok
+test_controls (test_run_mirror.Operator.test_controls) ... ok
+test_every_spatial_arm_senses_the_cue_and_eats_the_real_food (test_run_mirror.Operator.test_every_spatial_arm_senses_the_cue_and_eats_the_real_food) ... ok
+test_forecast_uses_real_food_weights_and_cue_motion (test_run_mirror.Operator.test_forecast_uses_real_food_weights_and_cue_motion) ... ok
+test_mean_arm_is_mean_of_features_and_ignores_position (test_run_mirror.Operator.test_mean_arm_is_mean_of_features_and_ignores_position) ... ok
+test_order_gain_and_hashes_come_from_the_arrays_used (test_run_mirror.Operator.test_order_gain_and_hashes_come_from_the_arrays_used) ... ok
+test_payoff_change_leaves_motion_and_cue_change_alters_it (test_run_mirror.Operator.test_payoff_change_leaves_motion_and_cue_change_alters_it) ... ok
+test_split_and_conservation (test_run_mirror.Operator.test_split_and_conservation) ... ok
+test_capture_writes_stream_and_arrays_once (test_run_mirror.Refusals.test_capture_writes_stream_and_arrays_once) ... ok
+test_consistently_wrong_cues_fail_the_second_recipe (test_run_mirror.Refusals.test_consistently_wrong_cues_fail_the_second_recipe) ... ok
+test_forecast_gates (test_run_mirror.Refusals.test_forecast_gates) ... ok
+test_forecast_phase_blocks_outcomes (test_run_mirror.Refusals.test_forecast_phase_blocks_outcomes) ... ok
+test_outputs_and_stream_location (test_run_mirror.Refusals.test_outputs_and_stream_location) ... ok
+test_swapped_arms_are_refused_before_an_arrival (test_run_mirror.Refusals.test_swapped_arms_are_refused_before_an_arrival) ... ok
+test_exact_forecast_passes (test_score.Forecast.test_exact_forecast_passes) ... ok
+test_right_signs_with_large_error_fail (test_score.Forecast.test_right_signs_with_large_error_fail) ... ok
+test_zero_and_wrong_sign_fail (test_score.Forecast.test_zero_and_wrong_sign_fail) ... ok
+test_order (test_score.Registry.test_order) ... ok
+test_all_three_parts_pass (test_score.Rule.test_all_three_parts_pass) ... ok
+test_boundaries_as_written (test_score.Rule.test_boundaries_as_written) ... ok
+test_each_part_can_fail_alone (test_score.Rule.test_each_part_can_fail_alone) ... ok
+test_failed_gate_is_invalid_not_negative (test_score.Rule.test_failed_gate_is_invalid_not_negative) ... ok
+test_group_minimum (test_score.Rule.test_group_minimum) ... ok
+test_parts_must_hold_in_the_same_seed (test_score.Rule.test_parts_must_hold_in_the_same_seed) ... ok
+test_subset_needs_real_map_to_help_too (test_score.Rule.test_subset_needs_real_map_to_help_too) ... ok
+test_x_or_hist_cannot_replace_the_primary (test_score.Rule.test_x_or_hist_cannot_replace_the_primary) ... ok
+test_arrival_files_are_checked_against_rows (test_score.Validation.test_arrival_files_are_checked_against_rows) ... ok
+test_rejections (test_score.Validation.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 54.956s
+
+OK

@@ -1,0 +1,22 @@
+23114df6adb2c2c9116cb8845b6144ee54e90f09 1  test_average_and_west_shift_are_reported_apart (test_records.Scoring.test_average_and_west_shift_are_reported_apart) ... FAIL
+
+======================================================================
+FAIL: test_average_and_west_shift_are_reported_apart (test_records.Scoring.test_average_and_west_shift_are_reported_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "CHECKOUT/study/body_mirror/independent/test_records.py", line 295, in test_average_and_west_shift_are_reported_apart
+    self.assertAlmostEqual(c["A0_minus_W"], .07, 12)              # W is the average of the four
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.09999999999999998 != 0.07 within 12 places (0.02999999999999997 difference)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+FAILED (failures=1)
+
+b4b87f581485da10b1541f85e5f18e84880e4c34 0  test_average_and_west_shift_are_reported_apart (test_records.Scoring.test_average_and_west_shift_are_reported_apart) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.019s
+
+OK

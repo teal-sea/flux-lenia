@@ -1,0 +1,552 @@
+{
+ "areas": {
+  "changes": {
+   "checked": 3120,
+   "equal": 3120,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "contrasts, scaled": {
+   "checked": 2160,
+   "equal": 2160,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "contrasts, unscaled": {
+   "checked": 2160,
+   "equal": 2160,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "decision edges": {
+   "checked": 2,
+   "equal": 1,
+   "largest_abs_difference": 2.168404344971009e-19,
+   "mismatches": 0
+  },
+  "donor means": {
+   "checked": 1620,
+   "equal": 1620,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "donor ranges": {
+   "checked": 540,
+   "equal": 540,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "earlier decisions": {
+   "checked": 720,
+   "equal": 720,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "exact decisions": {
+   "checked": 360,
+   "equal": 360,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "failure reasons": {
+   "checked": 240,
+   "equal": 240,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "forecast": {
+   "checked": 186,
+   "equal": 186,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "gaps and correlations": {
+   "checked": 1494,
+   "equal": 443,
+   "largest_abs_difference": 9.992007221626409e-16,
+   "mismatches": 0
+  },
+  "group rules": {
+   "checked": 34,
+   "equal": 34,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "identity": {
+   "checked": 15,
+   "equal": 15,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "levels, scaled": {
+   "checked": 1680,
+   "equal": 1680,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "levels, unscaled": {
+   "checked": 1680,
+   "equal": 1680,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "packing and overlap": {
+   "checked": 1200,
+   "equal": 1200,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "paired counts": {
+   "checked": 87,
+   "equal": 87,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "primary": {
+   "checked": 5,
+   "equal": 5,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "reading counts": {
+   "checked": 36,
+   "equal": 36,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "recipient counts": {
+   "checked": 360,
+   "equal": 360,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "recipient transitions": {
+   "checked": 24,
+   "equal": 24,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "report tables": {
+   "checked": 242,
+   "equal": 242,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "report text": {
+   "checked": 23,
+   "equal": 23,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "rule parts": {
+   "checked": 720,
+   "equal": 720,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "scales and totals": {
+   "checked": 1080,
+   "equal": 1080,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  },
+  "summaries": {
+   "checked": 1296,
+   "equal": 1296,
+   "largest_abs_difference": 0.0,
+   "mismatches": 0
+  }
+ },
+ "checked": 21084,
+ "commit": "ceab5d0978fc27b2b3006a01fcfcfd4e753d8773",
+ "facts": {
+  "J_minus_p_still_failing_Y": [
+   [
+    6.168823744585129e-07,
+    59,
+    56
+   ],
+   [
+    -3.6143948700301843e-07,
+    52,
+    53
+   ],
+   [
+    -4.104591774274522e-07,
+    54,
+    53
+   ],
+   [
+    -6.273343372023279e-07,
+    53,
+    54
+   ],
+   [
+    -6.325596217363815e-07,
+    53,
+    51
+   ],
+   [
+    -6.502190773581611e-07,
+    53,
+    52
+   ],
+   [
+    -6.645828914784877e-07,
+    52,
+    54
+   ],
+   [
+    -9.986924002315195e-07,
+    51,
+    54
+   ],
+   [
+    -2.0433003496471136e-06,
+    55,
+    53
+   ],
+   [
+    -2.8126323641960704e-06,
+    55,
+    52
+   ],
+   [
+    -2.826414011358093e-06,
+    55,
+    54
+   ],
+   [
+    -3.1184881495665134e-06,
+    55,
+    51
+   ],
+   [
+    -3.4078462269577075e-06,
+    53,
+    55
+   ]
+  ],
+  "closest_edges_X": [
+   [
+    4.994380147591976e-08,
+    "average shift over mean",
+    62,
+    "X",
+    63
+   ],
+   [
+    5.6349865440536686e-08,
+    "average shift over mean",
+    65,
+    "X",
+    63
+   ]
+  ],
+  "closest_edges_Y": [
+   [
+    5.424487482968189e-08,
+    "real map",
+    52,
+    "Y",
+    54
+   ],
+   [
+    6.540964548730841e-08,
+    "J",
+    51,
+    "Y",
+    52
+   ],
+   [
+    9.538502043394011e-08,
+    "J",
+    54,
+    "Y",
+    55
+   ],
+   [
+    1.2416867943535355e-07,
+    "J",
+    51,
+    "Y",
+    53
+   ],
+   [
+    2.1084901499434604e-07,
+    "real map",
+    51,
+    "Y",
+    54
+   ],
+   [
+    2.3767661054478844e-07,
+    "real map",
+    59,
+    "Y",
+    56
+   ]
+  ],
+  "matrix_Y": {
+   "51": {
+    "52": "11",
+    "53": "01",
+    "54": "00",
+    "55": "11"
+   },
+   "52": {
+    "51": "11",
+    "53": "00",
+    "54": "00",
+    "55": "01"
+   },
+   "53": {
+    "51": "00",
+    "52": "00",
+    "54": "00",
+    "55": "00"
+   },
+   "54": {
+    "51": "11",
+    "52": "11",
+    "53": "00",
+    "55": "01"
+   },
+   "55": {
+    "51": "00",
+    "52": "00",
+    "53": "00",
+    "54": "00"
+   },
+   "56": {
+    "57": "11",
+    "58": "11",
+    "59": "11",
+    "60": "11"
+   },
+   "57": {
+    "56": "01",
+    "58": "11",
+    "59": "11",
+    "60": "11"
+   },
+   "58": {
+    "56": "01",
+    "57": "11",
+    "59": "11",
+    "60": "11"
+   },
+   "59": {
+    "56": "00",
+    "57": "11",
+    "58": "11",
+    "60": "11"
+   },
+   "60": {
+    "56": "01",
+    "57": "11",
+    "58": "11",
+    "59": "11"
+   },
+   "61": {
+    "62": "11",
+    "63": "11",
+    "64": "11",
+    "65": "11"
+   },
+   "62": {
+    "61": "11",
+    "63": "11",
+    "64": "11",
+    "65": "11"
+   },
+   "63": {
+    "61": "11",
+    "62": "11",
+    "64": "11",
+    "65": "11"
+   },
+   "64": {
+    "61": "11",
+    "62": "11",
+    "63": "11",
+    "65": "11"
+   },
+   "65": {
+    "61": "11",
+    "62": "11",
+    "63": "11",
+    "64": "11"
+   }
+  },
+  "pairs_where_J_fell_Y": [
+   [
+    55,
+    53,
+    -4.134405722274609e-07
+   ],
+   [
+    57,
+    58,
+    -2.3440719944083088e-08
+   ],
+   [
+    57,
+    59,
+    -7.612135243320606e-09
+   ],
+   [
+    58,
+    57,
+    -1.9604069037386374e-08
+   ],
+   [
+    59,
+    60,
+    -1.520529148389682e-07
+   ],
+   [
+    63,
+    61,
+    -1.6393550362689413e-09
+   ],
+   [
+    63,
+    62,
+    -1.8736131779731324e-08
+   ],
+   [
+    64,
+    61,
+    -8.1712168253055e-08
+   ],
+   [
+    65,
+    61,
+    -7.941795663810036e-08
+   ],
+   [
+    65,
+    64,
+    -1.6594507393219438e-08
+   ]
+  ],
+  "real_map_margin_still_failing_Y": [
+   [
+    3.8183745432605793e-07,
+    52,
+    53
+   ],
+   [
+    3.3950293903124266e-07,
+    54,
+    53
+   ],
+   [
+    5.424487482968189e-08,
+    52,
+    54
+   ],
+   [
+    -2.1084901499434604e-07,
+    51,
+    54
+   ],
+   [
+    -2.3767661054478844e-07,
+    59,
+    56
+   ],
+   [
+    -2.528124409107514e-07,
+    55,
+    53
+   ],
+   [
+    -1.0158947391076335e-06,
+    55,
+    52
+   ],
+   [
+    -1.0325545085726413e-06,
+    55,
+    54
+   ],
+   [
+    -1.1994114709324511e-06,
+    53,
+    54
+   ],
+   [
+    -1.204183686764158e-06,
+    53,
+    51
+   ],
+   [
+    -1.2218044440150409e-06,
+    53,
+    52
+   ],
+   [
+    -1.322413668363367e-06,
+    55,
+    51
+   ],
+   [
+    -3.979378125429847e-06,
+    53,
+    55
+   ]
+  ],
+  "recipients_where_mean_aligned_minus_average_shift_fell_Y": [
+   [
+    53,
+    -1.3640029941214531e-06
+   ],
+   [
+    55,
+    -5.066408725407437e-07
+   ]
+  ],
+  "rescued_gap_before_after": [
+   [
+    51,
+    53,
+    0.0059476042459578925,
+    0.003176586126507841
+   ],
+   [
+    52,
+    55,
+    0.005292586418502055,
+    0.0023161970496671375
+   ],
+   [
+    54,
+    55,
+    0.0055183964200571384,
+    0.002190721098681718
+   ],
+   [
+    57,
+    56,
+    0.0035035878267451873,
+    0.0004108053533254867
+   ],
+   [
+    58,
+    56,
+    0.0030263562783102178,
+    0.0008786082269129829
+   ],
+   [
+    60,
+    56,
+    0.002142141810290188,
+    0.0005828096222422553
+   ]
+  ]
+ },
+ "mismatches": [],
+ "schema": "scaled-donor-comparison/1"
+}

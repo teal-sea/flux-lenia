@@ -1,0 +1,366 @@
+{
+ "faults": [
+  [
+   "unaltered",
+   0,
+   []
+  ],
+  [
+   "52<-55 aligned lowered by 2e-8, just enough to fail",
+   60,
+   [
+    "decision edges",
+    "exact decisions",
+    "failure reasons",
+    "group rules",
+    "levels, OD",
+    "margins",
+    "partitions",
+    "primary",
+    "recipient counts",
+    "report tables",
+    "report text",
+    "report top tables",
+    "transitions"
+   ]
+  ],
+  [
+   "52<-55 mean signal raised by 2e-8",
+   58,
+   [
+    "decision edges",
+    "exact decisions",
+    "failure reasons",
+    "group rules",
+    "levels, OD",
+    "margins",
+    "partitions",
+    "primary",
+    "recipient counts",
+    "report tables",
+    "report text",
+    "report top tables",
+    "transitions"
+   ]
+  ],
+  [
+   "52<-55 called lost in score",
+   1,
+   [
+    "exact decisions"
+   ]
+  ],
+  [
+   "52<-55 margin rounded to zero",
+   2,
+   [
+    "margins"
+   ]
+  ],
+  [
+   "raw fraction moved by 2e-15",
+   1,
+   [
+    "levels, OD"
+   ]
+  ],
+  [
+   "own-value raw fraction changed",
+   949,
+   [
+    "concordance",
+    "exact decisions",
+    "failure reasons",
+    "group rules",
+    "levels, OO",
+    "margins",
+    "partitions",
+    "recipient counts",
+    "report errors",
+    "report tables",
+    "report text",
+    "report top tables",
+    "target identities",
+    "transitions"
+   ]
+  ],
+  [
+   "rescued pair no longer rescued in DO",
+   28,
+   [
+    "exact decisions",
+    "failure reasons",
+    "group rules",
+    "levels, DO",
+    "margins",
+    "recipient counts",
+    "report errors",
+    "report tables",
+    "report text",
+    "report top tables",
+    "target identities",
+    "transitions"
+   ]
+  ],
+  [
+   "OO and OD exchanged for one pair",
+   76,
+   [
+    "contrasts, OD",
+    "contrasts, OO",
+    "exact decisions",
+    "failure reasons",
+    "levels, OD",
+    "levels, OO",
+    "margins"
+   ]
+  ],
+  [
+   "DD and DO exchanged for one pair",
+   76,
+   [
+    "contrasts, DD",
+    "contrasts, DO",
+    "exact decisions",
+    "failure reasons",
+    "levels, DD",
+    "levels, DO",
+    "margins"
+   ]
+  ],
+  [
+   "recipient and donor turned round in the loss list",
+   1,
+   [
+    "partitions"
+   ]
+  ],
+  [
+   "two losses among the six",
+   1,
+   [
+    "partitions"
+   ]
+  ],
+  [
+   "verdict says all six",
+   1,
+   [
+    "primary"
+   ]
+  ],
+  [
+   "other losses hidden",
+   1,
+   [
+    "partitions"
+   ]
+  ],
+  [
+   "loss moved into the 41",
+   1,
+   [
+    "partitions"
+   ]
+  ],
+  [
+   "checker partition altered",
+   1,
+   [
+    "partitions"
+   ]
+  ],
+  [
+   "failure reason dropped",
+   1,
+   [
+    "failure reasons"
+   ]
+  ],
+  [
+   "same failure called different",
+   1,
+   [
+    "failure reasons"
+   ]
+  ],
+  [
+   "own effect has the wrong sign",
+   2,
+   [
+    "effects and interactions"
+   ]
+  ],
+  [
+   "interaction is a sum",
+   2,
+   [
+    "effects and interactions"
+   ]
+  ],
+  [
+   "checker interaction altered",
+   1,
+   [
+    "effects and interactions"
+   ]
+  ],
+  [
+   "overlap copied over packing",
+   81,
+   [
+    "effects and interactions"
+   ]
+  ],
+  [
+   "packing reference OO read from DD",
+   1,
+   [
+    "packing and overlap references"
+   ]
+  ],
+  [
+   "opposite signs counted as agreeing",
+   1,
+   [
+    "concordance"
+   ]
+  ],
+  [
+   "factor off by one bit",
+   1,
+   [
+    "scales and totals"
+   ]
+  ],
+  [
+   "factor turned round in one row",
+   1,
+   [
+    "scales and totals"
+   ]
+  ],
+  [
+   "own gap replaced by donor gap",
+   1,
+   [
+    "gaps and correlations"
+   ]
+  ],
+  [
+   "recipient mean over three donors",
+   1,
+   [
+    "donor means"
+   ]
+  ],
+  [
+   "robust recipients renamed",
+   1,
+   [
+    "group rules"
+   ]
+  ],
+  [
+   "group median",
+   1,
+   [
+    "summaries"
+   ]
+  ],
+  [
+   "donor tally altered",
+   1,
+   [
+    "transitions"
+   ]
+  ],
+  [
+   "forecast error halved",
+   3,
+   [
+    "forecast",
+    "primary"
+   ]
+  ],
+  [
+   "one forecast changed",
+   1,
+   [
+    "forecast"
+   ]
+  ],
+  [
+   "closest edge",
+   3,
+   [
+    "decision edges",
+    "report text"
+   ]
+  ],
+  [
+   "stream row altered",
+   1,
+   [
+    "identity"
+   ]
+  ],
+  [
+   "checker output from another commit",
+   1,
+   [
+    "identity"
+   ]
+  ],
+  [
+   "invalid checker output",
+   1,
+   [
+    "identity"
+   ]
+  ],
+  [
+   "one digit in a pair table row",
+   3,
+   [
+    "report tables"
+   ]
+  ],
+  [
+   "table row removed",
+   2,
+   [
+    "report tables"
+   ]
+  ],
+  [
+   "same digit wrong in report and --tables",
+   2,
+   [
+    "report tables"
+   ]
+  ],
+  [
+   "report claims two of six",
+   1,
+   [
+    "report text"
+   ]
+  ],
+  [
+   "top table outcome",
+   1,
+   [
+    "report top tables"
+   ]
+  ],
+  [
+   "known wrong sentence silently changed",
+   1,
+   [
+    "report errors"
+   ]
+  ]
+ ],
+ "missed": 0
+}

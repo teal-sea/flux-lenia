@@ -1,0 +1,102 @@
+{
+  "base": "d0d1a801bfa5ccb84c63fa1d1a3b6e28a55d7a78",
+  "checked_head": "45c0387b3733c50af1d24d6f3aee0442b36ca05d",
+  "checker": "12d915982bda55066dcc11815447cef0051e8642",
+  "distinct_motions_and_arrivals": 360,
+  "engine_remeasured_by_coordinator": false,
+  "first_stream_controls": 2,
+  "first_stream_rows": 1650,
+  "forecast": {
+    "MAE": 1.3798301879337815e-08,
+    "MAE_zero": 9.400249255376731e-07,
+    "denominator": 15,
+    "groups": {
+      "density": {
+        "MAE": 1.1346322654809985e-08,
+        "MAE_zero": 1.1337942593151254e-06,
+        "sign_hits": 5
+      },
+      "pulse": {
+        "MAE": 2.945485670632132e-08,
+        "MAE_zero": 9.965646049095097e-07,
+        "sign_hits": 5
+      },
+      "reversal": {
+        "MAE": 5.937262768821399e-10,
+        "MAE_zero": 6.89715912388384e-07,
+        "sign_hits": 5
+      }
+    },
+    "pass": true,
+    "resolved": 15,
+    "sign_hits": 15
+  },
+  "forecast_gates": 12,
+  "forecast_mae_percent_of_zero_mae": 1.4678655325490966,
+  "freeze": "8a124c6be5e072547cbdc0e0a8b9858033671baa",
+  "independent_recipients_compared": 90,
+  "largest_numeric_difference": 0.0,
+  "max_mass_drift": 4.092410298067665e-16,
+  "maximum_mismatched_correlation_by_side_and_source": {
+    "X_foreign": [
+      0.9991440231903124,
+      51,
+      "S",
+      "E"
+    ],
+    "X_home": [
+      0.8701416671911131,
+      63,
+      "H",
+      "W"
+    ],
+    "X_own": [
+      0.8375934630515528,
+      63,
+      "W",
+      "E"
+    ],
+    "Y_foreign": [
+      0.8375934630515534,
+      63,
+      "W",
+      "E"
+    ],
+    "Y_home": [
+      0.6988998235982998,
+      55,
+      "H",
+      "N"
+    ],
+    "Y_own": [
+      0.9991440231903114,
+      51,
+      "W",
+      "N"
+    ]
+  },
+  "measurement_gates": 31,
+  "numeric_comparisons": 2316,
+  "predictions_sha256": "4f263a56a5a329d72d3f5bc369b442398f966ab55e1c65b7cbe22f4794ddd5f2",
+  "primary": {
+    "count": 0,
+    "groups": {
+      "density": 0,
+      "pulse": 0,
+      "reversal": 0
+    },
+    "of": 15,
+    "pass": false,
+    "question": "J > p in Y on the foreign pattern, 12/15 and 3/5 per group",
+    "verdict": "not_supported"
+  },
+  "protocol": "1f2d3909fd07772be8e32bf0a602f85ae9aef56d",
+  "published_calibrations_exact": 60,
+  "raw": "346eb0a33db40ffbb2f936622f01e33331b26311",
+  "raw_sha256": "0c0c044b49c4222f1e018cb3cc4abe4372ced5986f412258ae95a2a14ff74e97",
+  "report_table_lines_checked": 137,
+  "runner": "adf9109a2fb49191c21b54ffda5b5cda75f7f401",
+  "score_reproduced_byte_exact": true,
+  "score_sha256": "42aa8dc81d524b723599ec0d3934c4a821893af7868445cb3112b014a7d50910",
+  "source_hashes": 15
+}

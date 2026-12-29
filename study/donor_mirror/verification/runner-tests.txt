@@ -1,0 +1,36 @@
+test_pins_and_known_blind (test_run_donor.Archive.test_pins_and_known_blind) ... ok
+test_donor_foods_same_side_same_group (test_run_donor.Cues.test_donor_foods_same_side_same_group) ... ok
+test_only_the_donor_histogram_matters (test_run_donor.Cues.test_only_the_donor_histogram_matters) ... ok
+test_order_values_and_type (test_run_donor.Cues.test_order_values_and_type) ... ok
+test_second_recipe (test_run_donor.Cues.test_second_recipe) ... ok
+test_ties_are_refused (test_run_donor.Cues.test_ties_are_refused) ... ok
+test_every_row_against_a_separate_calculation (test_run_donor.Engine.test_every_row_against_a_separate_calculation) ... ok
+test_forecast_phase_blocks_outcomes (test_run_donor.Engine.test_forecast_phase_blocks_outcomes) ... ok
+test_gates (test_run_donor.Engine.test_gates) ... ok
+test_joint_translation (test_run_donor.Engine.test_joint_translation) ... ok
+test_mean_signal_is_not_a_flat_map (test_run_donor.Engine.test_mean_signal_is_not_a_flat_map) ... ok
+test_payoff_change_leaves_cue_and_motion (test_run_donor.Engine.test_payoff_change_leaves_cue_and_motion) ... ok
+test_stream_equals_rows_and_no_second_capture (test_run_donor.Engine.test_stream_equals_rows_and_no_second_capture) ... ok
+test_swapped_motion_or_donor_is_refused_before_an_arrival (test_run_donor.Engine.test_swapped_motion_or_donor_is_refused_before_an_arrival) ... ok
+test_wrong_donor_cues_fail_the_second_recipe (test_run_donor.Engine.test_wrong_donor_cues_fail_the_second_recipe) ... ok
+test_locations_and_time (test_run_donor.Refusals.test_locations_and_time) ... ok
+test_donor_mean_not_a_pooled_decision (test_score.Comparisons.test_donor_mean_not_a_pooled_decision) ... ok
+test_near_own_must_be_the_same_donors (test_score.Comparisons.test_near_own_must_be_the_same_donors) ... ok
+test_transitions (test_score.Comparisons.test_transitions) ... ok
+test_exact_zero_wrong_and_large (test_score.Forecast.test_exact_zero_wrong_and_large) ... ok
+test_known_decisions_rebuilt_from_pinned_raw (test_score.Prior.test_known_decisions_rebuilt_from_pinned_raw) ... ok
+test_roster_and_order (test_score.Registry.test_roster_and_order) ... ok
+test_X_does_not_replace_Y (test_score.Rule.test_X_does_not_replace_Y) ... ok
+test_all_pass_and_contrast_values (test_score.Rule.test_all_pass_and_contrast_values) ... ok
+test_failed_gate_is_invalid (test_score.Rule.test_failed_gate_is_invalid) ... ok
+test_group_minimum_and_total (test_score.Rule.test_group_minimum_and_total) ... ok
+test_parts_must_hold_for_the_same_donor (test_score.Rule.test_parts_must_hold_for_the_same_donor) ... ok
+test_strict_and_inclusive_edges (test_score.Rule.test_strict_and_inclusive_edges) ... ok
+test_three_of_four_donors_needed (test_score.Rule.test_three_of_four_donors_needed) ... ok
+test_arrival_file_layout (test_score.Validation.test_arrival_file_layout) ... ok
+test_rejections (test_score.Validation.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 75.552s
+
+OK

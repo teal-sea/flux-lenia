@@ -1,0 +1,39 @@
+test_pins_and_records (test_run_scaled.Archive.test_pins_and_records) ... ok
+test_bad_totals_and_ties_are_refused (test_run_scaled.Cues.test_bad_totals_and_ties_are_refused) ... ok
+test_donor_places_do_not_matter (test_run_scaled.Cues.test_donor_places_do_not_matter) ... ok
+test_no_clipping_or_recentering (test_run_scaled.Cues.test_no_clipping_or_recentering) ... ok
+test_recipient_food_enters_only_as_a_total (test_run_scaled.Cues.test_recipient_food_enters_only_as_a_total) ... ok
+test_scale_is_recipient_over_donor_with_exact_sums (test_run_scaled.Cues.test_scale_is_recipient_over_donor_with_exact_sums) ... ok
+test_scale_one_is_the_unscaled_map (test_run_scaled.Cues.test_scale_one_is_the_unscaled_map) ... ok
+test_scaled_cue_total_order_and_ratio (test_run_scaled.Cues.test_scaled_cue_total_order_and_ratio) ... ok
+test_second_recipe_and_shifts (test_run_scaled.Cues.test_second_recipe_and_shifts) ... ok
+test_changed_total_changes_the_signal (test_run_scaled.Engine.test_changed_total_changes_the_signal) ... ok
+test_every_row_against_a_separate_calculation (test_run_scaled.Engine.test_every_row_against_a_separate_calculation) ... ok
+test_forecast_phase_blocks_outcomes (test_run_scaled.Engine.test_forecast_phase_blocks_outcomes) ... ok
+test_gates (test_run_scaled.Engine.test_gates) ... ok
+test_joint_translation (test_run_scaled.Engine.test_joint_translation) ... ok
+test_matched_total_does_not_match_the_mean_signal (test_run_scaled.Engine.test_matched_total_does_not_match_the_mean_signal) ... ok
+test_mean_signal_is_not_a_flat_map (test_run_scaled.Engine.test_mean_signal_is_not_a_flat_map) ... ok
+test_payoff_geometry_change_leaves_cue_and_motion (test_run_scaled.Engine.test_payoff_geometry_change_leaves_cue_and_motion) ... ok
+test_stream_equals_rows_and_no_second_capture (test_run_scaled.Engine.test_stream_equals_rows_and_no_second_capture) ... ok
+test_swapped_motion_or_wrong_scale_is_refused_before_an_arrival (test_run_scaled.Engine.test_swapped_motion_or_wrong_scale_is_refused_before_an_arrival) ... ok
+test_unscaled_gates_catch_wrong_pairing (test_run_scaled.Engine.test_unscaled_gates_catch_wrong_pairing) ... ok
+test_wrong_normalization_fails_the_cue_checks (test_run_scaled.Engine.test_wrong_normalization_fails_the_cue_checks) ... ok
+test_locations_and_time (test_run_scaled.Refusals.test_locations_and_time) ... ok
+test_X_separate_and_invalid_gate (test_score.Pairing.test_X_separate_and_invalid_gate) ... ok
+test_continuous_changes (test_score.Pairing.test_continuous_changes) ... ok
+test_counts_by_everything (test_score.Pairing.test_counts_by_everything) ... ok
+test_failure_reasons (test_score.Pairing.test_failure_reasons) ... ok
+test_four_transitions (test_score.Pairing.test_four_transitions) ... ok
+test_gross_and_net_edges (test_score.Pairing.test_gross_and_net_edges) ... ok
+test_paired_gain_does_not_replace_the_primary (test_score.Pairing.test_paired_gain_does_not_replace_the_primary) ... ok
+test_recipient_thresholds_before_and_after (test_score.Pairing.test_recipient_thresholds_before_and_after) ... ok
+test_split_by_own_values (test_score.Pairing.test_split_by_own_values) ... ok
+test_earlier_results_rebuilt_from_raw (test_score.Pinned.test_earlier_results_rebuilt_from_raw) ... ok
+test_every_pair_is_listed_once_per_state (test_score.Tables.test_every_pair_is_listed_once_per_state) ... ok
+test_rejections (test_score.Validation.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 86.772s
+
+OK

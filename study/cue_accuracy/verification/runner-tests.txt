@@ -1,0 +1,40 @@
+test_identities (test_run_cue.Archive.test_identities) ... ok
+test_one_flipped_byte_is_rejected (test_run_cue.Archive.test_one_flipped_byte_is_rejected) ... ok
+test_foreign_is_only_rescaled (test_run_cue.Maps.test_foreign_is_only_rescaled) ... ok
+test_offsets (test_run_cue.Maps.test_offsets) ... ok
+test_all_cells_and_decomposition (test_run_cue.Operator.test_all_cells_and_decomposition) ... ok
+test_blind_ignores_cue (test_run_cue.Operator.test_blind_ignores_cue) ... ok
+test_crossed_cell_uses_cue_for_motion_and_food_for_meal (test_run_cue.Operator.test_crossed_cell_uses_cue_for_motion_and_food_for_meal) ... ok
+test_forecast_crosses_cue_flow_with_edible_weight (test_run_cue.Operator.test_forecast_crosses_cue_flow_with_edible_weight) ... ok
+test_forecast_phase_blocks_arrival_and_intake (test_run_cue.Operator.test_forecast_phase_blocks_arrival_and_intake) ... ok
+test_joint_translation_repeat_and_empty_food (test_run_cue.Operator.test_joint_translation_repeat_and_empty_food) ... ok
+test_mean_cue_is_mean_of_features_not_feature_of_mean_food (test_run_cue.Operator.test_mean_cue_is_mean_of_features_not_feature_of_mean_food) ... ok
+test_native_home_matches_engine_step (test_run_cue.Operator.test_native_home_matches_engine_step) ... ok
+test_native_step_check_covers_whole_state (test_run_cue.Operator.test_native_step_check_covers_whole_state) ... ok
+test_spatial_motions_equal_native_gain_ten (test_run_cue.Operator.test_spatial_motions_equal_native_gain_ten) ... ok
+test_uniform_food_has_no_overlap_term (test_run_cue.Operator.test_uniform_food_has_no_overlap_term) ... ok
+test_clean_release_passes (test_run_cue.Release.test_clean_release_passes) ... ok
+test_dump_rejects_nonfinite_and_overwrite (test_run_cue.Release.test_dump_rejects_nonfinite_and_overwrite) ... ok
+test_refusals (test_run_cue.Release.test_refusals) ... ok
+test_accuracy_without_beating_mean_is_not_useful (test_score.Contrasts.test_accuracy_without_beating_mean_is_not_useful) ... ok
+test_additive_cue_and_food_effects_cancel_in_accuracy (test_score.Contrasts.test_additive_cue_and_food_effects_cancel_in_accuracy) ... ok
+test_history_and_donor_difference (test_score.Contrasts.test_history_and_donor_difference) ... ok
+test_home_uses_one_true_and_four_wrong (test_score.Contrasts.test_home_uses_one_true_and_four_wrong) ... ok
+test_matching_interaction_recovered_exactly (test_score.Contrasts.test_matching_interaction_recovered_exactly) ... ok
+test_only_primary_group_counts (test_score.Contrasts.test_only_primary_group_counts) ... ok
+test_opposite_direction_reported (test_score.Contrasts.test_opposite_direction_reported) ... ok
+test_equal_mae_is_not_success (test_score.Forecast.test_equal_mae_is_not_success) ... ok
+test_ties_are_kept_and_not_hits (test_score.Forecast.test_ties_are_kept_and_not_hits) ... ok
+test_exact_cells (test_score.Registry.test_exact_cells) ... ok
+test_incomplete_never_passes (test_score.Rule.test_incomplete_never_passes) ... ok
+test_strict_threshold (test_score.Rule.test_strict_threshold) ... ok
+test_total_and_every_group (test_score.Rule.test_total_and_every_group) ... ok
+test_failed_gate_is_invalid_not_negative (test_score.Validation.test_failed_gate_is_invalid_not_negative) ... ok
+test_frozen_rejections (test_score.Validation.test_frozen_rejections) ... ok
+test_good (test_score.Validation.test_good) ... ok
+test_rejections (test_score.Validation.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 35.700s
+
+OK

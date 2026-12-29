@@ -1,0 +1,237 @@
+{
+ "faults": [
+  [
+   "unaltered",
+   0,
+   []
+  ],
+  [
+   "raw fraction moved across the J edge",
+   20,
+   [
+    "decision edges",
+    "exact decisions",
+    "failure reasons",
+    "identity",
+    "levels, scaled",
+    "paired counts",
+    "recipient counts",
+    "report tables",
+    "report text"
+   ]
+  ],
+  [
+   "raw fraction moved by 2e-15",
+   4,
+   [
+    "decision edges",
+    "identity",
+    "levels, scaled",
+    "report text"
+   ]
+  ],
+  [
+   "unscaled raw fraction changed",
+   14,
+   [
+    "exact decisions",
+    "failure reasons",
+    "levels, unscaled",
+    "paired counts",
+    "report tables",
+    "report text"
+   ]
+  ],
+  [
+   "two donors' levels exchanged in score",
+   24,
+   [
+    "levels, scaled"
+   ]
+  ],
+  [
+   "a rescue labelled a loss",
+   1,
+   [
+    "exact decisions"
+   ]
+  ],
+  [
+   "rescue and loss offset each other",
+   2,
+   [
+    "paired counts"
+   ]
+  ],
+  [
+   "one rescued pair renamed",
+   1,
+   [
+    "paired counts"
+   ]
+  ],
+  [
+   "checker tally altered for one donor",
+   1,
+   [
+    "paired counts"
+   ]
+  ],
+  [
+   "gross majority flag",
+   2,
+   [
+    "paired counts"
+   ]
+  ],
+  [
+   "own-value split",
+   1,
+   [
+    "paired counts"
+   ]
+  ],
+  [
+   "failure reason dropped",
+   1,
+   [
+    "failure reasons"
+   ]
+  ],
+  [
+   "change has the wrong sign",
+   1,
+   [
+    "changes"
+   ]
+  ],
+  [
+   "west and average shift confused",
+   1,
+   [
+    "contrasts, scaled"
+   ]
+  ],
+  [
+   "overlap copied over packing",
+   5,
+   [
+    "packing and overlap"
+   ]
+  ],
+  [
+   "factor off by one bit",
+   1,
+   [
+    "scales and totals"
+   ]
+  ],
+  [
+   "one row keeps factor 1",
+   2,
+   [
+    "identity",
+    "scales and totals"
+   ]
+  ],
+  [
+   "gap before and after exchanged",
+   1,
+   [
+    "gaps and correlations"
+   ]
+  ],
+  [
+   "recipient mean taken over three donors",
+   1,
+   [
+    "donor means"
+   ]
+  ],
+  [
+   "group count moved",
+   1,
+   [
+    "group rules"
+   ]
+  ],
+  [
+   "verdict word",
+   1,
+   [
+    "primary"
+   ]
+  ],
+  [
+   "group median",
+   1,
+   [
+    "summaries"
+   ]
+  ],
+  [
+   "forecast error",
+   1,
+   [
+    "forecast"
+   ]
+  ],
+  [
+   "one forecast changed",
+   1,
+   [
+    "forecast"
+   ]
+  ],
+  [
+   "closest edge",
+   1,
+   [
+    "decision edges"
+   ]
+  ],
+  [
+   "stream row altered",
+   1,
+   [
+    "identity"
+   ]
+  ],
+  [
+   "checker output from another commit",
+   1,
+   [
+    "identity"
+   ]
+  ],
+  [
+   "invalid checker output",
+   1,
+   [
+    "identity"
+   ]
+  ],
+  [
+   "one digit in a pair table row",
+   2,
+   [
+    "report tables"
+   ]
+  ],
+  [
+   "table row removed",
+   2,
+   [
+    "report tables"
+   ]
+  ],
+  [
+   "report claims seven rescues",
+   1,
+   [
+    "report text"
+   ]
+  ]
+ ],
+ "missed": 0
+}

@@ -1,0 +1,53 @@
+Selected test log excerpts, with machine details omitted.
+The final 16 are a repeat of history and valid/inputs, not extra tests.
+
+Runner: score, cues, capture and controls (19-post-tests.txt)
+Ran 45 tests in 87.188s
+OK
+EXIT 0
+
+Independent: score (05-score.log)
+Ran 24 tests in 5.880s
+OK
+exit=0
+
+Independent: records (06-final-records.log)
+Ran 36 tests in 111.074s
+OK
+exit=0
+
+Independent: history (earlier run) (02-green-history.log)
+Ran 14 tests in 24.722s
+OK
+exit=0
+
+Independent: CLI valid/inputs (earlier run) (03-cli-valid.log)
+Ran 2 tests in 42.683s
+OK
+exit=0
+
+Independent: CLI outcomes (06-final-cli-outcomes.log)
+Ran 2 tests in 72.139s
+OK
+exit=0
+
+Independent: CLI cues (06-final-cli-cues.log)
+Ran 4 tests in 121.208s
+OK
+exit=0
+
+Independent: history + CLI valid/inputs, committed checker 92f07070cc6451996b3522d70090a9b4dd875ea8
+Ran 16 tests in 72.756s
+OK
+exit=0
+
+Scorer faults on 48c50ee56de6bc0065706f261a2a83dd6c9cc90b
+effect sign | failures 3 errors 0 ['test_donor_average_then_recipients', 'test_effects_exact', 'test_effects_orientation_and_interaction']
+donor effect cells | failures 2 errors 0 ['test_effects_exact', 'test_effects_orientation_and_interaction']
+k>=5 enough | failures 1 errors 0 ['test_partial_none_and_invalid']
+own loss ignored | failures 1 errors 0 ['test_partition_and_ineligible_gains']
+deadband p | failures 1 errors 0 ['test_signs_and_deadband']
+average | failures 1 errors 0 ['test_level_of_the_average_shift']
+gain/loss swap | failures 2 errors 0 ['test_X_does_not_enter', 'test_partition_and_ineligible_gains']
+surviving mutants 0
+EXIT 0

@@ -1,0 +1,143 @@
+{
+  "units": "percentage points of edible food present",
+  "order": [
+    "aligned over shifts",
+    "aligned over mean",
+    "aligned over blind",
+    "aligned against real",
+    "shift ceiling vs mean"
+  ],
+  "base": "OO",
+  "calculation": "OO - (DO - DD) component-wise, exact rationals from binary64 meal fractions; display rounded to float after multiplying by 100. Not measured OD.",
+  "transfer_passes": 4,
+  "shift_only": 5,
+  "measured_passes": 5,
+  "rows": [
+    {
+      "recipient": 51,
+      "donor": 53,
+      "hypothetical_margins_pp": [
+        6.113689926905664e-06,
+        2.518795857018733e-05,
+        0.0005965763544628834,
+        0.0001070313962204343,
+        8.092573135671834e-05
+      ],
+      "hypothetical_pass": true,
+      "measured_OD_pass": true,
+      "measured_OD_margins_pp": [
+        4.615936606427989e-05,
+        3.737650951198971e-05,
+        0.0006095710983052311,
+        0.00012002614006278194,
+        0.00010878285655229019
+      ],
+      "actual_OD_H_minus_M_pp": 0.0001373765095119897
+    },
+    {
+      "recipient": 52,
+      "donor": 55,
+      "hypothetical_margins_pp": [
+        -1.3407013322637926e-07,
+        -1.603167993365481e-05,
+        0.0005950480855219282,
+        8.188070006372754e-05,
+        0.00011589760980042843
+      ],
+      "hypothetical_pass": false,
+      "measured_OD_pass": true,
+      "measured_OD_margins_pp": [
+        1.2664270429186156e-05,
+        1.6727546126160176e-06,
+        0.0006131673523079386,
+        9.999996684973796e-05,
+        0.00011099151581657014
+      ],
+      "actual_OD_H_minus_M_pp": 0.00010167275461261602
+    },
+    {
+      "recipient": 54,
+      "donor": 55,
+      "hypothetical_margins_pp": [
+        4.149205211695288e-06,
+        -1.4752169624448594e-05,
+        0.0005276691567072209,
+        7.830735616907543e-05,
+        0.00011890137483614389
+      ],
+      "hypothetical_pass": false,
+      "measured_OD_pass": false,
+      "measured_OD_margins_pp": [
+        -5.770862365769671e-06,
+        -1.5750408338663975e-05,
+        0.0005268239771710978,
+        7.74621766329523e-05,
+        0.00010997954597289431
+      ],
+      "actual_OD_H_minus_M_pp": 8.424959166133603e-05
+    },
+    {
+      "recipient": 57,
+      "donor": 56,
+      "hypothetical_margins_pp": [
+        0.00020008586377674053,
+        0.00012564266740554216,
+        0.002775466132123972,
+        3.377714535411002e-05,
+        0.00017444319637119837
+      ],
+      "hypothetical_pass": true,
+      "measured_OD_pass": true,
+      "measured_OD_margins_pp": [
+        0.0003331734194726062,
+        0.00027138690050109864,
+        0.002921479672478747,
+        0.00017979068570888522,
+        0.00016178651897150756
+      ],
+      "actual_OD_H_minus_M_pp": 0.0003713869005010986
+    },
+    {
+      "recipient": 58,
+      "donor": 56,
+      "hypothetical_margins_pp": [
+        0.00021152610388751265,
+        9.701936026612562e-05,
+        0.004422307214035494,
+        0.00021468312993969872,
+        0.000214506743621387
+      ],
+      "hypothetical_pass": true,
+      "measured_OD_pass": true,
+      "measured_OD_margins_pp": [
+        0.0002782217034825142,
+        0.00018847472662426808,
+        0.004513271307083756,
+        0.0003056472229879612,
+        0.00018974697685824612
+      ],
+      "actual_OD_H_minus_M_pp": 0.00028847472662426807
+    },
+    {
+      "recipient": 60,
+      "donor": 56,
+      "hypothetical_margins_pp": [
+        0.0003574307883259063,
+        0.0002832793064124408,
+        0.0018812363878853392,
+        0.0001992305014274261,
+        0.00017415148191346545
+      ],
+      "hypothetical_pass": true,
+      "measured_OD_pass": true,
+      "measured_OD_margins_pp": [
+        0.0004042869592681741,
+        0.0003307643864418648,
+        0.0019286364877641557,
+        0.00024663060130624266,
+        0.0001735225728263093
+      ],
+      "actual_OD_H_minus_M_pp": 0.00043076438644186477
+    }
+  ]
+}

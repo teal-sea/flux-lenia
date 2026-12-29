@@ -1,0 +1,61 @@
+test_all_750_good_rows_are_accepted (test_records.Evidence.test_all_750_good_rows_are_accepted) ... ok
+test_arrivals_swapped_without_or_with_digests (test_records.Evidence.test_arrivals_swapped_without_or_with_digests) ... ok
+test_bad_numbers_and_types (test_records.Evidence.test_bad_numbers_and_types) ... ok
+test_blind_must_repeat_the_earlier_blind_row (test_records.Evidence.test_blind_must_repeat_the_earlier_blind_row) ... ok
+test_changed_recipient_total_breaks_scale_cue_and_meal (test_records.Evidence.test_changed_recipient_total_breaks_scale_cue_and_meal) ... ok
+test_cue_matches_a_loop_version_for_every_arm (test_records.Evidence.test_cue_matches_a_loop_version_for_every_arm) ... ok
+test_cue_total_is_the_recipients_and_ratios_are_the_donors (test_records.Evidence.test_cue_total_is_the_recipients_and_ratios_are_the_donors) ... ok
+test_donor_food_label_from_recipient_or_other_history (test_records.Evidence.test_donor_food_label_from_recipient_or_other_history) ... ok
+test_earlier_unscaled_rows_are_bound_to_the_same_pair (test_records.Evidence.test_earlier_unscaled_rows_are_bound_to_the_same_pair) ... ok
+test_files_bound_to_each_other (test_records.Evidence.test_files_bound_to_each_other) ... ok
+test_forecasts_too_close_to_tell_apart_are_listed (test_records.Evidence.test_forecasts_too_close_to_tell_apart_are_listed) ... ok
+test_gain_blind_and_state_labels (test_records.Evidence.test_gain_blind_and_state_labels) ... ok
+test_mass_drift_and_density_values (test_records.Evidence.test_mass_drift_and_density_values) ... ok
+test_meal_eaten_from_the_cue_or_the_donor_food (test_records.Evidence.test_meal_eaten_from_the_cue_or_the_donor_food) ... ok
+test_missing_repeated_foreign_and_misordered_rows (test_records.Evidence.test_missing_repeated_foreign_and_misordered_rows) ... ok
+test_moved_recipient_food_changes_the_meal_but_no_cue (test_records.Evidence.test_moved_recipient_food_changes_the_meal_but_no_cue) ... ok
+test_no_clipping_and_scale_one_is_the_old_cue (test_records.Evidence.test_no_clipping_and_scale_one_is_the_old_cue) ... ok
+test_npy_and_json_formats (test_records.Evidence.test_npy_and_json_formats) ... ok
+test_one_arrival_or_movement_for_two_states (test_records.Evidence.test_one_arrival_or_movement_for_two_states) ... ok
+test_one_motion_for_two_arms (test_records.Evidence.test_one_motion_for_two_arms) ... ok
+test_only_the_recipient_total_enters_not_its_places (test_records.Evidence.test_only_the_recipient_total_enters_not_its_places) ... ok
+test_outcome_in_forecast_and_gates_not_true (test_records.Evidence.test_outcome_in_forecast_and_gates_not_true) ... ok
+test_packing_overlap_trade_and_donor_denominator (test_records.Evidence.test_packing_overlap_trade_and_donor_denominator) ... ok
+test_rosters_are_complete_and_leave_out_the_recipient (test_records.Evidence.test_rosters_are_complete_and_leave_out_the_recipient) ... ok
+test_scale_field_must_be_the_exact_ratio (test_records.Evidence.test_scale_field_must_be_the_exact_ratio) ... ok
+test_scaled_label_on_unscaled_motion (test_records.Evidence.test_scaled_label_on_unscaled_motion)
+Right cue digest and factor, but the sensor or the body used the earlier unscaled map. ... ok
+test_shift_cues_swapped_and_mean_with_shifted_map (test_records.Evidence.test_shift_cues_swapped_and_mean_with_shifted_map) ... ok
+test_signal_table_shows_totals_and_gaps_before_and_after (test_records.Evidence.test_signal_table_shows_totals_and_gaps_before_and_after) ... ok
+test_tied_densities_rejected (test_records.Evidence.test_tied_densities_rejected) ... ok
+test_two_donors_relabelled_in_both_files (test_records.Evidence.test_two_donors_relabelled_in_both_files) ... ok
+test_wrong_donor_history_or_places_rejected_though_totals_match (test_records.Evidence.test_wrong_donor_history_or_places_rejected_though_totals_match) ... ok
+test_wrong_normalizations_are_rejected_and_named (test_records.Evidence.test_wrong_normalizations_are_rejected_and_named) ... ok
+test_X_is_reported_apart (test_records.Paired.test_X_is_reported_apart) ... ok
+test_changes_components_and_reasons (test_records.Paired.test_changes_components_and_reasons) ... ok
+test_equal_totals_can_hide_exchanges (test_records.Paired.test_equal_totals_can_hide_exchanges) ... ok
+test_exact_arithmetic_agrees_or_is_reported (test_records.Paired.test_exact_arithmetic_agrees_or_is_reported) ... ok
+test_four_outcomes_are_counted_pair_by_pair (test_records.Paired.test_four_outcomes_are_counted_pair_by_pair) ... ok
+test_known_earlier_counts_are_demanded (test_records.Paired.test_known_earlier_counts_are_demanded) ... ok
+test_majority_edges (test_records.Paired.test_majority_edges) ... ok
+test_paired_answer_cannot_change_the_primary (test_records.Paired.test_paired_answer_cannot_change_the_primary) ... ok
+test_recipients_before_and_after (test_records.Paired.test_recipients_before_and_after) ... ok
+test_split_by_own_values_and_named_seeds (test_records.Paired.test_split_by_own_values_and_named_seeds) ... ok
+test_unscaled_rule_uses_its_own_blind (test_records.Paired.test_unscaled_rule_uses_its_own_blind) ... ok
+test_all_pass_and_only_Y_decides (test_records.Scoring.test_all_pass_and_only_Y_decides) ... ok
+test_conditions_must_hold_for_the_same_donor (test_records.Scoring.test_conditions_must_hold_for_the_same_donor) ... ok
+test_each_condition_is_needed (test_records.Scoring.test_each_condition_is_needed) ... ok
+test_earlier_decisions_use_the_earlier_blind (test_records.Scoring.test_earlier_decisions_use_the_earlier_blind) ... ok
+test_floor_is_strict_for_gains_and_inclusive_for_losses (test_records.Scoring.test_floor_is_strict_for_gains_and_inclusive_for_losses) ... ok
+test_forecast_rule (test_records.Scoring.test_forecast_rule) ... ok
+test_near_own_must_be_the_same_three_donors_that_pass (test_records.Scoring.test_near_own_must_be_the_same_three_donors_that_pass) ... ok
+test_own_value_contrasts_donor_means_and_medians (test_records.Scoring.test_own_value_contrasts_donor_means_and_medians) ... ok
+test_three_of_four_donors (test_records.Scoring.test_three_of_four_donors) ... ok
+test_transitions_and_watched_seeds (test_records.Scoring.test_transitions_and_watched_seeds) ... ok
+test_twelve_recipients_and_three_per_group (test_records.Scoring.test_twelve_recipients_and_three_per_group) ... ok
+test_west_copy_and_average_are_kept_apart (test_records.Scoring.test_west_copy_and_average_are_kept_apart) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 77.568s
+
+OK
