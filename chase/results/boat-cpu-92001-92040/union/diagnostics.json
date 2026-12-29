@@ -1,0 +1,922 @@
+{
+  "diagnostics": {
+    "all": {
+      "flipped_among_normal_wins": 49,
+      "legs_agree": {
+        "N": 71,
+        "O": 62,
+        "R": 75
+      },
+      "matchups": 80,
+      "n_above_o_above_r": 59,
+      "n_above_r": 72,
+      "normal_wins": 63,
+      "opposite_flips_in_both_legs": 1,
+      "predicted_flips_by_leg": [
+        51,
+        49
+      ],
+      "predicted_flips_in_both_legs": 45
+    },
+    "arm_comparisons": {
+      "compared": 480,
+      "numerically_identical": 0
+    },
+    "arms": {
+      "LE": {
+        "N": {
+          "chaser_mass": {
+            "max": 2114.564192696351,
+            "mean": 1358.4158192783118,
+            "min": 734.9190564339053
+          },
+          "evader_mass": {
+            "max": 2378.4075778476295,
+            "mean": 1713.3692758675493,
+            "min": 1060.799992269752
+          },
+          "evader_share": {
+            "15k": 0.5486065437774666,
+            "30k": 0.56082842225799,
+            "5k": 0.51803892297642,
+            "closing": 0.5604969675496647
+          },
+          "evader_wins": {
+            "15k": 33,
+            "30k": 32,
+            "5k": 31,
+            "closing": 33
+          },
+          "first_site_edge": {
+            "max": 0.021083757139143344,
+            "mean": -0.003549870982092448,
+            "mean_absolute": 0.00959505485655377,
+            "min": -0.029309521505945568
+          },
+          "living_mass": {
+            "max": 4192.118085251567,
+            "mean": 3071.7850951458613,
+            "min": 1808.919280023938
+          },
+          "mixed_fraction": {
+            "max": 1.0,
+            "mean": 0.7331352563263838,
+            "min": 3.4672642015726462e-06
+          }
+        },
+        "O": {
+          "chaser_mass": {
+            "max": 2147.1745951835555,
+            "mean": 1522.2358984722905,
+            "min": 970.5723872506052
+          },
+          "evader_mass": {
+            "max": 2378.0457301421216,
+            "mean": 1569.004372478326,
+            "min": 836.7378951452012
+          },
+          "evader_share": {
+            "15k": 0.5019703525286089,
+            "30k": 0.5074740130019506,
+            "5k": 0.5019978962921394,
+            "closing": 0.5063619798899611
+          },
+          "evader_wins": {
+            "15k": 22,
+            "30k": 23,
+            "5k": 24,
+            "closing": 23
+          },
+          "first_site_edge": {
+            "max": 0.024701624433569935,
+            "mean": 0.0014507945767181223,
+            "mean_absolute": 0.01227589511794644,
+            "min": -0.0302925036117051
+          },
+          "living_mass": {
+            "max": 4319.370790940281,
+            "mean": 3091.2402709506164,
+            "min": 1807.3102823958063
+          },
+          "mixed_fraction": {
+            "max": 1.0,
+            "mean": 0.5128232760913091,
+            "min": 4.101709102304542e-06
+          }
+        },
+        "R": {
+          "chaser_mass": {
+            "max": 2335.873760020052,
+            "mean": 1686.6873505078934,
+            "min": 986.487498379158
+          },
+          "evader_mass": {
+            "max": 2098.3806494266214,
+            "mean": 1390.989357988132,
+            "min": 666.283353842007
+          },
+          "evader_share": {
+            "15k": 0.45625939444553987,
+            "30k": 0.45083646365651414,
+            "5k": 0.48691329011303897,
+            "closing": 0.4503964033780911
+          },
+          "evader_wins": {
+            "15k": 4,
+            "30k": 8,
+            "5k": 15,
+            "closing": 7
+          },
+          "first_site_edge": {
+            "max": 0.04151564394162632,
+            "mean": 0.0008807361967078702,
+            "mean_absolute": 0.011652778237550935,
+            "min": -0.03468504453254498
+          },
+          "living_mass": {
+            "max": 4254.044076582002,
+            "mean": 3077.676708496025,
+            "min": 1870.067432386647
+          },
+          "mixed_fraction": {
+            "max": 1.0,
+            "mean": 0.7052014983313357,
+            "min": 9.914549843784671e-08
+          }
+        }
+      },
+      "MR": {
+        "N": {
+          "chaser_mass": {
+            "max": 2166.7994829466297,
+            "mean": 1454.9746293813257,
+            "min": 743.7587299259386
+          },
+          "evader_mass": {
+            "max": 2114.957847065118,
+            "mean": 1605.726115116619,
+            "min": 886.79769926286
+          },
+          "evader_share": {
+            "15k": 0.518199585478341,
+            "30k": 0.5261131314425277,
+            "5k": 0.5065392814731382,
+            "closing": 0.5256592092362304
+          },
+          "evader_wins": {
+            "15k": 28,
+            "30k": 30,
+            "5k": 26,
+            "closing": 30
+          },
+          "first_site_edge": {
+            "max": 0.038704046363608746,
+            "mean": 0.0009572913461660885,
+            "mean_absolute": 0.010744769268151589,
+            "min": -0.04642199796831217
+          },
+          "living_mass": {
+            "max": 4195.758835504319,
+            "mean": 3060.7007444979445,
+            "min": 1630.5564291887986
+          },
+          "mixed_fraction": {
+            "max": 1.0,
+            "mean": 0.7813946362331796,
+            "min": 7.799356808677895e-05
+          }
+        },
+        "O": {
+          "chaser_mass": {
+            "max": 2241.7036450557825,
+            "mean": 1572.5068199304333,
+            "min": 809.6447857081561
+          },
+          "evader_mass": {
+            "max": 1974.4490572587422,
+            "mean": 1487.2646935374337,
+            "min": 812.9159927948627
+          },
+          "evader_share": {
+            "15k": 0.4900948221839984,
+            "30k": 0.48635499840746005,
+            "5k": 0.4939073753278326,
+            "closing": 0.48699638384613053
+          },
+          "evader_wins": {
+            "15k": 15,
+            "30k": 14,
+            "5k": 18,
+            "closing": 14
+          },
+          "first_site_edge": {
+            "max": 0.0327395017490959,
+            "mean": 0.0005667536177549539,
+            "mean_absolute": 0.01038019572547122,
+            "min": -0.02711353694257701
+          },
+          "living_mass": {
+            "max": 4216.1527023145245,
+            "mean": 3059.771513467867,
+            "min": 1622.5607785030188
+          },
+          "mixed_fraction": {
+            "max": 1.0,
+            "mean": 0.7312201425417062,
+            "min": 4.738680064614493e-05
+          }
+        },
+        "R": {
+          "chaser_mass": {
+            "max": 2396.64992691578,
+            "mean": 1675.6853034168798,
+            "min": 848.1521682645713
+          },
+          "evader_mass": {
+            "max": 1935.4992157537963,
+            "mean": 1375.0827138832703,
+            "min": 810.3400707907052
+          },
+          "evader_share": {
+            "15k": 0.4605645088985866,
+            "30k": 0.4516997951054792,
+            "5k": 0.48101842002259765,
+            "closing": 0.45212613502794163
+          },
+          "evader_wins": {
+            "15k": 6,
+            "30k": 9,
+            "5k": 9,
+            "closing": 9
+          },
+          "first_site_edge": {
+            "max": 0.027552876255095615,
+            "mean": -0.001106170623998623,
+            "mean_absolute": 0.010019790714236913,
+            "min": -0.03479037199799939
+          },
+          "living_mass": {
+            "max": 4194.821422399463,
+            "mean": 3050.76801730015,
+            "min": 1658.4922390552765
+          },
+          "mixed_fraction": {
+            "max": 1.0,
+            "mean": 0.7811589448971874,
+            "min": 0.00025346045292539034
+          }
+        }
+      }
+    },
+    "max_gap_from_scorers": 0.0,
+    "panels": {
+      "LE": {
+        "flipped_among_normal_wins": 27,
+        "legs_agree": {
+          "N": 37,
+          "O": 32,
+          "R": 37
+        },
+        "matchups": 40,
+        "n_above_o_above_r": 29,
+        "n_above_r": 37,
+        "normal_wins": 33,
+        "opposite_flips_in_both_legs": 0,
+        "predicted_flips_by_leg": [
+          27,
+          28
+        ],
+        "predicted_flips_in_both_legs": 25
+      },
+      "MR": {
+        "flipped_among_normal_wins": 22,
+        "legs_agree": {
+          "N": 34,
+          "O": 30,
+          "R": 38
+        },
+        "matchups": 40,
+        "n_above_o_above_r": 30,
+        "n_above_r": 35,
+        "normal_wins": 30,
+        "opposite_flips_in_both_legs": 1,
+        "predicted_flips_by_leg": [
+          24,
+          21
+        ],
+        "predicted_flips_in_both_legs": 20
+      }
+    },
+    "self_control_first_site_share": {
+      "N": {
+        "15k": 0.4997433978318102,
+        "30k": 0.49950311106141987,
+        "5k": 0.49965262000323174,
+        "closing": 0.4996097026495569
+      },
+      "O": {
+        "15k": 0.5003813611844445,
+        "30k": 0.5012144814798523,
+        "5k": 0.4995319186527718,
+        "closing": 0.5010838473905244
+      },
+      "R": {
+        "15k": 0.5005266066916573,
+        "30k": 0.5003262950896197,
+        "5k": 0.49954394626883225,
+        "closing": 0.500158908272042
+      }
+    }
+  },
+  "history": {
+    "changed_winners": [],
+    "descriptive": true,
+    "earliest_differing_step": null,
+    "equal_start_hashes": 80,
+    "fresh_mean": 0.5604969675496647,
+    "fresh_wins": 33,
+    "games": 80,
+    "historical_mean": 0.5604969675496647,
+    "historical_wins": 33,
+    "matchups": 40,
+    "max_absolute_difference": 0.0,
+    "max_series_difference": {
+      "affine_error": 0.0,
+      "body": 0.0,
+      "food": 0.0,
+      "hybrid": 0.0,
+      "share": 0.0
+    },
+    "numerically_identical_games": 80,
+    "pairs": [
+      {
+        "difference": 0.0,
+        "fresh": 0.564062546980598,
+        "historical": 0.564062546980598,
+        "same_winner": true,
+        "seed": 92001
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.4518881707671808,
+        "historical": 0.4518881707671808,
+        "same_winner": true,
+        "seed": 92002
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.522913602433775,
+        "historical": 0.522913602433775,
+        "same_winner": true,
+        "seed": 92003
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6254603310070295,
+        "historical": 0.6254603310070295,
+        "same_winner": true,
+        "seed": 92004
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5766594501559558,
+        "historical": 0.5766594501559558,
+        "same_winner": true,
+        "seed": 92005
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.4973220988782785,
+        "historical": 0.4973220988782785,
+        "same_winner": true,
+        "seed": 92006
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5354440691795955,
+        "historical": 0.5354440691795955,
+        "same_winner": true,
+        "seed": 92007
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6169635315612384,
+        "historical": 0.6169635315612384,
+        "same_winner": true,
+        "seed": 92008
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.721806594445653,
+        "historical": 0.721806594445653,
+        "same_winner": true,
+        "seed": 92009
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5882473537636206,
+        "historical": 0.5882473537636206,
+        "same_winner": true,
+        "seed": 92010
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5145756403961806,
+        "historical": 0.5145756403961806,
+        "same_winner": true,
+        "seed": 92011
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5862353235244551,
+        "historical": 0.5862353235244551,
+        "same_winner": true,
+        "seed": 92012
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5801297666996124,
+        "historical": 0.5801297666996124,
+        "same_winner": true,
+        "seed": 92013
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5155162485006157,
+        "historical": 0.5155162485006157,
+        "same_winner": true,
+        "seed": 92014
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5427742764450727,
+        "historical": 0.5427742764450727,
+        "same_winner": true,
+        "seed": 92015
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5149623652415064,
+        "historical": 0.5149623652415064,
+        "same_winner": true,
+        "seed": 92016
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6111981961654538,
+        "historical": 0.6111981961654538,
+        "same_winner": true,
+        "seed": 92017
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6049046202730142,
+        "historical": 0.6049046202730142,
+        "same_winner": true,
+        "seed": 92018
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5420014394668722,
+        "historical": 0.5420014394668722,
+        "same_winner": true,
+        "seed": 92019
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5990158891751727,
+        "historical": 0.5990158891751727,
+        "same_winner": true,
+        "seed": 92020
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5554316133012629,
+        "historical": 0.5554316133012629,
+        "same_winner": true,
+        "seed": 92021
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6202615896507444,
+        "historical": 0.6202615896507444,
+        "same_winner": true,
+        "seed": 92022
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.36845235748328364,
+        "historical": 0.36845235748328364,
+        "same_winner": true,
+        "seed": 92023
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.49062236747120536,
+        "historical": 0.49062236747120536,
+        "same_winner": true,
+        "seed": 92024
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5935515661157388,
+        "historical": 0.5935515661157388,
+        "same_winner": true,
+        "seed": 92025
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.4890633414961475,
+        "historical": 0.4890633414961475,
+        "same_winner": true,
+        "seed": 92026
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5759585742937937,
+        "historical": 0.5759585742937937,
+        "same_winner": true,
+        "seed": 92027
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5053102618022501,
+        "historical": 0.5053102618022501,
+        "same_winner": true,
+        "seed": 92028
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5297787983227387,
+        "historical": 0.5297787983227387,
+        "same_winner": true,
+        "seed": 92029
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5140516940127473,
+        "historical": 0.5140516940127473,
+        "same_winner": true,
+        "seed": 92030
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5910123653614354,
+        "historical": 0.5910123653614354,
+        "same_winner": true,
+        "seed": 92031
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6318077605337318,
+        "historical": 0.6318077605337318,
+        "same_winner": true,
+        "seed": 92032
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.4287112337784704,
+        "historical": 0.4287112337784704,
+        "same_winner": true,
+        "seed": 92033
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5906923602180467,
+        "historical": 0.5906923602180467,
+        "same_winner": true,
+        "seed": 92034
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.683688379581229,
+        "historical": 0.683688379581229,
+        "same_winner": true,
+        "seed": 92035
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5917117301687905,
+        "historical": 0.5917117301687905,
+        "same_winner": true,
+        "seed": 92036
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.5804916763828049,
+        "historical": 0.5804916763828049,
+        "same_winner": true,
+        "seed": 92037
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6303929133883868,
+        "historical": 0.6303929133883868,
+        "same_winner": true,
+        "seed": 92038
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.49732369758081063,
+        "historical": 0.49732369758081063,
+        "same_winner": true,
+        "seed": 92039
+      },
+      {
+        "difference": 0.0,
+        "fresh": 0.6394829059820917,
+        "historical": 0.6394829059820917,
+        "same_winner": true,
+        "seed": 92040
+      }
+    ]
+  },
+  "overlap": {
+    "compared": 201,
+    "descriptive": true,
+    "earliest_differing_step": null,
+    "max_series_gaps": {
+      "affine_error": 0.0,
+      "body": 0.0,
+      "food": 0.0,
+      "hybrid": 0.0,
+      "share": 0.0
+    },
+    "numerically_changed": {},
+    "numerically_identical": 201,
+    "raw_changed": [],
+    "raw_identical": 201
+  },
+  "world_by_panel": {
+    "81": {
+      "LE": {
+        "N": 0.5488392251204565,
+        "N-O": 0.033664451806784984,
+        "N-R": 0.0744736725951663,
+        "O": 0.5151747733136715,
+        "O-R": 0.04080922078838131,
+        "R": 0.4743655525252901,
+        "both": [
+          6,
+          5,
+          2
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 2,
+          "held_evader": 2,
+          "opposite": 0,
+          "predicted": 4,
+          "tie": 0
+        },
+        "wins": [
+          6,
+          6,
+          2
+        ]
+      },
+      "MR": {
+        "N": 0.512097368646839,
+        "N-O": 0.0302706053279063,
+        "N-R": 0.05217155496012332,
+        "O": 0.48182676331893265,
+        "O-R": 0.021900949632217025,
+        "R": 0.45992581368671565,
+        "both": [
+          4,
+          1,
+          2
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 4,
+          "held_evader": 2,
+          "opposite": 0,
+          "predicted": 2,
+          "tie": 0
+        },
+        "wins": [
+          4,
+          2,
+          2
+        ]
+      }
+    },
+    "82": {
+      "LE": {
+        "N": 0.5705309461270895,
+        "N-O": 0.044616315579107516,
+        "N-R": 0.10010615809538798,
+        "O": 0.525914630547982,
+        "O-R": 0.05548984251628047,
+        "R": 0.47042478803170157,
+        "both": [
+          8,
+          5,
+          1
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 0,
+          "held_evader": 2,
+          "opposite": 0,
+          "predicted": 6,
+          "tie": 0
+        },
+        "wins": [
+          8,
+          6,
+          2
+        ]
+      },
+      "MR": {
+        "N": 0.5244225228556922,
+        "N-O": 0.059951489932168645,
+        "N-R": 0.09508101862822167,
+        "O": 0.46447103292352354,
+        "O-R": 0.03512952869605303,
+        "R": 0.4293415042274705,
+        "both": [
+          4,
+          1,
+          0
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 3,
+          "held_evader": 0,
+          "opposite": 0,
+          "predicted": 5,
+          "tie": 0
+        },
+        "wins": [
+          5,
+          1,
+          0
+        ]
+      }
+    },
+    "83": {
+      "LE": {
+        "N": 0.5489860091233761,
+        "N-O": 0.0684567754184505,
+        "N-R": 0.13637154621162775,
+        "O": 0.4805292337049256,
+        "O-R": 0.06791477079317726,
+        "R": 0.4126144629117484,
+        "both": [
+          6,
+          2,
+          0
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 2,
+          "held_evader": 0,
+          "opposite": 0,
+          "predicted": 6,
+          "tie": 0
+        },
+        "wins": [
+          6,
+          2,
+          0
+        ]
+      },
+      "MR": {
+        "N": 0.5324430069408971,
+        "N-O": 0.03336169922992233,
+        "N-R": 0.05825211377728261,
+        "O": 0.49908130771097475,
+        "O-R": 0.024890414547360275,
+        "R": 0.47419089316361446,
+        "both": [
+          5,
+          3,
+          3
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 0,
+          "held_evader": 3,
+          "opposite": 1,
+          "predicted": 4,
+          "tie": 0
+        },
+        "wins": [
+          7,
+          4,
+          4
+        ]
+      }
+    },
+    "84": {
+      "LE": {
+        "N": 0.553816795242323,
+        "N-O": 0.05424071103171325,
+        "N-R": 0.09793535940084433,
+        "O": 0.49957608421060967,
+        "O-R": 0.04369464836913109,
+        "R": 0.45588143584147856,
+        "both": [
+          7,
+          3,
+          1
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 1,
+          "held_evader": 1,
+          "opposite": 0,
+          "predicted": 6,
+          "tie": 0
+        },
+        "wins": [
+          7,
+          3,
+          1
+        ]
+      },
+      "MR": {
+        "N": 0.5336088989147383,
+        "N-O": 0.03024473748921025,
+        "N-R": 0.07413101926289878,
+        "O": 0.503364161425528,
+        "O-R": 0.04388628177368853,
+        "R": 0.45947787965183945,
+        "both": [
+          7,
+          2,
+          2
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 0,
+          "held_evader": 2,
+          "opposite": 0,
+          "predicted": 6,
+          "tie": 0
+        },
+        "wins": [
+          8,
+          4,
+          2
+        ]
+      }
+    },
+    "85": {
+      "LE": {
+        "N": 0.5803118621350788,
+        "N-O": 0.06969668446246209,
+        "N-R": 0.14161608455484187,
+        "O": 0.5106151776726168,
+        "O-R": 0.07191940009237978,
+        "R": 0.4386957775802369,
+        "both": [
+          6,
+          6,
+          2
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 1,
+          "held_evader": 1,
+          "opposite": 1,
+          "predicted": 5,
+          "tie": 0
+        },
+        "wins": [
+          6,
+          6,
+          2
+        ]
+      },
+      "MR": {
+        "N": 0.5257242488229861,
+        "N-O": 0.03948559497129236,
+        "N-R": 0.08802966441291823,
+        "O": 0.4862386538516937,
+        "O-R": 0.04854406944162587,
+        "R": 0.4376945844100678,
+        "both": [
+          6,
+          3,
+          1
+        ],
+        "count": 8,
+        "flips": {
+          "held_chaser": 2,
+          "held_evader": 1,
+          "opposite": 0,
+          "predicted": 5,
+          "tie": 0
+        },
+        "wins": [
+          6,
+          3,
+          1
+        ]
+      }
+    }
+  }
+}
