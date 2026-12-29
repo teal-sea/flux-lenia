@@ -14,6 +14,16 @@ Moving the same light sensitivity from the middle of a simulated pattern to its 
 
 [See all 12 starts](study/light/results/fable/FINDINGS.md) · [Static comparison](study/light/visuals/mixing.png) · [Study and film](study/light/README.md) · [Offline replay](study/light/REPLAY.md)
 
+### Can a sighted minority steer the rest?
+
+Only **3 of 31** simulated species stayed intact on both dark starts. We gave 40% of each body's mass the ability to sense light and kept the other 60% blind. In **30 of 36** trials the body stayed together at every check. **None passed the steering test.** Even with all the mass sensing light, the best intact approach closed just **0.55%** of the distance to the lamp. The test required more than **5%**.
+
+<img src="study/light/visuals/intact/hosts.gif" width="600" alt="Five saved observations compare Tendril, Nodulus and Bifida. On the left, 40% of the mass senses a lamp to the south. On the right, the same starting bodies remain in darkness. Their shapes change without demonstrated steering.">
+
+*Compare each row across the two columns. Both show total density, not which material can see. These examples use the same start and scattered layout for each species. The 36 trials reuse six starts across two layouts and three lamp directions.*
+
+[Follow-up findings and controls](study/light/results/intact/FINDINGS.md) · [Results overview](study/light/visuals/intact/overview.png) · [Offline replay](study/light/REPLAY_INTACT.md)
+
 ## In short
 
 - **Conservation is architectural, not penalized.** Each cell's mass moves to a sub-cell destination and splits bilinearly across a partition of unity, while food uptake and body decay exchange equal and opposite quantities.
@@ -37,6 +47,7 @@ Each study fixed its decision rule before running its test panel. Detailed limit
 | Sudden 32-cell map jump (50k steps) | Does shifting the frozen starting body map 32 cells steer the creature? | 10 lifelong worlds x 6 copies | **steers (`10/10` worlds, `36/40` runs)**; `5%` food check **missed (`2/10`, `+5.9%` median food left)** | [`moved_body_map`](study/moved_body_map/README.md) |
 | Gradual 32-cell map slide (50k steps) | Does sliding the frozen map 1 cell per 500 steps eliminate the feeding cost? | 10 lifelong worlds x 6 copies | **steers (`10/10`, `39/40`, `40/40` within `2.2` cells)**; food cost cut to **`+1.6%` median**, **`7/10` at `5%` bar** (missed `8/10` by 1 world) | [`gradual_body_map`](study/gradual_body_map/README.md) |
 | Light-sensitivity placement | Does it matter where the same 40% of mass starts sensing light? | One-start discovery; 12 matched held-out starts | Edge beat core for the whole pattern: **`11/12`, median `+5.38 pp`**. Scattered sensing missed the initially blind-material rule: **`5/12`**, `10` required. No intact swimmer. | [Light study](study/light/README.md), [held-out report](study/light/results/fable/FINDINGS.md) |
+| Intact-host light follow-up | Can a permanently light-sensitive minority steer a blind majority? | 31 candidate types × 2 dark starts; 6 admitted starts reused across 2 layouts and 3 lamps | **`3/31`** passed both dark starts. **`30/36`** minority trials stayed intact; **`0/36`** met the steering rule. Full-body sensing also missed. | [Follow-up findings](study/light/results/intact/FINDINGS.md), [offline replay](study/light/REPLAY_INTACT.md) |
 | Genome turnover at 300k steps | Does localized boundary mutation sustain genome-vector turnover on new worlds? | 96-run search + 5 unseen worlds | **passed (`5/5` worlds with local food, `4/5` map-wide)**; engineered mutation rule, control without chase also turned over in `5/5` | [`dragnet/REPLAY.md`](dragnet/REPLAY.md), [`OSCILLIS-CONFIRM`](docs/OSCILLIS-CONFIRM.md) |
 | Chase reversal | Does changing which side chases change who wins? | 80 OSCILLIS matchups x 3 chase settings x 2 positions, from 5 source histories | **supported**: reversing the rule changed the winner in `51/80`, `49` of them toward the side newly pushed away; its direction, not tracked movement, was tested | [`findings`](chase/results/boat-cpu-92001-92040/README.md), [`OSCILLIS-CHASE`](docs/OSCILLIS-CHASE.md), [`chase/replay.py`](chase/replay.py) |
 
@@ -51,7 +62,7 @@ python3 -B -m dragnet.replay        # rescore the 96-run search and 5-world conf
 python3 -B -m chase.replay          # rescore the chase reversal games (Python 3.13.5, NumPy 2.5.2)
 ```
 
-For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline.
+For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations.
 
 Run the JAX engine, full one-step simulator replays, discovery loop and interactive viewport:
 

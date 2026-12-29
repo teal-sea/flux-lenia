@@ -23,7 +23,7 @@ This looks more like spreading a weak signal through the pattern than a few sens
 
 **Why the body test matters.** Nine starts already had multiple dense pieces. Two more had only one significant piece but less than 80% of the mass inside it. All 108 scattered trials ended in 3 to 9 pieces, with a median of 6; the largest held a median 37.9% of the mass. All 12 unlit controls also ended in multiple pieces. This setup cannot establish that light caused breakup, or that a stable swimmer could not be steered.
 
-**Separate proposed test:** qualify a simulated shape that stays in one piece for the full dark trial. Then give a marked minority a permanent light response tied to that material so it cannot be averaged into the blind majority. Compare matched light, dim and dark conditions. This would test whether a sensing minority can pull the rest along without spreading the response. It is not part of the results here.
+**Follow-up proposed at the time:** qualify a simulated shape that stays in one piece for the full dark trial, then give a marked minority a permanent light response tied to that material so it cannot be averaged into the blind majority. The proposal compared matched light, dim and dark conditions to test whether a sensing minority could pull the rest along without spreading the response. The [completed follow-up](../intact/FINDINGS.md) reports that separate test; it does not change the results here.
 
 ## Matched starts
 
