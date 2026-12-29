@@ -1,0 +1,203 @@
+Exploratory numbers, computed after the score was known. Nothing here is a rescore.
+
+1. The frozen scorer's counts
+   primary (both loops complete): 7/10 worlds, batch_a 2/5, batch_b 5/5, needed 8 and 3 per group: fail
+   loops_and_feeds: 6/10 (1 + 5) fail
+   home_stands_in: 7/10 (4 + 3) fail
+   c1_anchor: 10/10 (5 + 5) pass
+   loops complete 15/20, feed within 5% 16/20, both 13/20, waypoints 73/80
+   invalid worlds 0, incomplete 0
+
+2. Hits by waypoint and direction
+   w1 : cw (N) 9/10  ccw (E) 9/10  total 18/20
+   w2 : cw (NE) 9/10  ccw (NE) 7/10  total 16/20
+   w3 : cw (E) 10/10  ccw (N) 9/10  total 19/20
+   end: cw (H) 10/10  ccw (H) 10/10  total 20/20
+   cw total 38/40, ccw total 35/40
+   misses in transit (w1 to w3): 7/60, at return (end): 0/20
+   by world (w1 w2 w3 end; 1 = hit)   cw     ccw
+   101                              1011   1011
+   102                              1111   1111
+   103                              1111   1011
+   104                              0111   0001
+   105                              1111   1111
+   106                              1111   1111
+   107                              1111   1111
+   108                              1111   1111
+   109                              1111   1111
+   110                              1111   1111
+
+3. Missed waypoints: signed margin of every condition (negative fails)
+   left_home: target - H - 0.20; over_others: target - best other - 0.10 (end: H - best other - 0.20);
+   formed: target - 0.50 x unmoved copy's match to start at the same step
+   101 cw  w2: left_home -0.0304  over_others +0.0696  formed +0.0807
+   101 ccw w2: left_home -0.1230  over_others -0.0230  formed +0.0110
+   103 ccw w2: left_home +0.1979  over_others +0.0709  formed -0.0017
+   104 cw  w1: left_home -0.0539  over_others +0.0461  formed +0.1054
+   104 ccw w1: left_home -0.0627  over_others +0.0373  formed +0.0847
+   104 ccw w2: left_home +0.0012  over_others -0.1631  formed -0.0977
+   104 ccw w3: left_home +0.0499  over_others -0.1418  formed +0.0423
+   failed worlds, lowest margin over both loops (nearest to 0 = closest to passing):
+   world 103: -0.0017 (ccw w2 formed), 1 missed waypoints
+   world 101: -0.1230 (ccw w2 left_home), 2 missed waypoints
+   world 104: -0.1631 (ccw w2 over_others), 4 missed waypoints
+   tightest passed waypoint condition: +0.0232 (world 101 cw w1 left_home)
+   smallest margin at the 20 returns: +0.1013 (world 108 ccw formed)
+
+4. Food left: loop copy / unmoved copy
+   seed  cw mean  ccw mean | cw t=80000  ccw t=80000 | twin mean  twin t=80000 | home/live food
+   101   1.027    0.978   |   1.037       0.997    |   1.001       1.001     |   1.031
+   102   0.990    0.990   |   0.988       0.991    |   1.000       1.000     |   0.989
+   103   1.062    1.150   |   1.014       1.275    |   1.000       1.000     |   1.029
+   104   1.040    1.227   |   1.016       1.291    |   0.999       0.997     |   0.963
+   105   1.040    1.107   |   1.018       1.069    |   0.998       0.998     |   1.055
+   106   1.047    1.023   |   1.051       0.998    |   0.993       0.991     |   0.983
+   107   1.024    1.032   |   1.003       1.036    |   1.000       1.000     |   1.020
+   108   1.007    0.975   |   0.960       0.914    |   0.942       0.906     |   1.054
+   109   1.048    1.041   |   1.013       0.955    |   1.000       1.000     |   1.067
+   110   0.981    0.975   |   0.981       0.978    |   1.000       1.001     |   0.976
+   loops, mean over steps 64,100 to 80,000 (scored): median 1.030, range 0.975 to 1.227; <=1.05 in 16/20, below 1 in 6/20
+   loops, value at step 80,000 only: median 1.008, range 0.914 to 1.291; <=1.05 in 16/20, below 1 in 9/20
+   loops, value at step 64,000 only: median 1.055, range 0.943 to 1.170; <=1.05 in 9/20, below 1 in 4/20
+   loops, mean over (64000, 72000]: median ratio 1.042; <=1.05 in 12/20
+   loops, mean over (72000, 80000]: median ratio 1.016; <=1.05 in 17/20
+   twin / home, scored window: median 1.000, range 0.942 to 1.001; within 0.5% in 8/10 worlds
+   unmoved / live food sensing: median 1.024, range 0.963 to 1.067; <=1.05 in 7/10
+
+5. Final center of mass (COM) against best periodic rank registration with the start (t=80000)
+   COM: frozen circular COM distance from the start, cells. vs_home: distance from the unmoved copy's COM.
+   R: circular moment lengths (rows, columns). shift: best of all 16,384 integer shifts of the start.
+   best/zero: rank correlation at that shift / at no shift. far: best correlation more than 8 cells from it.
+   seed copy    COM  vs_home    R            shift      |shift|  best   zero   far    near ties (radius)
+   101 home   15.7    0.0   0.405 0.354  ( +0, -1)    1.00   0.808  0.805  0.598   11 (2.2)
+   101 cw     22.8   38.3   0.460 0.270  ( +0, +0)    0.00   0.798  0.798  0.596   12 (2.2)
+   101 ccw     7.5   23.2   0.361 0.313  ( -1, +0)    1.00   0.829  0.825  0.573    8 (1.4)
+   101 twin   15.7    0.1   0.405 0.355  ( +0, -1)    1.00   0.809  0.805  0.597    9 (2.0)
+   102 home   17.8    0.0   0.052 0.021  ( +0, +0)    0.00   0.873  0.873  0.501    7 (1.4)
+   102 cw     18.3    1.2   0.046 0.023  ( +0, +0)    0.00   0.886  0.886  0.487    7 (1.4)
+   102 ccw    17.1    1.5   0.049 0.023  ( +0, +0)    0.00   0.892  0.892  0.500    5 (1.0)
+   102 twin   17.7    0.0   0.052 0.021  ( +0, +0)    0.00   0.875  0.875  0.503    7 (1.4)
+   103 home    0.3    0.0   0.207 0.545  ( +0, +0)    0.00   0.830  0.830  0.707   17 (2.2)
+   103 cw     13.6   13.6   0.203 0.562  ( -1, +1)    1.41   0.804  0.799  0.676   14 (2.8)
+   103 ccw    12.9   13.0   0.353 0.684  ( -1, -1)    1.41   0.766  0.760  0.683   16 (2.2)
+   103 twin    0.3    0.0   0.207 0.545  ( +0, +0)    0.00   0.828  0.828  0.706   17 (2.2)
+   104 home    0.7    0.0   0.284 0.529  ( +0, +0)    0.00   0.837  0.837  0.663   11 (2.0)
+   104 cw      7.2    6.7   0.334 0.512  ( +0, +0)    0.00   0.830  0.830  0.677   10 (2.0)
+   104 ccw    11.7   11.4   0.478 0.577  ( -2, +0)    2.00   0.769  0.762  0.658   15 (2.8)
+   104 twin    0.7    0.1   0.283 0.529  ( +0, +0)    0.00   0.837  0.837  0.659   11 (2.0)
+   105 home   21.4    0.0   0.202 0.484  ( -1, +0)    1.00   0.855  0.851  0.744   11 (2.2)
+   105 cw     29.4    8.0   0.281 0.500  ( -1, +0)    1.00   0.794  0.791  0.695   15 (2.8)
+   105 ccw    33.7   12.7   0.321 0.634  ( -1, +1)    1.41   0.769  0.763  0.708   24 (3.6)
+   105 twin   21.4    0.0   0.202 0.484  ( -1, +0)    1.00   0.855  0.850  0.744   12 (2.2)
+   106 home   13.4    0.0   0.187 0.197  ( +1, +0)    1.00   0.885  0.881  0.565    7 (1.4)
+   106 cw     35.0   25.3   0.194 0.237  ( +0, +1)    1.00   0.733  0.723  0.506    8 (2.0)
+   106 ccw    15.2    4.5   0.297 0.205  ( +1, -1)    1.41   0.833  0.822  0.533    8 (1.4)
+   106 twin    3.8   10.0   0.174 0.194  ( +0, +0)    0.00   0.903  0.903  0.609    7 (1.4)
+   107 home    2.8    0.0   0.277 0.304  ( +0, +0)    0.00   0.933  0.933  0.643    9 (1.4)
+   107 cw     17.2   14.6   0.259 0.314  ( +0, +0)    0.00   0.849  0.849  0.603   10 (2.2)
+   107 ccw    16.1   13.8   0.372 0.397  ( +0, +1)    1.00   0.829  0.828  0.605   12 (2.2)
+   107 twin    2.8    0.0   0.277 0.304  ( +0, +0)    0.00   0.934  0.934  0.644    9 (1.4)
+   108 home   20.6    0.0   0.133 0.124  ( -1, +1)    1.41   0.787  0.780  0.651    9 (2.0)
+   108 cw     19.5   39.6   0.129 0.135  ( +1, -1)    1.41   0.631  0.624  0.486   13 (2.2)
+   108 ccw    34.4   35.2   0.103 0.160  ( -2, +0)    2.00   0.515  0.491  0.426   12 (2.2)
+   108 twin   65.6   51.5   0.168 0.040  ( +0, +1)    1.00   0.666  0.663  0.634   11 (2.2)
+   109 home    5.4    0.0   0.258 0.315  ( +0, +0)    0.00   0.890  0.890  0.609    9 (1.4)
+   109 cw     12.0    8.3   0.288 0.299  ( +0, +0)    0.00   0.867  0.867  0.594    7 (1.4)
+   109 ccw    12.7    7.3   0.347 0.304  ( -1, +0)    1.00   0.842  0.841  0.548   10 (2.0)
+   109 twin    5.4    0.0   0.258 0.315  ( +0, +0)    0.00   0.890  0.890  0.609    8 (1.4)
+   110 home    7.9    0.0   0.038 0.077  ( +0, +0)    0.00   0.910  0.910  0.611    6 (1.4)
+   110 cw     21.6   29.5   0.082 0.189  ( -1, +1)    1.41   0.800  0.796  0.531    8 (1.4)
+   110 ccw    22.3   30.1   0.066 0.144  ( -1, +0)    1.00   0.795  0.792  0.548    7 (1.4)
+   110 twin    7.9    0.1   0.038 0.077  ( +0, +0)    0.00   0.909  0.909  0.611    7 (1.4)
+   start R over 10 worlds, smaller axis: median 0.162, range 0.043 to 0.334; larger axis: median 0.255, range 0.074 to 0.470
+   loops (20): COM median 17.2, range 7.2 to 35.0
+      |best shift| median 1.00, range 0.00 to 2.00; <=2 cells in 20/20
+      best correlation median 0.802, range 0.515 to 0.892; gain over zero shift median 0.003, range 0.000 to 0.024
+      best minus far peak median 0.225, range 0.060 to 0.399; near-tie radius max 3.6
+   unmoved (10): COM median 10.6, range 0.3 to 21.4
+      |best shift| median 0.00, range 0.00 to 1.41; <=2 cells in 10/10
+      best correlation median 0.864, range 0.787 to 0.933; gain over zero shift median 0.000, range 0.000 to 0.006
+      best minus far peak median 0.246, range 0.112 to 0.373; near-tie radius max 2.2
+   twin (10): COM median 6.6, range 0.3 to 65.6
+      |best shift| median 0.00, range 0.00 to 1.00; <=2 cells in 10/10
+      best correlation median 0.865, range 0.666 to 0.934; gain over zero shift median 0.000, range 0.000 to 0.005
+      best minus far peak median 0.247, range 0.031 to 0.373; near-tie radius max 2.2
+   loop COM to unmoved COM, same world and step: median 13.3, range 1.2 to 39.6
+   loop COM farther from start than unmoved COM: 17/20
+   loops with COM > 10 cells: 18/20; of those, both R >= 0.2: 11
+   COM of the 10 loops with the smallest R: median 18.9; of the 10 with the largest: 12.8
+
+6. Same search on the raw densities (ordinary correlation, weighted toward dense cells)
+   loops: best correlation median 0.750, range 0.348 to 0.959
+      |best shift| median 1.21, range 0.00 to 8.94; <=2 cells in 14/20
+   unmoved: best correlation median 0.914, range 0.622 to 0.962
+      |best shift| median 0.50, range 0.00 to 3.16; <=2 cells in 9/10
+   starting bodies: share of cells below density 0.001: median 0.575, range 0.555 to 0.632
+      share of cells above 0.1: median 0.322, range 0.227 to 0.384; share of mass in them: median 0.984, range 0.975 to 0.992
+   loops with |raw shift| > 2 cells: 101 cw (-1, 2) best 0.706; 103 ccw (-2, -1) best 0.717; 104 ccw (-6, 0) best 0.750; 105 ccw (-3, 3) best 0.621; 108 cw (4, -8) best 0.488; 108 ccw (-1, -2) best 0.348
+
+7. COM split by starting piece (pieces: 4-connected cells above 0.1, other cells to the nearest piece)
+   share: start body with only the mass per region changed to the final shares.
+   inside: final body with the mass per region put back to the starting shares.
+   The two do not add up. Matter that crossed a region border counts as a share change.
+   These rescaled bodies are a description, not a cause.
+   seed copy  pieces  mass share changed   COM   share only   inside only
+   101 home     7        0.099          15.7       5.2        12.1
+   101 cw       7        0.118          22.8       2.9        19.9
+   101 ccw      7        0.084           7.5       3.9        12.4
+   102 home    23        0.055          17.8      30.2         3.3
+   102 cw      23        0.053          18.3      28.6         2.4
+   102 ccw     23        0.052          17.1      28.6         2.7
+   103 home     5        0.076           0.3       0.1         0.5
+   103 cw       5        0.083          13.6       0.4        24.0
+   103 ccw      5        0.204          12.9       3.1        28.9
+   104 home     5        0.069           0.7       0.3         0.7
+   104 cw       5        0.070           7.2       0.1         7.3
+   104 ccw      5        0.170          11.7       0.1        15.7
+   105 home    27        0.044          21.4       2.9        27.2
+   105 cw      27        0.071          29.4       1.6        35.4
+   105 ccw     27        0.067          33.7      10.3        38.0
+   106 home     6        0.023          13.4       0.4        12.2
+   106 cw       6        0.046          35.0       2.3        31.0
+   106 ccw      6        0.058          15.2       6.2        19.0
+   107 home    14        0.062           2.8       1.7         2.0
+   107 cw      14        0.072          17.2       2.3        17.3
+   107 ccw     14        0.144          16.1       3.7        17.1
+   108 home     7        0.058          20.6       3.9        30.6
+   108 cw       7        0.085          19.5       3.6        32.3
+   108 ccw      7        0.088          34.4      38.0        11.3
+   109 home    10        0.056           5.4       6.1         2.1
+   109 cw      10        0.056          12.0       6.2        11.2
+   109 ccw     10        0.057          12.7       5.5        10.4
+   110 home    14        0.039           7.9       8.9         2.2
+   110 cw      14        0.128          21.6      27.1        10.9
+   110 ccw     14        0.153          22.3      31.9         9.9
+   loops: share only median 3.8, range 0.1 to 38.0
+      inside only median 16.4, range 2.4 to 38.0
+      share only farther than inside only in 5/20
+      mass share changed median 0.077, range 0.046 to 0.204
+   unmoved: share only median 3.4, range 0.1 to 30.2
+      inside only median 2.8, range 0.5 to 30.6
+      share only farther than inside only in 3/10
+      mass share changed median 0.057, range 0.023 to 0.099
+
+8. How settled: step 64,000 (tour over) against step 80,000
+   64,000 bodies are the saved 64 bit B_w4 arrays; H (match to start) is the saved 64 bit series.
+   loops: H at 64,000 median 0.734, range 0.610 to 0.897
+      H at 80,000 median 0.799, range 0.491 to 0.892; rose in 14/20
+      |best shift| at 64,000 median 1.71, range 1.00 to 5.10
+      COM distance from start at 64,000 median 24.2, range 1.8 to 64.0
+      COM movement 64,000 to 80,000 median 13.5, range 2.5 to 30.7
+      rank correlation of body at 64,000 with body at 80,000 median 0.821, range 0.561 to 0.919
+   unmoved: H at 64,000 median 0.883, range 0.599 to 0.937
+      H at 80,000 median 0.862, range 0.780 to 0.933; rose in 3/10
+      |best shift| at 64,000 median 0.00, range 0.00 to 1.00
+      COM distance from start at 64,000 median 4.7, range 0.3 to 39.6
+      COM movement 64,000 to 80,000 median 2.1, range 0.0 to 39.2
+      rank correlation of body at 64,000 with body at 80,000 median 0.978, range 0.742 to 0.995
+   median H over the 20 loops by step: 64k 0.734  68k 0.757  72k 0.775  76k 0.791  80k 0.799
+   median H over the 10 unmoved by step: 64k 0.883  68k 0.878  72k 0.873  76k 0.866  80k 0.862
+
+9. World 108, where the 1e-9 twin did not stay with the unmoved copy
+   match to start at 80,000: unmoved 0.780, twin 0.663; mean food twin/unmoved over steps 64,100 to 80,000 0.942, at step 80,000 only 0.906; COM twin to unmoved 51.5 cells
+   other 9 worlds, largest twin to unmoved COM distance: 10.0 cells (world 106)
