@@ -1,0 +1,58 @@
+{
+  "sequence": [
+    {
+      "clip": "graft/north/reel.mp4",
+      "label": "Same lamp, 40% sensing. Where did the blind 60% end up?",
+      "from_s": 0.0,
+      "to_s": 8.0,
+      "hash": "3b30b4b3c4046baa115cbc61d6b5e129c8842bc4bc1961fb0853e80ddb784cfe"
+    },
+    {
+      "clip": "graft/reversal/reel.mp4",
+      "label": "40% dispersed: distance change for the blind 60%",
+      "from_s": 8.0,
+      "to_s": 16.0,
+      "hash": "7a62fce85f06ba6a2d89160d02028ad0807c4aae67777383f35dd38e270e7eaa"
+    },
+    {
+      "clip": "fusion/contact/reel.mp4",
+      "label": "Two origins, 600 steps to mix before the light comes on",
+      "from_s": 16.0,
+      "to_s": 24.0,
+      "hash": "76a84617d9eacade8dff5d89535026de48d6242dbccdafe1def86578b187efb5"
+    },
+    {
+      "clip": "fusion/far/reel.mp4",
+      "label": "LM: watch the two colored centers separately",
+      "from_s": 24.0,
+      "to_s": 32.0,
+      "hash": "1ab8d55ada2f51dd960526a9045d91ba3692bf3f110819f23725bdea9fe1f6c9"
+    },
+    {
+      "clip": "flash/shape/reel.mp4",
+      "label": "One starting shape, three light schedules",
+      "from_s": 32.0,
+      "to_s": 41.0,
+      "hash": "54601c9e8fd3036688b00afff060b53c8339e42fcc0677082ba67fda6d2ecc14"
+    },
+    {
+      "clip": "flash/pair/reel.mp4",
+      "label": "Two bodies, one signal",
+      "from_s": 41.0,
+      "to_s": 49.0,
+      "hash": "ededdcbfefcf10aafa76b122364bb8eabe84796208241c14314269cba26ed800"
+    }
+  ],
+  "stream": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "12/1",
+    "duration": "49.000000",
+    "nb_frames": "588"
+  },
+  "sources_checked": 111,
+  "sha256": "09e672fd4938104b2c27d06ee4c6ace6fadc7919a462a6da7b7cc430a0e1c97f",
+  "bytes": 3283556
+}

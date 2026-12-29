@@ -1,0 +1,146 @@
+{
+ "lane": "flash",
+ "input": "study/light/results/flash/raw/collect.tar.gz!results.tar.gz!screen/",
+ "run_mode": "screen",
+ "headline": "One starting shape, three light schedules",
+ "recorded_steps": [
+  0,
+  32,
+  64,
+  96,
+  128,
+  160,
+  192,
+  224,
+  256,
+  288,
+  320,
+  352,
+  384
+ ],
+ "video_frames_per_recorded_step": {
+  "0": 7,
+  "32": 7,
+  "64": 7,
+  "96": 7,
+  "128": 7,
+  "160": 7,
+  "192": 7,
+  "224": 7,
+  "256": 7,
+  "288": 7,
+  "320": 7,
+  "352": 7,
+  "384": 24
+ },
+ "fps": 12,
+ "seconds": 7.0,
+ "final_hold_seconds": 2.0,
+ "size": [
+  1920,
+  1080
+ ],
+ "timing": "sample and hold; no interpolated or generated states",
+ "paths": "straight segments joining recorded centers, up to the shown step",
+ "axes": "row y down, column x right, periodic edges",
+ "brightness": {
+  "rule": "(mass / vmax) ** gamma, clipped at 1, same for all panels",
+  "vmax": 4.076754237379559,
+  "gamma": 0.6,
+  "source": "8-bit PNG channels rescaled to the recorded channel mass at each step"
+ },
+ "panels": [
+  {
+   "case": "S3_dark",
+   "label": "No light",
+   "condition": "Dark throughout",
+   "lamp_yx": null,
+   "light_on_off_steps": null,
+   "clipped_cell_fraction": 9.390024038461539e-05,
+   "step0_peak_relative_error_vs_init": 0.005549186571912558,
+   "sources": {
+    "S3_dark/meta.json": "67f6d84d2811822251460d2a69863df4fe22f996dfde786f825b788fd5d2a6b1",
+    "S3_dark/series.npz": "3e9048bb0e9a725a587b305316f7b77936fc86e1b4f2bf718036a9a7ff577271",
+    "S3_dark/init.npz": "a751a662efc7572c460ac84c913ba77a939f09d4c7eaff6e10bb2552c9459518",
+    "S3_dark/frame_0000.png": "d3840eacc88a1f6ebc746d5392edfad0567fcf828ce2383330bdb70d7944e6eb",
+    "S3_dark/frame_0032.png": "ad23e334cca378ebc3514445f1ee121fa3fbe159453dc3aa9a75b96f55204cc9",
+    "S3_dark/frame_0064.png": "e25a21bc3e37e027086d8e6da96e8a808793e6a459b881888e5eb31fe03c5cf1",
+    "S3_dark/frame_0096.png": "9e0d01de4b9fffbc9d792e5076fe3106c33e3b44952b7722d3fa9c5754e58f1d",
+    "S3_dark/frame_0128.png": "5b5f55302c2dcf21036abf3e9e3c3819e4a5a31062298b3e29e0e414e378bc18",
+    "S3_dark/frame_0160.png": "b9e32efddb4842086192129171fd93251fb4ae63e7fd892844a70053d5368663",
+    "S3_dark/frame_0192.png": "7c2e4aaa1065b88c063313eaab60d76e079ccc585f8911e110db6123bb13ca76",
+    "S3_dark/frame_0224.png": "d7fd92a8e52f0fed0f108b388d5cceec2696cbe6cd0928fbab36ab1c7fb3a738",
+    "S3_dark/frame_0256.png": "f057b2aeaaf4319ae1c2480e9cda4efafa115ad5357292ed946574f7c535122b",
+    "S3_dark/frame_0288.png": "078233e155a0f38ce1c66d2114bfc9bae49328f9e658704123d27210444f7592",
+    "S3_dark/frame_0320.png": "055c09dc68f0c840a8aa3b9b2995410b374168a463fb4c8783cbedbf44a79a52",
+    "S3_dark/frame_0352.png": "c9b1309b3ec162cfe03fa632f1d54f9d61297570bd6c76f91f5ea3e9da986e0d",
+    "S3_dark/frame_0384.png": "43176d5458b4204af3078ef090df67d0d30e8a2fd615d998c6257d62a8a73411"
+   }
+  },
+  {
+   "case": "S3_flash_t032",
+   "label": "One flash at step 32",
+   "condition": "Uniform light, steps 32 to 40",
+   "lamp_yx": null,
+   "light_on_off_steps": [
+    32,
+    40
+   ],
+   "clipped_cell_fraction": 9.390024038461539e-05,
+   "step0_peak_relative_error_vs_init": 0.005549186571912558,
+   "sources": {
+    "S3_flash_t032/meta.json": "7b46092594c8a4f6c59cb5bb1cde9834d367a18a37df214f682a78fddda7547e",
+    "S3_flash_t032/series.npz": "61171af3b1340118209d399574c7d98455782a092682ca4c002a1bbe468ec0dd",
+    "S3_flash_t032/init.npz": "a751a662efc7572c460ac84c913ba77a939f09d4c7eaff6e10bb2552c9459518",
+    "S3_flash_t032/frame_0000.png": "d3840eacc88a1f6ebc746d5392edfad0567fcf828ce2383330bdb70d7944e6eb",
+    "S3_flash_t032/frame_0032.png": "ad23e334cca378ebc3514445f1ee121fa3fbe159453dc3aa9a75b96f55204cc9",
+    "S3_flash_t032/frame_0064.png": "14f4964801180db00ec74fdba353984f3a3b0e4c46bf874f99157a4318bbffe7",
+    "S3_flash_t032/frame_0096.png": "06307f7d14bdad479c9a3cf43cc959aa46d0389544f8b04b98898da0ef01632f",
+    "S3_flash_t032/frame_0128.png": "3a58a6448e44f28dd032b0c2187ab2b8da33637adfcda3817bfc4a01e36cc357",
+    "S3_flash_t032/frame_0160.png": "f2eaceff627df909fa23b2c1aff9c392cf1ba2197a19c3b5ef9112f54b5fd04e",
+    "S3_flash_t032/frame_0192.png": "a2a94cdd9b5b0030827f3ab0672f029b0fb649e57e86ad1fc2cadd7e15a448e1",
+    "S3_flash_t032/frame_0224.png": "58af9effe6db578d352c3b1e2a39294f83ebd16714a086a3fc4cd811bbde5690",
+    "S3_flash_t032/frame_0256.png": "cc36cca14b0109c35db1f186583e0694b2f564560a5f965b7c501198f91576b3",
+    "S3_flash_t032/frame_0288.png": "d13a247c80e4a5eb71046dbb70dfe47ece109bec0438775064ffab6a6dc5b918",
+    "S3_flash_t032/frame_0320.png": "76aae638d5aa4b9a9bc9e19a5781516368c6e8c78c7a5acecc6e71ae1905c63a",
+    "S3_flash_t032/frame_0352.png": "fb37682b8574ee4dd6f63b07940967faf69e6357b89d423ebbd89907d5f161e9",
+    "S3_flash_t032/frame_0384.png": "5253735d5cefc5d7be1ec1f278345e171a7ac3a32016be5f72a935b9edfdd45c"
+   }
+  },
+  {
+   "case": "S3_sustained",
+   "label": "Sustained light",
+   "condition": "Uniform light, steps 32 to 384",
+   "lamp_yx": null,
+   "light_on_off_steps": [
+    32,
+    384
+   ],
+   "clipped_cell_fraction": 7.981520432692308e-05,
+   "step0_peak_relative_error_vs_init": 0.005549186571912558,
+   "sources": {
+    "S3_sustained/meta.json": "5f69bb1b4feba2db88985de607df860d0791cd025811b039190ff3a0ac540e48",
+    "S3_sustained/series.npz": "0eb1019517826dd192ac4434ef976cbcc152aa015f473fbc581b1cce2b26f8a9",
+    "S3_sustained/init.npz": "a751a662efc7572c460ac84c913ba77a939f09d4c7eaff6e10bb2552c9459518",
+    "S3_sustained/frame_0000.png": "d3840eacc88a1f6ebc746d5392edfad0567fcf828ce2383330bdb70d7944e6eb",
+    "S3_sustained/frame_0032.png": "ad23e334cca378ebc3514445f1ee121fa3fbe159453dc3aa9a75b96f55204cc9",
+    "S3_sustained/frame_0064.png": "7ec83e58b7a7255cdeef5ab83a5b7fe81ad69530c64c13261c93db1dad5f83b2",
+    "S3_sustained/frame_0096.png": "81e3bc0d0e7190bf1523c43bc0d4cf032952a6690436bc0ab48df8fdc627e206",
+    "S3_sustained/frame_0128.png": "2b5efa74501720c140463275a1fffaa9edd761895871f67049920fc6d58b693d",
+    "S3_sustained/frame_0160.png": "64c08ebc9aaf14b2ddf12218a79edd89ef7c9f02cdb78110e23fb77c981fc4f5",
+    "S3_sustained/frame_0192.png": "c09d565d2978090236ea90421c7cf963ebf84903113e67b4619342c24154bc94",
+    "S3_sustained/frame_0224.png": "ba5193a510e071be585757ebe69882491611cf08bfd4685e04512eea9d1519d4",
+    "S3_sustained/frame_0256.png": "28bc173cf10f787085208e76490e94f61fe138c7f280c2e21e878fe9a06217ff",
+    "S3_sustained/frame_0288.png": "d9393bfbcac6abb18d2433d529a7414dbd6461bd0f33d12ab86f13857df0ce25",
+    "S3_sustained/frame_0320.png": "bce1a65c29456ccf203f54c3f4e7cfb6c0d4fd9d40e88573478cd5b9b8f8ded3",
+    "S3_sustained/frame_0352.png": "edcd929b65ef05dc2e777d86616b616498e2279c7b20083148fc16700c2b3f8b",
+    "S3_sustained/frame_0384.png": "6a7435fd595277dfee01ec3d763d7a1887e476750d452a822cc6d9f60a33ba90"
+   }
+  }
+ ],
+ "renderer_sha256": "9373c72c4bad6fc82917520ada3687fbb649f860e565fc33eaa8ca2939b9e6e0",
+ "outputs": {
+  "reel.mp4": "54601c9e8fd3036688b00afff060b53c8339e42fcc0677082ba67fda6d2ecc14",
+  "end.png": "df1f78df7a1e8c1d213af966a42afb9cdc132c735ef84cb07689d03abcdc45d2"
+ }
+}

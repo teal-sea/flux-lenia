@@ -1,0 +1,1242 @@
+{
+ "mode": "screen",
+ "valid": false,
+ "smoke_excluded_from_results": false,
+ "n_expected": 69,
+ "n_records": 69,
+ "checks": [
+  {
+   "name": "manifest_mode",
+   "ok": true,
+   "detail": "screen"
+  },
+  {
+   "name": "all_expected_present",
+   "ok": true,
+   "detail": "69/69"
+  },
+  {
+   "name": "pinned_inputs",
+   "ok": true,
+   "detail": "manifest matches SPEC pins"
+  },
+  {
+   "name": "mass_conservation",
+   "ok": true,
+   "detail": "drift <= 1e-06 in 69 cases"
+  },
+  {
+   "name": "dye_conservation",
+   "ok": true,
+   "detail": "gated mass constant to 1e-09"
+  },
+  {
+   "name": "exact_dose_targets",
+   "ok": true,
+   "detail": "every dose is the exact target fraction of total mass"
+  },
+  {
+   "name": "lamp_fields",
+   "ok": false,
+   "detail": "d000_pN; d000_pS; d000_pW; d001_core_pN; d001_core_pS; d001_core_pW"
+  },
+  {
+   "name": "finite_values",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "matched_start_states",
+   "ok": true,
+   "detail": "1 distinct initial digests (all cases share one settled start)"
+  },
+  {
+   "name": "matched_t0_metrics",
+   "ok": true,
+   "detail": "identical t=0 mass and centroid"
+  },
+  {
+   "name": "consistent_versions",
+   "ok": true,
+   "detail": "{'{\"jax\": \"0.11.1\", \"numpy\": \"2.5.2\"}'}"
+  },
+  {
+   "name": "identity_0pct_is_dark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity_100pct_is_native",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "identities": [
+  {
+   "pair": "dark == d000_pN",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "d000_pN == d000_pS",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "d000_pN == d000_pW",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "sham == dark",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "paireddark == dark",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "d100_pN == native_pN",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "d100_pS == native_pS",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  },
+  {
+   "pair": "d100_pW == native_pW",
+   "max_abs_diff": 0.0,
+   "bitwise": true,
+   "ok": true
+  }
+ ],
+ "dose_table": [
+  {
+   "dose": 0.01,
+   "layout": "core",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.008443471712137104,
+    "pS": 0.008893202309768526,
+    "pW": -0.01595939242550409
+   }
+  },
+  {
+   "dose": 0.01,
+   "layout": "edge",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": -0.007515488852804679,
+    "pS": 0.009487084085097335,
+    "pW": -0.009750385284484424
+   }
+  },
+  {
+   "dose": 0.01,
+   "layout": "dispersed",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": -0.005534329114108433,
+    "pS": 0.013001023262680192,
+    "pW": -0.010763025299478764
+   }
+  },
+  {
+   "dose": 0.02,
+   "layout": "core",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.006624405566889153,
+    "pS": 0.011522972691189277,
+    "pW": -0.020093156167473755
+   }
+  },
+  {
+   "dose": 0.02,
+   "layout": "edge",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.011193463977844305,
+    "pS": 0.01164956823744341,
+    "pW": -0.0066865621295122656
+   }
+  },
+  {
+   "dose": 0.02,
+   "layout": "dispersed",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": -0.008050308174997379,
+    "pS": 0.015392761738290964,
+    "pW": -0.012709015946431541
+   }
+  },
+  {
+   "dose": 0.05,
+   "layout": "core",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": 0.013117145712018587,
+    "pS": 0.0233328300488179,
+    "pW": -0.02123441777794871
+   }
+  },
+  {
+   "dose": 0.05,
+   "layout": "edge",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.012654470867815867,
+    "pS": 0.0065065815596412,
+    "pW": -0.0070791992707577595
+   }
+  },
+  {
+   "dose": 0.05,
+   "layout": "dispersed",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": 0.00154788074183356,
+    "pS": 0.022544378460005312,
+    "pW": -0.012480748038402026
+   }
+  },
+  {
+   "dose": 0.1,
+   "layout": "core",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": 0.03254839931577572,
+    "pS": 0.05438751367926882,
+    "pW": -0.024370619252204573
+   }
+  },
+  {
+   "dose": 0.1,
+   "layout": "edge",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.0065068036890289175,
+    "pS": 0.004584536919991356,
+    "pW": -0.012847443740672163
+   }
+  },
+  {
+   "dose": 0.1,
+   "layout": "dispersed",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": 0.020188654967824154,
+    "pS": 0.036990657962230104,
+    "pW": -0.01197889412450804
+   }
+  },
+  {
+   "dose": 0.2,
+   "layout": "core",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.07613140895439689,
+    "pS": 0.006067758701499742,
+    "pW": -0.02291604781568899
+   }
+  },
+  {
+   "dose": 0.2,
+   "layout": "edge",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": 0.07809327305656236,
+    "pS": 0.043610174511197045,
+    "pW": 0.015227841611424545
+   }
+  },
+  {
+   "dose": 0.2,
+   "layout": "dispersed",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": 0.06490763187147972,
+    "pS": 0.06421798295576224,
+    "pW": 0.015237504142794104
+   }
+  },
+  {
+   "dose": 0.4,
+   "layout": "core",
+   "established": false,
+   "selective_ok": false,
+   "steer_by_placement": {
+    "pN": -0.10962113438068576,
+    "pS": -0.03588801401456149,
+    "pW": -0.014112908906066998
+   }
+  },
+  {
+   "dose": 0.4,
+   "layout": "edge",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": 0.10345834652883892,
+    "pS": 0.03858257299606693,
+    "pW": 0.0594386975260736
+   }
+  },
+  {
+   "dose": 0.4,
+   "layout": "dispersed",
+   "established": false,
+   "selective_ok": true,
+   "steer_by_placement": {
+    "pN": 0.0790555027141887,
+    "pS": 0.104851541162353,
+    "pW": 0.04969862748567713
+   }
+  }
+ ],
+ "full_arm": [
+  {
+   "placement": "pN",
+   "approach": 0.520417570156963,
+   "native_approach": 0.13713643069778172
+  },
+  {
+   "placement": "pS",
+   "approach": -0.2821427695134937,
+   "native_approach": 0.13797348775777454
+  },
+  {
+   "placement": "pW",
+   "approach": 0.28257687069938653,
+   "native_approach": 0.16395144381605398
+  }
+ ],
+ "smallest_steering_dose": null,
+ "benchmark": 0.05,
+ "controls": [
+  {
+   "case_id": "d000_pN",
+   "kind": "zero",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": -0.008198459688481732,
+   "approach_dense": 0.3119610948398367,
+   "approach_total": -0.008198459688481732,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.3831671737476707,
+   "speed": 0.04166389250843126
+  },
+  {
+   "case_id": "d000_pS",
+   "kind": "zero",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": 0.007666148466967041,
+   "approach_dense": -0.33811979596811,
+   "approach_total": 0.007666148466967041,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.3831671737476707,
+   "speed": 0.04166389250843126
+  },
+  {
+   "case_id": "d000_pW",
+   "kind": "zero",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": -0.011749257896527513,
+   "approach_dense": 0.1296005076838071,
+   "approach_total": -0.011749257896527513,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.3831671737476707,
+   "speed": 0.04166389250843126
+  },
+  {
+   "case_id": "d001_core_pN",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": -0.008443471712137104,
+   "approach_dense": 0.3095571019098591,
+   "approach_total": -0.00734886690621222,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3758803762791,
+   "speed": 0.04099369565050196
+  },
+  {
+   "case_id": "d001_core_pS",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": 0.008893202309768526,
+   "approach_dense": -0.3319110391970567,
+   "approach_total": 0.007925547503147336,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3727507751216232,
+   "speed": 0.041289898620330494
+  },
+  {
+   "case_id": "d001_core_pW",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": -0.01595939242550409,
+   "approach_dense": 0.13431831163823674,
+   "approach_total": -0.015079379752831107,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3708666435625216,
+   "speed": 0.04082328481245717
+  },
+  {
+   "case_id": "d001_dispersed_pN",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": -0.005534329114108433,
+   "approach_dense": 0.3185092522779168,
+   "approach_total": -0.005186786791703031,
+   "detached": true,
+   "spread": false,
+   "cohesion_ratio": 1.3869787439443846,
+   "speed": 0.0421837546710349
+  },
+  {
+   "case_id": "d001_dispersed_pS",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": 0.013001023262680192,
+   "approach_dense": -0.33470378789824096,
+   "approach_total": 0.012708711609378259,
+   "detached": true,
+   "spread": false,
+   "cohesion_ratio": 1.3882490938744851,
+   "speed": 0.04192623866437342
+  },
+  {
+   "case_id": "d001_dispersed_pW",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": -0.010763025299478764,
+   "approach_dense": 0.1308402055765674,
+   "approach_total": -0.010245006742406892,
+   "detached": true,
+   "spread": false,
+   "cohesion_ratio": 1.3859860215172655,
+   "speed": 0.04183925079223254
+  },
+  {
+   "case_id": "d001_edge_pN",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": -0.007515488852804679,
+   "approach_dense": 0.31691257807627227,
+   "approach_total": -0.007059297870520315,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4010719565390346,
+   "speed": 0.0418957009976936
+  },
+  {
+   "case_id": "d001_edge_pS",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": 0.009487084085097335,
+   "approach_dense": -0.3408385031901091,
+   "approach_total": 0.009516765469655124,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4107513943982788,
+   "speed": 0.041796107648550504
+  },
+  {
+   "case_id": "d001_edge_pW",
+   "kind": "dose",
+   "dose": 0.01,
+   "steer_key": "blind",
+   "steer": -0.009750385284484424,
+   "approach_dense": 0.12663630908258566,
+   "approach_total": -0.009568237914725317,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4194080811358234,
+   "speed": 0.04174898269507796
+  },
+  {
+   "case_id": "d002_core_pN",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": -0.006624405566889153,
+   "approach_dense": 0.31364704404563215,
+   "approach_total": -0.004985190227459926,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.370135284441016,
+   "speed": 0.04095010019162646
+  },
+  {
+   "case_id": "d002_core_pS",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": 0.011522972691189277,
+   "approach_dense": -0.32698047506505906,
+   "approach_total": 0.010221439263286869,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3659964381988845,
+   "speed": 0.041391798032334934
+  },
+  {
+   "case_id": "d002_core_pW",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": -0.020093156167473755,
+   "approach_dense": 0.13426236646167233,
+   "approach_total": -0.018513786013431587,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.362533101928362,
+   "speed": 0.04029706790263387
+  },
+  {
+   "case_id": "d002_dispersed_pN",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": -0.008050308174997379,
+   "approach_dense": 0.31663729994726464,
+   "approach_total": -0.00626765467469506,
+   "detached": true,
+   "spread": false,
+   "cohesion_ratio": 1.3823319581111617,
+   "speed": 0.04155375580948708
+  },
+  {
+   "case_id": "d002_dispersed_pS",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": 0.015392761738290964,
+   "approach_dense": -0.3312133775420694,
+   "approach_total": 0.013601762754134878,
+   "detached": true,
+   "spread": false,
+   "cohesion_ratio": 1.3854479182727997,
+   "speed": 0.04178299832244261
+  },
+  {
+   "case_id": "d002_dispersed_pW",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": -0.012709015946431541,
+   "approach_dense": 0.1319296080391398,
+   "approach_total": -0.011436088517265497,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3819988661858242,
+   "speed": 0.041117270799014935
+  },
+  {
+   "case_id": "d002_edge_pN",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": -0.011193463977844305,
+   "approach_dense": 0.3082951389433252,
+   "approach_total": -0.010664762239281743,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.405964881195398,
+   "speed": 0.0418440640637799
+  },
+  {
+   "case_id": "d002_edge_pS",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": 0.01164956823744341,
+   "approach_dense": -0.3406939020239579,
+   "approach_total": 0.01216592906415735,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4442422443068157,
+   "speed": 0.04187660625782883
+  },
+  {
+   "case_id": "d002_edge_pW",
+   "kind": "dose",
+   "dose": 0.02,
+   "steer_key": "blind",
+   "steer": -0.0066865621295122656,
+   "approach_dense": 0.1259027346191216,
+   "approach_total": -0.0061144743339561925,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4478957319390557,
+   "speed": 0.041825035955794565
+  },
+  {
+   "case_id": "d005_core_pN",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": 0.013117145712018587,
+   "approach_dense": 0.3572305858759742,
+   "approach_total": 0.01648566810624768,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.374888935084851,
+   "speed": 0.045129429250851116
+  },
+  {
+   "case_id": "d005_core_pS",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": 0.0233328300488179,
+   "approach_dense": -0.32633040068694735,
+   "approach_total": 0.021764942177177247,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.362923732703755,
+   "speed": 0.04157763357022884
+  },
+  {
+   "case_id": "d005_core_pW",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": -0.02123441777794871,
+   "approach_dense": 0.12589294809769888,
+   "approach_total": -0.019992902251804195,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3515294985862927,
+   "speed": 0.04132250954440352
+  },
+  {
+   "case_id": "d005_dispersed_pN",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": 0.00154788074183356,
+   "approach_dense": 0.3452109355961957,
+   "approach_total": 0.00463624830935317,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3885653502262294,
+   "speed": 0.04323565737202885
+  },
+  {
+   "case_id": "d005_dispersed_pS",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": 0.022544378460005312,
+   "approach_dense": -0.3292516702494908,
+   "approach_total": 0.019658805476481276,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3833120938420798,
+   "speed": 0.04208196224424085
+  },
+  {
+   "case_id": "d005_dispersed_pW",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": -0.012480748038402026,
+   "approach_dense": 0.1267331519623783,
+   "approach_total": -0.00988976955963288,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3720213664670888,
+   "speed": 0.041367394704023515
+  },
+  {
+   "case_id": "d005_edge_pN",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": -0.012654470867815867,
+   "approach_dense": 0.3031825872170218,
+   "approach_total": -0.01165949306291314,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4287176322954005,
+   "speed": 0.04175594483069329
+  },
+  {
+   "case_id": "d005_edge_pS",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": 0.0065065815596412,
+   "approach_dense": -0.34000237898312063,
+   "approach_total": 0.008268314772196252,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4267736959158397,
+   "speed": 0.04178838605118896
+  },
+  {
+   "case_id": "d005_edge_pW",
+   "kind": "dose",
+   "dose": 0.05,
+   "steer_key": "blind",
+   "steer": -0.0070791992707577595,
+   "approach_dense": 0.12770178123679649,
+   "approach_total": -0.004943391215473035,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4495903358764908,
+   "speed": 0.0417388742960591
+  },
+  {
+   "case_id": "d010_core_pN",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": 0.03254839931577572,
+   "approach_dense": 0.4367179390529253,
+   "approach_total": 0.047928456738171074,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4173789995267283,
+   "speed": 0.05141905918287836
+  },
+  {
+   "case_id": "d010_core_pS",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": 0.05438751367926882,
+   "approach_dense": -0.32426110358116295,
+   "approach_total": 0.04939294735065484,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.383742186347335,
+   "speed": 0.04343663745866291
+  },
+  {
+   "case_id": "d010_core_pW",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": -0.024370619252204573,
+   "approach_dense": 0.10059847540416762,
+   "approach_total": -0.02196972732418712,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3584834321848636,
+   "speed": 0.04353518740642338
+  },
+  {
+   "case_id": "d010_dispersed_pN",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": 0.020188654967824154,
+   "approach_dense": 0.3851960177387626,
+   "approach_total": 0.021150221950135443,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3974163393267238,
+   "speed": 0.0463910136023256
+  },
+  {
+   "case_id": "d010_dispersed_pS",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": 0.036990657962230104,
+   "approach_dense": -0.31932718968531915,
+   "approach_total": 0.036574192196823826,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.381385639700589,
+   "speed": 0.04280048806179184
+  },
+  {
+   "case_id": "d010_dispersed_pW",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": -0.01197889412450804,
+   "approach_dense": 0.12098318541028356,
+   "approach_total": -0.008994188767498034,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3583189354175969,
+   "speed": 0.04140360885718055
+  },
+  {
+   "case_id": "d010_edge_pN",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": -0.0065068036890289175,
+   "approach_dense": 0.3093826542401447,
+   "approach_total": -0.005883456220145223,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.455127133394572,
+   "speed": 0.04225312238260484
+  },
+  {
+   "case_id": "d010_edge_pS",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": 0.004584536919991356,
+   "approach_dense": -0.3389170183315314,
+   "approach_total": 0.011547656006841576,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4575663057146313,
+   "speed": 0.04163766263550687
+  },
+  {
+   "case_id": "d010_edge_pW",
+   "kind": "dose",
+   "dose": 0.1,
+   "steer_key": "blind",
+   "steer": -0.012847443740672163,
+   "approach_dense": 0.124060227816745,
+   "approach_total": -0.008984593726681303,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.4498561697655576,
+   "speed": 0.041732110051467236
+  },
+  {
+   "case_id": "d020_core_pN",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": -0.07613140895439689,
+   "approach_dense": -0.45825936187711874,
+   "approach_total": -0.056431596116018744,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3742720295544422,
+   "speed": 0.1113330763263572
+  },
+  {
+   "case_id": "d020_core_pS",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.006067758701499742,
+   "approach_dense": -0.3642083805705331,
+   "approach_total": 0.0037132785351841804,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3629501546303555,
+   "speed": 0.04406554636330878
+  },
+  {
+   "case_id": "d020_core_pW",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": -0.02291604781568899,
+   "approach_dense": 0.15023921683840796,
+   "approach_total": -0.006385696180624628,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3198816321505284,
+   "speed": 0.03452260383253962
+  },
+  {
+   "case_id": "d020_dispersed_pN",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.06490763187147972,
+   "approach_dense": 0.47075163145466475,
+   "approach_total": 0.06548004868425239,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.425568741928968,
+   "speed": 0.05279053536015816
+  },
+  {
+   "case_id": "d020_dispersed_pS",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.06421798295576224,
+   "approach_dense": -0.30631523697245144,
+   "approach_total": 0.06616814230865684,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.384772172835155,
+   "speed": 0.04228738312802378
+  },
+  {
+   "case_id": "d020_dispersed_pW",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.015237504142794104,
+   "approach_dense": 0.13981286348605268,
+   "approach_total": 0.015954660709860232,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.359713954052027,
+   "speed": 0.040748255604902785
+  },
+  {
+   "case_id": "d020_edge_pN",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.07809327305656236,
+   "approach_dense": 0.45761355418661487,
+   "approach_total": 0.07341628855388711,
+   "detached": false,
+   "spread": true,
+   "cohesion_ratio": 1.7151369903397837,
+   "speed": 0.06650951148369988
+  },
+  {
+   "case_id": "d020_edge_pS",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.043610174511197045,
+   "approach_dense": -0.3393151337249204,
+   "approach_total": 0.06450285573260167,
+   "detached": false,
+   "spread": true,
+   "cohesion_ratio": 1.6578985535776407,
+   "speed": 0.058658147228032524
+  },
+  {
+   "case_id": "d020_edge_pW",
+   "kind": "dose",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": 0.015227841611424545,
+   "approach_dense": 0.11947987996130884,
+   "approach_total": 0.021720493820811933,
+   "detached": false,
+   "spread": true,
+   "cohesion_ratio": 1.629213310682383,
+   "speed": 0.08311686619343867
+  },
+  {
+   "case_id": "d040_core_pN",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": -0.10962113438068576,
+   "approach_dense": -0.47457677613931737,
+   "approach_total": -0.07428797285526992,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3794044483016483,
+   "speed": 0.10248507153056625
+  },
+  {
+   "case_id": "d040_core_pS",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": -0.03588801401456149,
+   "approach_dense": -0.39792639925192513,
+   "approach_total": -0.03611388586361388,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.407675947981445,
+   "speed": 0.09909741830585368
+  },
+  {
+   "case_id": "d040_core_pW",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": -0.014112908906066998,
+   "approach_dense": 0.20440137997734814,
+   "approach_total": 0.03842200951273878,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3109923356243056,
+   "speed": 0.036115884182619296
+  },
+  {
+   "case_id": "d040_dispersed_pN",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": 0.0790555027141887,
+   "approach_dense": 0.5040312046075425,
+   "approach_total": 0.08470012966492607,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.435597730188599,
+   "speed": 0.0557644451339841
+  },
+  {
+   "case_id": "d040_dispersed_pS",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": 0.104851541162353,
+   "approach_dense": -0.2761002653212071,
+   "approach_total": 0.10437404475346052,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3959712028746203,
+   "speed": 0.04362061845906285
+  },
+  {
+   "case_id": "d040_dispersed_pW",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": 0.04969862748567713,
+   "approach_dense": 0.1921386125616796,
+   "approach_total": 0.05496121172849548,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3608278772203701,
+   "speed": 0.04085826346355847
+  },
+  {
+   "case_id": "d040_edge_pN",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": 0.10345834652883892,
+   "approach_dense": 0.4480962440955503,
+   "approach_total": 0.09343667774221025,
+   "detached": false,
+   "spread": true,
+   "cohesion_ratio": 1.97907062342482,
+   "speed": 0.13665317330419832
+  },
+  {
+   "case_id": "d040_edge_pS",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": 0.03858257299606693,
+   "approach_dense": -0.34291778406676715,
+   "approach_total": 0.07708608606149404,
+   "detached": false,
+   "spread": true,
+   "cohesion_ratio": 1.9002400725748418,
+   "speed": 0.05697728482337409
+  },
+  {
+   "case_id": "d040_edge_pW",
+   "kind": "dose",
+   "dose": 0.4,
+   "steer_key": "blind",
+   "steer": 0.0594386975260736,
+   "approach_dense": 0.17637702649490397,
+   "approach_total": 0.06625509780556466,
+   "detached": false,
+   "spread": true,
+   "cohesion_ratio": 1.892049839462242,
+   "speed": 0.06811249442090188
+  },
+  {
+   "case_id": "d100_pN",
+   "kind": "full",
+   "dose": 1.0,
+   "steer_key": "dense",
+   "steer": 0.520417570156963,
+   "approach_dense": 0.520417570156963,
+   "approach_total": 0.13713643069778172,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.4572921317101972,
+   "speed": 0.056626811173582536
+  },
+  {
+   "case_id": "d100_pS",
+   "kind": "full",
+   "dose": 1.0,
+   "steer_key": "dense",
+   "steer": -0.2821427695134937,
+   "approach_dense": -0.2821427695134937,
+   "approach_total": 0.13797348775777454,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.4594114866298742,
+   "speed": 0.043748401296566736
+  },
+  {
+   "case_id": "d100_pW",
+   "kind": "full",
+   "dose": 1.0,
+   "steer_key": "dense",
+   "steer": 0.28257687069938653,
+   "approach_dense": 0.28257687069938653,
+   "approach_total": 0.16395144381605398,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.4339755115129427,
+   "speed": 0.11326476612700591
+  },
+  {
+   "case_id": "dark",
+   "kind": "dark",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": null,
+   "approach_dense": null,
+   "approach_total": null,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.3831671737476707,
+   "speed": 0.04166389250843126
+  },
+  {
+   "case_id": "frozen_d020_core_pN",
+   "kind": "frozen",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": -0.20516374193707937,
+   "approach_dense": 0.1614159032904835,
+   "approach_total": -0.10979538336542331,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3637253399450584,
+   "speed": 0.046129422346816405
+  },
+  {
+   "case_id": "native_pN",
+   "kind": "native",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": 0.13713643069778172,
+   "approach_dense": 0.520417570156963,
+   "approach_total": 0.13713643069778172,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.4572921317101972,
+   "speed": 0.056626811173582536
+  },
+  {
+   "case_id": "native_pS",
+   "kind": "native",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": 0.13797348775777454,
+   "approach_dense": -0.2821427695134937,
+   "approach_total": 0.13797348775777454,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.4594114866298742,
+   "speed": 0.043748401296566736
+  },
+  {
+   "case_id": "native_pW",
+   "kind": "native",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": 0.16395144381605398,
+   "approach_dense": 0.28257687069938653,
+   "approach_total": 0.16395144381605398,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.4339755115129427,
+   "speed": 0.11326476612700591
+  },
+  {
+   "case_id": "nodir_d020_core",
+   "kind": "nodir",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": null,
+   "approach_dense": null,
+   "approach_total": null,
+   "detached": false,
+   "spread": false,
+   "cohesion_ratio": 1.3905187673123434,
+   "speed": 0.047423843798963444
+  },
+  {
+   "case_id": "nodir_d100",
+   "kind": "nodir",
+   "dose": 1.0,
+   "steer_key": "dense",
+   "steer": null,
+   "approach_dense": null,
+   "approach_total": null,
+   "detached": null,
+   "spread": true,
+   "cohesion_ratio": 1.5197154568828326,
+   "speed": 0.11145848202976943
+  },
+  {
+   "case_id": "paireddark",
+   "kind": "paireddark",
+   "dose": 0.0,
+   "steer_key": "blind",
+   "steer": null,
+   "approach_dense": null,
+   "approach_total": null,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.3831671737476707,
+   "speed": 0.04166389250843126
+  },
+  {
+   "case_id": "sham_d020_core_pN",
+   "kind": "sham",
+   "dose": 0.2,
+   "steer_key": "blind",
+   "steer": -0.008198459688481732,
+   "approach_dense": 0.3119610948398367,
+   "approach_total": -0.008198459688481732,
+   "detached": null,
+   "spread": false,
+   "cohesion_ratio": 1.3831671737476707,
+   "speed": 0.04166389250843126
+  }
+ ]
+}

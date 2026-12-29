@@ -1,0 +1,91 @@
+{
+ "lane": "fusion",
+ "input": "study/light/results/fusion/raw/collect.tar.gz!results.tar.gz!screen/",
+ "run_mode": "screen",
+ "headline": "LM: watch the two colored centers separately",
+ "recorded_steps": [
+  0,
+  100,
+  200,
+  300,
+  400
+ ],
+ "video_frames_per_recorded_step": {
+  "0": 18,
+  "100": 18,
+  "200": 18,
+  "300": 18,
+  "400": 24
+ },
+ "fps": 12,
+ "seconds": 6.0,
+ "final_hold_seconds": 2.0,
+ "size": [
+  1920,
+  1080
+ ],
+ "timing": "sample and hold; no interpolated or generated states",
+ "paths": "straight segments joining recorded centers, up to the shown step",
+ "axes": "row y down, column x right, periodic edges",
+ "brightness": {
+  "rule": "(mass / vmax) ** gamma, clipped at 1, same for all panels",
+  "vmax": 2.471908203125004,
+  "gamma": 0.6,
+  "source": "recorded float16 mass"
+ },
+ "panels": [
+  {
+   "case": "g0926LM.far.dark",
+   "label": "Far apart, dark",
+   "condition": "Lamp off",
+   "lamp_yx": null,
+   "light_on_off_steps": null,
+   "clipped_cell_fraction": 0.00072021484375,
+   "sources": {
+    "cases/g0926LM.far.dark/record.json": "36a66e7e5136109ee2fe89173ef67d599bd2b8a3bfe1b39422790058475d7b86",
+    "cases/g0926LM.far.dark/frames.npz": "3cec6f1c44913c5f4c9000825f9a917a9eed85ec8ef439724ad536c34eba97d2"
+   }
+  },
+  {
+   "case": "g0926LM.far.lamp1",
+   "label": "Far apart, south lamp",
+   "condition": "Lamp at bottom",
+   "lamp_yx": [
+    96.0,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.000537109375,
+   "sources": {
+    "cases/g0926LM.far.lamp1/record.json": "3e432cac6af3bfc037d6b74659877dcc715870e4cbf7715654bc33d12896ee03",
+    "cases/g0926LM.far.lamp1/frames.npz": "691a983c2d9488492c623ae6d25fcb13ce897e6e2b080191d5bdfc1db0271a79"
+   }
+  },
+  {
+   "case": "g0926LM.mix.lamp1",
+   "label": "Placed closer, south lamp",
+   "condition": "Lamp at bottom",
+   "lamp_yx": [
+    96.0,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.0002685546875,
+   "sources": {
+    "cases/g0926LM.mix.lamp1/record.json": "9aeb1a35a258471c95dd00c692056d8c1666713e7cc025cd2c98384bfe0c132d",
+    "cases/g0926LM.mix.lamp1/frames.npz": "9d27a164ef955936df9ec0fe728d3dc5e8dcfcc9a9e9f559746a2ad7045e85d2"
+   }
+  }
+ ],
+ "renderer_sha256": "9373c72c4bad6fc82917520ada3687fbb649f860e565fc33eaa8ca2939b9e6e0",
+ "outputs": {
+  "reel.mp4": "1ab8d55ada2f51dd960526a9045d91ba3692bf3f110819f23725bdea9fe1f6c9",
+  "end.png": "eba359e49771be65e4945a6f6e0a899b481a9f6083cf66406af3980b1f51b917"
+ }
+}

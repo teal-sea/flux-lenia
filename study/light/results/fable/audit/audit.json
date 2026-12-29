@@ -1,0 +1,1679 @@
+{
+ "status": "passed",
+ "aggregate": {
+  "placement": {
+   "positive": 11,
+   "of": 12,
+   "median": 0.05379111624392806,
+   "required_median": 0.05,
+   "passed": true
+  },
+  "dimming": {
+   "positive": 2,
+   "of": 12,
+   "median": -0.01621803623427561,
+   "required_median": 0.02,
+   "passed": false
+  },
+  "material": {
+   "passed": false,
+   "starts": 5,
+   "of": 12,
+   "masks": 16,
+   "of_masks": 36
+  },
+  "trials_where_strict_piece_tracking_changes_the_speed_answer": 1
+ },
+ "per_start": {
+  "2101": {
+   "edge_minus_core": 0.021428805791097905,
+   "dispersed_minus_dim": -0.016853435177025866,
+   "edge_minus_core_from_frames": 0.02142880570339553,
+   "dispersed_minus_dim_from_frames": -0.016853435053393595,
+   "material_masks": 0,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.02830166817025628,
+       "control": -0.029172042784896334,
+       "speed": 0.03359895303551079,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10525267339695955,
+       "control": 0.028864344034782604,
+       "speed": 0.045551691241311316,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.06636694423425678,
+       "control": 0.01269346993548056,
+       "speed": 0.03800782052057888,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.03908506220957332,
+       "control": -0.029172042784896334,
+       "speed": 0.03662709865873118,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10827643139943902,
+       "control": 0.028864344034782604,
+       "speed": 0.04798049300893387,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.08865628494729227,
+       "control": 0.01269346993548056,
+       "speed": 0.03763574646761349,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.043743004006475815,
+       "control": -0.029172042784896334,
+       "speed": 0.03316641389813934,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.08902969546964584,
+       "control": 0.028864344034782604,
+       "speed": 0.04620150491068467,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09928499670144694,
+       "control": 0.01269346993548056,
+       "speed": 0.03664133924613658,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2102": {
+   "edge_minus_core": 0.06537358907413991,
+   "dispersed_minus_dim": -0.016570621129806146,
+   "edge_minus_core_from_frames": 0.06537358902258744,
+   "dispersed_minus_dim_from_frames": -0.01657062067421776,
+   "material_masks": 2,
+   "material": true,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07753045982387223,
+       "control": 0.012303939561125472,
+       "speed": 0.0318527683556917,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.06723954802664145,
+       "control": -0.011803401471032666,
+       "speed": 0.01895620222562395,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1439712844029807,
+       "control": 0.007483599756296658,
+       "speed": 0.026145280618606895,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10364196057011531,
+       "control": 0.012303939561125472,
+       "speed": 0.033187242147284204,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.05955382520617002,
+       "control": -0.011803401471032666,
+       "speed": 0.02041523489216181,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1469073344008309,
+       "control": 0.007483599756296658,
+       "speed": 0.025948254518856642,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.08674092534839181,
+       "control": 0.012303939561125472,
+       "speed": 0.03036702604442836,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.05643445145020468,
+       "control": -0.011803401471032666,
+       "speed": 0.02001462165084768,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.14754095395683586,
+       "control": 0.007483599756296658,
+       "speed": 0.024899607042918333,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2103": {
+   "edge_minus_core": 0.0634608771084004,
+   "dispersed_minus_dim": -0.01518247417741067,
+   "edge_minus_core_from_frames": 0.0634608770325555,
+   "dispersed_minus_dim_from_frames": -0.015182473914251225,
+   "material_masks": 0,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09429474271851279,
+       "control": 0.01285742276268779,
+       "speed": 0.05965332026870727,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.051936055547406004,
+       "control": -0.013044945282232719,
+       "speed": 0.047756004204427216,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.01700882962440155,
+       "control": -0.021948291843509653,
+       "speed": 0.045205674534987965,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0863094551531942,
+       "control": 0.01285742276268779,
+       "speed": 0.05506471962991255,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.048869474418157394,
+       "control": -0.013044945282232719,
+       "speed": 0.048039220707559095,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.05738714529707877,
+       "control": -0.021948291843509653,
+       "speed": 0.0436322628402396,
+       "passed": true,
+       "strict_speed_changes_answer": true
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.11128724307250143,
+       "control": 0.01285742276268779,
+       "speed": 0.05925303256577728,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.025909588988428277,
+       "control": -0.013044945282232719,
+       "speed": 0.04883666232474189,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.042634593911181025,
+       "control": -0.021948291843509653,
+       "speed": 0.04330996785149385,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2104": {
+   "edge_minus_core": 0.0042722672351396445,
+   "dispersed_minus_dim": -0.02747226094776617,
+   "edge_minus_core_from_frames": 0.0042722664615352695,
+   "dispersed_minus_dim_from_frames": -0.02747226090046656,
+   "material_masks": 0,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": true,
+       "steer": 0.10044600422503572,
+       "control": -0.03265367872949751,
+       "speed": 0.11413343221646674,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.2413141171081616,
+       "control": 0.018074843327527616,
+       "speed": 0.04065886369862297,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": true,
+       "steer": 0.19820568195343796,
+       "control": 0.1055370170544018,
+       "speed": 0.047508568926875404,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": true,
+       "steer": 0.1290638910024251,
+       "control": -0.03265367872949751,
+       "speed": 0.05130733906551609,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.20944250779490245,
+       "control": 0.018074843327527616,
+       "speed": 0.03693013476712353,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.20275270760061453,
+       "control": 0.1055370170544018,
+       "speed": 0.04258811997395182,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": true,
+       "steer": 0.09556245103532121,
+       "control": -0.03265367872949751,
+       "speed": 0.10929598426479062,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.23039820868512864,
+       "control": 0.018074843327527616,
+       "speed": 0.03978700341684762,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.18947607714370154,
+       "control": 0.1055370170544018,
+       "speed": 0.046134609503531765,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2105": {
+   "edge_minus_core": -0.033093503089551814,
+   "dispersed_minus_dim": 0.005229813115360721,
+   "edge_minus_core_from_frames": -0.03309350327416825,
+   "dispersed_minus_dim_from_frames": 0.005229813082102519,
+   "material_masks": 3,
+   "material": true,
+   "masks": {
+    "disp0": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.13594954316957197,
+       "control": 0.0076278273071096305,
+       "speed": 0.028516955759525408,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.23530649752050412,
+       "control": -0.007867523965804667,
+       "speed": 0.0326824570044415,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1723981897070722,
+       "control": -0.02288721412877733,
+       "speed": 0.030230185984084258,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.16232369945163452,
+       "control": 0.0076278273071096305,
+       "speed": 0.029032507083339567,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.17102911454599165,
+       "control": -0.007867523965804667,
+       "speed": 0.02482258853789673,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1740631318531684,
+       "control": -0.02288721412877733,
+       "speed": 0.028750932404298553,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.192490399273386,
+       "control": 0.0076278273071096305,
+       "speed": 0.030360187527588022,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.2030404945065475,
+       "control": -0.007867523965804667,
+       "speed": 0.027975871881707453,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.18974116945743963,
+       "control": -0.02288721412877733,
+       "speed": 0.030319010797903067,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2106": {
+   "edge_minus_core": 0.055766955968186226,
+   "dispersed_minus_dim": -0.019609632892054862,
+   "edge_minus_core_from_frames": 0.055766955594990474,
+   "dispersed_minus_dim_from_frames": -0.019609633361000398,
+   "material_masks": 0,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07146776764846631,
+       "control": 0.02305530484819465,
+       "speed": 0.036742876837621945,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.034722191686908474,
+       "control": -0.0239045130078454,
+       "speed": 0.024782459163236986,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09576341236908423,
+       "control": 0.02607345670248158,
+       "speed": 0.03426267436228047,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10586828448134097,
+       "control": 0.02305530484819465,
+       "speed": 0.04237541040758765,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.028421557168170686,
+       "control": -0.0239045130078454,
+       "speed": 0.02407695820090062,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.14236673257418106,
+       "control": 0.02607345670248158,
+       "speed": 0.03995369133652226,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07479110667603348,
+       "control": 0.02305530484819465,
+       "speed": 0.04044803770830001,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.041822918826721456,
+       "control": -0.0239045130078454,
+       "speed": 0.023905431543923234,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.12387303248140537,
+       "control": 0.02607345670248158,
+       "speed": 0.0358857193618413,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2107": {
+   "edge_minus_core": 0.019393717565260638,
+   "dispersed_minus_dim": 0.0014966758339554492,
+   "edge_minus_core_from_frames": 0.019393717974186573,
+   "dispersed_minus_dim_from_frames": 0.0014966759245764183,
+   "material_masks": 1,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09569797337725942,
+       "control": -0.013708648964044176,
+       "speed": 0.0686675700875779,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0965409097985481,
+       "control": 0.014259786472186326,
+       "speed": 0.06038352481565537,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.03217157571642841,
+       "control": -0.004306464689191542,
+       "speed": 0.05663328498107042,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.13479289404503003,
+       "control": -0.013708648964044176,
+       "speed": 0.0758974175077934,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.06665547717603457,
+       "control": 0.014259786472186326,
+       "speed": 0.058543866939983806,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0554814153868978,
+       "control": -0.004306464689191542,
+       "speed": 0.059097818588140186,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0961290536941636,
+       "control": -0.013708648964044176,
+       "speed": 0.0715022760538846,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10403410289339858,
+       "control": 0.014259786472186326,
+       "speed": 0.05961482973193496,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": true,
+       "steer": 0.033381541966077774,
+       "control": -0.004306464689191542,
+       "speed": 0.054886768984901364,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2108": {
+   "edge_minus_core": 0.11459823025175181,
+   "dispersed_minus_dim": -0.02091079533017666,
+   "edge_minus_core_from_frames": 0.11459823060044538,
+   "dispersed_minus_dim_from_frames": -0.020910795268234847,
+   "material_masks": 1,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07497646482885065,
+       "control": 0.005374034803035113,
+       "speed": 0.11878774010892668,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.02218515609497196,
+       "control": -0.005266374055757165,
+       "speed": 0.11080314578480106,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.06702912237879684,
+       "control": -0.005416337163508574,
+       "speed": 0.11353868617194882,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.06735107613294662,
+       "control": 0.005374034803035113,
+       "speed": 0.10416998730722835,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.050272758402894656,
+       "control": -0.005266374055757165,
+       "speed": 0.11557547146661079,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07220497671244959,
+       "control": -0.005416337163508574,
+       "speed": 0.11367082355030099,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07449368405766037,
+       "control": 0.005374034803035113,
+       "speed": 0.10106509273618192,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0451486590962791,
+       "control": -0.005266374055757165,
+       "speed": 0.07692882065574022,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.06984883486413494,
+       "control": -0.005416337163508574,
+       "speed": 0.07927680391949363,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2109": {
+   "edge_minus_core": 0.10848608541492555,
+   "dispersed_minus_dim": -0.0019903446452398943,
+   "edge_minus_core_from_frames": 0.10848608550554832,
+   "dispersed_minus_dim_from_frames": -0.0019903445890733507,
+   "material_masks": 3,
+   "material": true,
+   "masks": {
+    "disp0": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.20502227875067244,
+       "control": -0.015270355311513646,
+       "speed": 0.029773330608096976,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.19795873101343262,
+       "control": 0.01552461889465238,
+       "speed": 0.029118202827503183,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.24874257763673224,
+       "control": 0.03429111233855862,
+       "speed": 0.034880210713448066,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1284413970211929,
+       "control": -0.015270355311513646,
+       "speed": 0.020327570500380684,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.2497467267691292,
+       "control": 0.01552461889465238,
+       "speed": 0.03405401649653464,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.181806995113485,
+       "control": 0.03429111233855862,
+       "speed": 0.028529152931908466,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.18212419171170807,
+       "control": -0.015270355311513646,
+       "speed": 0.026005121758813542,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1818837224825471,
+       "control": 0.01552461889465238,
+       "speed": 0.02975736323383468,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.15651110319509973,
+       "control": 0.03429111233855862,
+       "speed": 0.023234555422641506,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2110": {
+   "edge_minus_core": 0.024275986836990043,
+   "dispersed_minus_dim": -0.01642922025733455,
+   "edge_minus_core_from_frames": 0.024275987129061777,
+   "dispersed_minus_dim_from_frames": -0.016429219875759737,
+   "material_masks": 0,
+   "material": false,
+   "masks": {
+    "disp0": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.03565199836031047,
+       "control": -0.010150410095758592,
+       "speed": 0.10244583354677808,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09378177541032867,
+       "control": 0.010536419338530658,
+       "speed": 0.15375305916397528,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.05701253382379939,
+       "control": 0.0032146761444459653,
+       "speed": 0.07787643668092109,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.04662155510972108,
+       "control": -0.010150410095758592,
+       "speed": 0.09310937942040627,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09635941361407861,
+       "control": 0.010536419338530658,
+       "speed": 0.551160791518845,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0428662382328114,
+       "control": 0.0032146761444459653,
+       "speed": 0.08505660537769844,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": false,
+     "lamps": {
+      "pN": {
+       "over_benchmark": false,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.03344680920347572,
+       "control": -0.010150410095758592,
+       "speed": 0.12478875608668671,
+       "passed": false,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09972708827975653,
+       "control": 0.010536419338530658,
+       "speed": 0.1661133181070734,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09482448385637017,
+       "control": 0.0032146761444459653,
+       "speed": 0.7472864659696106,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2111": {
+   "edge_minus_core": 0.05181527651966989,
+   "dispersed_minus_dim": -0.01600685221121667,
+   "edge_minus_core_from_frames": 0.05181527618360176,
+   "dispersed_minus_dim_from_frames": -0.016006851776111608,
+   "material_masks": 3,
+   "material": true,
+   "masks": {
+    "disp0": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.05790896177791005,
+       "control": 0.011331816487909869,
+       "speed": 0.04635997115864874,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.13351587971917345,
+       "control": -0.012267497381760108,
+       "speed": 0.05956509182427126,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10093353354579791,
+       "control": 0.02098259355282556,
+       "speed": 0.04952502131034067,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.07452806954793362,
+       "control": 0.011331816487909869,
+       "speed": 0.04622961446572833,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.11977108816519089,
+       "control": -0.012267497381760108,
+       "speed": 0.06533276182389923,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10943428858709515,
+       "control": 0.02098259355282556,
+       "speed": 0.050618202314425605,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.09101756665146296,
+       "control": 0.011331816487909869,
+       "speed": 0.04479384279351575,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.10800559169355246,
+       "control": -0.012267497381760108,
+       "speed": 0.057116475215754685,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.0898209777242929,
+       "control": 0.02098259355282556,
+       "speed": 0.04738240558404619,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  },
+  "2112": {
+   "edge_minus_core": 0.05816356619358343,
+   "dispersed_minus_dim": -0.011231442555090176,
+   "edge_minus_core_from_frames": 0.058163566232768915,
+   "dispersed_minus_dim_from_frames": -0.011231442736027358,
+   "material_masks": 3,
+   "material": true,
+   "masks": {
+    "disp0": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1684261776872186,
+       "control": 0.0015601671327593223,
+       "speed": 0.025884666769468784,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.2552571626314801,
+       "control": -0.0015711313370264076,
+       "speed": 0.03487884086371021,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.1990052646605269,
+       "control": 0.010013751365009173,
+       "speed": 0.03032945558409327,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp1": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.16941185671022777,
+       "control": 0.0015601671327593223,
+       "speed": 0.024937662958801853,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.21776974082492784,
+       "control": -0.0015711313370264076,
+       "speed": 0.02835778159387408,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.21325957195253706,
+       "control": 0.010013751365009173,
+       "speed": 0.028719189142398883,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    },
+    "disp2": {
+     "passed": true,
+     "lamps": {
+      "pN": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.19521413215637512,
+       "control": 0.0015601671327593223,
+       "speed": 0.026352550113026774,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pS": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.18887305983621921,
+       "control": -0.0015711313370264076,
+       "speed": 0.028897542415450294,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      },
+      "pW": {
+       "over_benchmark": true,
+       "beats_control": true,
+       "selective_host_contrast": true,
+       "detached": false,
+       "spread": false,
+       "steer": 0.15141878980513035,
+       "control": 0.010013751365009173,
+       "speed": 0.023289830741377592,
+       "passed": true,
+       "strict_speed_changes_answer": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "max_error": {
+  "40% of mass senses": 8.326672684688674e-16,
+  "shuffled mask rebuilt": 0.0,
+  "whole approach: frames vs scored": 1.4164815431705335e-09,
+  "whole approach: series vs scored": 7.732370299606828e-12,
+  "paired difference: frames vs scored": 7.734810387668989e-10,
+  "paired difference: series vs scored": 2.989733460800892e-12,
+  "matched dark twin": 0.0,
+  "end frame: blind center (cells)": 7.782824969968736e-08,
+  "end frame: blind radius (cells)": 2.3968190987488924e-08,
+  "end frame: concentration": 2.8136653753563223e-06,
+  "end frame: occupancy": 0.0,
+  "material numbers vs scored": 6.656619699896282e-12,
+  "study medians vs scored": 1.4043904927873996e-12
+ },
+ "checks_passed": {
+  "no repeated JSON keys": 66142,
+  "main screen only": 1,
+  "roster": 377,
+  "frozen sources": 11,
+  "clock": 372,
+  "no copied results": 1,
+  "scored run is valid": 1,
+  "scored panel": 374,
+  "lamp field and position": 351,
+  "file hashes": 264,
+  "finite arrays": 264,
+  "start and mask digests": 72,
+  "40% of mass senses": 60,
+  "region shape": 84,
+  "shuffle seeds": 36,
+  "shuffled mask rebuilt": 36,
+  "same start everywhere": 372,
+  "mask used is the mask saved": 180,
+  "whole approach: frames vs scored": 252,
+  "whole approach: series vs scored": 252,
+  "paired difference: frames vs scored": 24,
+  "paired difference: series vs scored": 24,
+  "matched dark twin": 144,
+  "end frame: blind center (cells)": 108,
+  "end frame: blind radius (cells)": 108,
+  "end frame: concentration": 108,
+  "end frame: occupancy": 108,
+  "end frame: attachment": 108,
+  "material numbers vs scored": 324,
+  "material decisions vs scored": 156,
+  "study medians vs scored": 2,
+  "study decisions vs scored": 3
+ },
+ "tolerances": {
+  "frames": 1e-05,
+  "series": 1e-09
+ },
+ "not_checked": "intact-movement verdict; the simulation itself"
+}

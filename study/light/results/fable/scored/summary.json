@@ -1,0 +1,935 @@
+{
+ "lane": "fable",
+ "mode": "screen",
+ "valid": true,
+ "excluded_from_results": false,
+ "records": 372,
+ "expected": 372,
+ "verdicts": {
+  "material": {
+   "passed": false,
+   "spawns": 5,
+   "of": 12,
+   "masks": 16,
+   "of_masks": 36
+  },
+  "intact": {
+   "passed": false,
+   "status": "unsuitable starts",
+   "spawns": 0,
+   "of": 12,
+   "masks": 0,
+   "suitable_starts": 1,
+   "unsuitable_starts": 11,
+   "masks_failing_at_step0": 33,
+   "dispersed_trials": 108,
+   "trials_not_one_component_after_step0": 108,
+   "trials_low_moment_after_step0": 0,
+   "trials_low_body_mass_after_step0": 108
+  },
+  "placement": {
+   "passed": true,
+   "positive": 11,
+   "of": 12,
+   "median": 0.05379111624252367,
+   "required_positive": 10,
+   "required_median": 0.05,
+   "values": [
+    0.02142880579051541,
+    0.06537358907242959,
+    0.06346087710674281,
+    0.004272267235016308,
+    -0.03309350308869327,
+    0.05576695596673207,
+    0.019393717564729327,
+    0.11459823024876208,
+    0.10848608541212092,
+    0.02427598683635011,
+    0.051815276518315266,
+    0.05816356619206733
+   ],
+   "north_sign_reversals": 3
+  },
+  "dimming": {
+   "passed": false,
+   "positive": 2,
+   "of": 12,
+   "median": -0.016218036233850174,
+   "required_positive": 10,
+   "required_median": 0.02,
+   "values": [
+    -0.01685343517658247,
+    -0.016570621129374727,
+    -0.015182474177014946,
+    -0.027472260947046523,
+    0.005229813115234294,
+    -0.019609632891543938,
+    0.0014966758339153424,
+    -0.02091079532963274,
+    -0.0019903446451860762,
+    -0.01642922025690284,
+    -0.016006852210797506,
+    -0.011231442554800158
+   ]
+  }
+ },
+ "checks": [
+  {
+   "name": "complete",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "manifest",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "hash_pins",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "scorer_source",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "starts_and_regions",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "unique_starts_and_choices",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "roster_and_labels",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "clock_and_endpoints",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "runtime",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "matched_starts",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "lamps",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "mass_conservation",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "exact_dose",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "dye_conservation",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "required_values",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "raw_frames",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "matched_controls",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "neutral_label",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "name": "paired_dark_regions",
+   "ok": true,
+   "problems": []
+  }
+ ],
+ "frame_component_audit": {
+  "frames": 720,
+  "count_differs": 1
+ },
+ "identities": [
+  {
+   "spawn": 2101,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2101,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2102,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2103,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2104,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2105,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2106,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2107,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2108,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2109,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2110,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2111,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "d000_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "d000_pS",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "d000_pW",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "d100_pN",
+   "b": "native_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "d100_pS",
+   "b": "native_pS",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "d100_pW",
+   "b": "native_pW",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "sham_d040_core_pN",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "paireddark",
+   "b": "dark",
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "spawn": 2112,
+   "a": "label_d040_disp0_pN",
+   "b": "d040_disp0_pN",
+   "max_abs_diff": 0.0,
+   "ok": true
+  }
+ ]
+}
