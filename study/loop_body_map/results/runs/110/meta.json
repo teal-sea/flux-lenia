@@ -1,0 +1,49 @@
+{
+ "copies": [
+  {
+   "copy": "home",
+   "end_state_sha256": "12383806dd127e6ae62fa95769375336ee1147cac44a07a24f66f8b404abc2f2",
+   "max_rel_drift": 3.8649601714310335e-15,
+   "wall_s": 1199.505004687
+  },
+  {
+   "copy": "cw",
+   "end_state_sha256": "9a206daade22d6fcbe89bb3bdf56025ac52a835394ee79b3a530e04a1c447b30",
+   "max_rel_drift": 7.729920342862067e-15,
+   "wall_s": 1207.632479638
+  },
+  {
+   "copy": "ccw",
+   "end_state_sha256": "8294759c8e41fcb2144a92fb96d5ea213a9670018b1125f1ebef7583d56565fb",
+   "max_rel_drift": 6.956928308575861e-15,
+   "wall_s": 1212.5776782759995
+  },
+  {
+   "copy": "food",
+   "end_state_sha256": "09b6cae2d183f27ec502246f71a1bcea6a573203989e520f6a9e3bea0a08bb34",
+   "max_rel_drift": 2.447808108572988e-15,
+   "wall_s": 1033.8705032550006
+  },
+  {
+   "copy": "twin",
+   "end_state_sha256": "48c635b16a6b722dc8ca1ac96d64e3bef188f872689a902e0f65d6b4bf74bb32",
+   "max_rel_drift": 4.251456188582247e-15,
+   "wall_s": 847.3381669320006
+  }
+ ],
+ "group": "batch_b",
+ "hold_steps": 16000,
+ "leg_cells": 32,
+ "m0_sha256": "f9653d5fb2c302d82caeef81e4e88c42af81fdb46758127eb22f596bdb64ef2d",
+ "machine": {
+  "cpu": "AMD EPYC",
+  "jax": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "mature_steps": 300000,
+ "seed": 110,
+ "start_state_sha256": "66d4098fc31c746eb631dfa3741e8381c72b066a464fcfa0d12298e1aba6884e",
+ "step_interval": 500,
+ "steps": 80000
+}

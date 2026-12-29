@@ -1,0 +1,31 @@
+{
+ "copy": "cw",
+ "end_state_sha256": "0869a52ed887f3daae66e6e592c2e6c8bc6e8aa70da48c650275e0daa08b23c6",
+ "hold_steps": 16000,
+ "leg_cells": 32,
+ "machine": {
+  "cpu": "AMD EPYC",
+  "jax": "0.12.1",
+  "numpy": "2.5.5",
+  "python": "3.14.10"
+ },
+ "max_rel_drift": 7.672609925351641e-15,
+ "min_density": 0.0,
+ "npz_sha256": "8b20e5c6f18c080859a2ff90e55c2d1ec74dd645f4bba419e20b5457902b4b4a",
+ "seed": 108,
+ "source_sha256": {
+  "engine/neural_field.py": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1",
+  "engine/nutrient.py": "c6496efaedc9c6d85f32b0b9ab85f6dc372f4988d43c6afa71cfa9d78ea7a87e",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "6128842c6ea4f2fd712209a4d7270e7acd229490b8d786f7956adea69e0af14f",
+  "study/loop_body_map/PROTOCOL.md": "5af0a08af5a947e1c5edb83b5973db509a9dcc055a40e20d9329e56fb9c3577e",
+  "study/loop_body_map/run_loop.py": "ea79a2c51dca073a9363060e097f31887d2d85c31780f3e3fbc1625d62d58bb9",
+  "study/loop_body_map/score.py": "d99a2b0228bcfa77cea207f80034c9b3611e473999ff90841c7b96dbef7cabd7",
+  "study/loop_body_map/test_run_loop.py": "8e4ec9cda2b5e21eca891797a6e22a1909e0de97f72398844f38f8d4fe2a3011",
+  "study/loop_body_map/test_score.py": "8df476400f78834a21ec17e8d0d66e86b5d417fcb2660d4e2ef3a27f6aa44728"
+ },
+ "start_state_sha256": "b6189aa34264fb8b9647db0a6a9e03040e503ee9bce58b14f261d353cbb9a707",
+ "step_interval": 500,
+ "steps": 80000,
+ "wall_s": 1039.2755346449999
+}
