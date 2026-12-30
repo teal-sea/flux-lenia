@@ -37,7 +37,7 @@ LANES, BLOCKS, SHIFT = 8, 24, 12
 INTERVAL = {False: 500, True: 10}            # updates per block; the key is practice
 TINY = 1e-9
 SITE_TOL, LOW_TOL, DRIFT_TOL = 1e-12, -1e-12, 1e-10
-DUST = 1e-12                                 # reported only: a donor cell this thin is not "empty"
+EXCHANGE_RULE = "shared-mass-v1"
 VERSIONS = {"python": "3.14.10", "numpy": "2.5.5", "jax": "0.12.1"}
 
 # Frozen records of the earlier studies. Everything read or imported is checked against them.
@@ -104,37 +104,67 @@ def cue(M, shifts) -> np.ndarray:
 
 
 # ------------------------------- transplant -------------------------------
-def recompose(W, total) -> np.ndarray:
-    """`total` split over the channels in the proportions of W. Cells with an empty W give 0.
-    The rounding residual of each cell is put into its largest channel."""
+def shares(W) -> np.ndarray:
+    """Channel proportions of each cell; 0 where the cell is empty."""
     s = W.sum(axis=0)
-    out = total * (W / np.where(s > 0.0, s, 1.0))
+    return W / np.where(s > 0.0, s, 1.0)
+
+
+def settle(out, total) -> np.ndarray:
+    """Put the rounding residual of each cell total into the cell's largest channel."""
     big = out.argmax(axis=0)[None]
-    fix = np.where(s > 0.0, total - out.sum(axis=0), 0.0)[None]
+    fix = (total - out.sum(axis=0))[None]
     np.put_along_axis(out, big, np.take_along_axis(out, big, 0) + fix, 0)
     return out
 
 
-def swap(host, donor) -> np.ndarray:
-    """Host density, donor proportions. The host's own bits stay where the donor is empty, where
-    the host is empty, and where the two cells are already equal."""
-    total = host.sum(axis=0)
-    keep = (donor.sum(axis=0) == 0.0) | (total == 0.0) | (host == donor).all(axis=0)
-    return np.where(keep, host, recompose(donor, total))
+def recompose(W, total) -> np.ndarray:
+    """`total` split over the channels in the proportions of W, 0 where W is empty."""
+    return settle(total * shares(W), np.where(W.sum(axis=0) > 0.0, total, 0.0))
+
+
+def exchange(host, donor) -> np.ndarray:
+    """Trade only the mass both bodies have in a cell, each part in its owner's proportions; the
+    host's excess keeps the host's. The host's own bits stay where either cell is empty and where
+    the two are equal. exchange(b, a) is the other body of the same trade."""
+    h, d = host.sum(axis=0), donor.sum(axis=0)
+    q = np.minimum(h, d)
+    keep = (h == 0.0) | (d == 0.0) | (host == donor).all(axis=0)
+    return np.where(keep, host, settle((h - q) * shares(host) + q * shares(donor), h))
+
+
+def check_pair(bodies: dict) -> dict:
+    """The two unperturbed exchanges of a world only trade: every cell and channel keeps its sum
+    over the pair. Returns the absolute residuals and the channel budgets around the trade."""
+    old = [bodies[h] for h in HOSTS]
+    new = [exchange(old[0], old[1]), exchange(old[1], old[0])]
+    require(all(np.isfinite(x).all() and x.min() >= 0.0 for x in new), "pair: a bad channel")
+    want, have = old[0] + old[1], new[0] + new[1]
+    site = np.abs(have - want)
+    require((site <= SITE_TOL * np.maximum(1.0, np.abs(want))).all(), "pair: a cell is not traded")
+    before, after = ([x.sum(axis=(1, 2)) for x in xs] for xs in (old, new))
+    total, got = before[0] + before[1], after[0] + after[1]
+    require((np.abs(got - total) <= SITE_TOL * np.maximum(1.0, np.abs(total))).all(),
+            "pair: the channel budgets changed")
+    return {"max_site_residual": float(site.max()),
+            "channel_residual": np.abs(got - total).tolist(),
+            **{h: {"budget_before": before[i].tolist(), "budget_after": after[i].tolist(),
+                   "reassigned_fraction": 0.5 * float(np.abs(new[i] - old[i]).sum() / old[i].sum())}
+               for i, h in enumerate(HOSTS)}}
 
 
 def transplant(mix: str, host, donor, seed: int, side: str) -> np.ndarray:
     if mix == "self":
         return host.copy()
     if mix == "swap":
-        return swap(host, donor)
+        return exchange(host, donor)
     total = host.sum(axis=0)
     if mix == "flat":
-        budget = swap(host, donor).sum(axis=(1, 2))
+        budget = exchange(host, donor).sum(axis=(1, 2))
         return recompose(np.broadcast_to(budget[:, None, None], host.shape), total)
     require(mix in ("tiny_self", "tiny_swap"), f"unknown mix {mix}")
     z = np.random.default_rng(1000 * seed + HOSTS.index(side)).standard_normal(host.shape)
-    base = host if mix == "tiny_self" else swap(host, donor)
+    base = host if mix == "tiny_self" else exchange(host, donor)
     return recompose(base * (1.0 + TINY * z), total)
 
 
@@ -151,22 +181,23 @@ def check_transplant(mix: str, A, host, donor) -> dict:
     require(abs(mass - body) <= SITE_TOL * max(1.0, abs(body)), f"{mix}: the body mass changed")
     if mix == "self":
         require(A.tobytes() == host.tobytes(), "self: the host changed")
-    base = host if mix in ("self", "tiny_self") else swap(host, donor)
+    base = host if mix in ("self", "tiny_self") else exchange(host, donor)
     want, have = base.sum(axis=(1, 2)), A.sum(axis=(1, 2))
     if mix == "flat":
         require((np.abs(have - want) <= SITE_TOL * np.maximum(1.0, np.abs(want))).all(),
                 "flat: the channel budgets changed")
     given = donor.sum(axis=0)
-    empty, dust = (given == 0.0) & (total > 0.0), (given > 0.0) & (given < DUST)
-    # channels that the source mix holds but whose amount here is below the smallest float64
-    source = host if mix in ("self", "tiny_self") else np.where(empty, host, donor)
-    lost = (source > 0.0) & (total > 0.0) & (A == 0.0) if mix != "flat" else np.zeros(1, bool)
+    empty = (given == 0.0) & (total > 0.0)
+    # channels that the exact mixture holds but whose amount here is below the smallest float64
+    holds = host > 0.0
+    if mix in ("swap", "tiny_swap"):
+        holds = (holds & (total > given)) | ((donor > 0.0) & (total > 0.0))
+    lost = holds & (A == 0.0) if mix != "flat" else np.zeros(1, bool)
     return {"max_site_residual": float(site.max()), "cells_with_residual": int((site > 0).sum()),
             "mass_residual": mass - body, "budget_residual": (have - want).tolist(),
             "budget": have.tolist(), "empty_donor_cells": int(empty.sum()),
-            "empty_donor_mass": float(total[empty].sum()), "dust_donor_cells": int(dust.sum()),
-            "dust_donor_mass": float(total[dust].sum()), "lost_channel_cells": int(lost.sum()),
-            "moved_fraction": 0.5 * float(np.abs(A - host).sum()) / body}
+            "empty_donor_mass": float(total[empty].sum()), "lost_channel_cells": int(lost.sum()),
+            "reassigned_fraction": 0.5 * float(np.abs(A - host).sum()) / body}
 
 
 # ------------------------------- inputs -------------------------------
@@ -350,6 +381,7 @@ def run(a, root: Path = ROOT) -> bool:
     for key, want in VERSIONS.items():
         require(machine[key] == want, f"{key} {machine[key]} is not the pinned {want}")
     x = load_inputs(a.seed, a.practice, old, files, root)
+    pair = check_pair({h: x.hosts[h][0] for h in HOSTS})
     ready = {}
     for host, mix, probe in arms:                    # every edit is checked before any update
         A, donor = x.hosts[host][0], x.hosts[HOSTS[1 - HOSTS.index(host)]][0]
@@ -377,7 +409,8 @@ def run(a, root: Path = ROOT) -> bool:
                 "lane": a.lane, "npz_sha256": sha(data), "host_sha256": x.npz_sha[host],
                 "donor_sha256": x.npz_sha[HOSTS[1 - HOSTS.index(host)]],
                 "start_sha256": x.start_sha, "state_sha256": digest(*state),
-                "map_sha256": x.map_sha, "transplant": edit, **facts, **machine,
+                "map_sha256": x.map_sha, "exchange_rule": EXCHANGE_RULE, "transplant": edit,
+                "pair_exchange": pair, **facts, **machine,
                 "source_sha256": {**{n: files[n] for n in SOURCES}, "study/turn/run.py": own},
                 "seconds": time.perf_counter() - begin}
         text = json.dumps(meta, indent=1, sort_keys=True, allow_nan=False) + "\n"

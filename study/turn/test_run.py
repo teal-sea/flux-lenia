@@ -3,7 +3,8 @@ JAX is never imported and no world is advanced.
 
     python -B study/turn/test_run.py
 
-Practice inputs are read from the repository, or from the tree named by TURN_PRACTICE_ROOT.
+Inputs are read from the repository, or from the trees named by TURN_PRACTICE_ROOT (seed 99) and
+TURN_ARCHIVE_ROOT (seeds 101..110). Seeds without inputs are skipped.
 """
 from __future__ import annotations
 
@@ -27,8 +28,9 @@ R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)
 OLD = R.load_old()
 PRACTICE = Path(os.environ.get("TURN_PRACTICE_ROOT", R.ROOT))
-HAVE = {99: (PRACTICE / "study/theseus/results/runs/99/cw.npz").is_file(),
-        106: (R.ROOT / "study/theseus/results/runs/106/cw.npz").is_file()}
+ARCHIVE = Path(os.environ.get("TURN_ARCHIVE_ROOT", R.ROOT))
+HAVE = {s: ((PRACTICE if s == 99 else ARCHIVE) / f"study/theseus/results/runs/{s}/cw.npz").is_file()
+        for s in (99,) + R.SEEDS}
 SHAPE = (3, 128, 128)
 
 
@@ -40,6 +42,13 @@ def pair(seed=0):
     A[0, 70:80] *= 1e-200
     B[1:, 90:100] = 0.0
     return A, B
+
+
+def copy_proportions(host, donor):
+    """The discarded rule, for comparison only: all host mass takes the donor's proportions."""
+    total = host.sum(axis=0)
+    keep = (donor.sum(axis=0) == 0.0) | (total == 0.0) | (host == donor).all(axis=0)
+    return np.where(keep, host, R.recompose(donor, total))
 
 
 def drift_block(calls):
@@ -106,7 +115,7 @@ class Transplant(unittest.TestCase):
         B[:, 0, 2] = (1, 1, 1)
         A[:, 0, 4], B[:, 0, 4] = (1, 1, 2), (0, 7, 0)
         out, facts = self.check("swap", A, B)
-        np.testing.assert_array_equal(out[:, 0, 0], (6, 0, 2))
+        np.testing.assert_array_equal(out[:, 0, 0], (3.5, 1, 3.5))
         self.assertEqual(out[:, 0, 1].tobytes(), A[:, 0, 1].tobytes())
         self.assertFalse(out[:, 0, 2:4].any())
         np.testing.assert_array_equal(out[:, 0, 4], (0, 4, 0))
@@ -121,33 +130,63 @@ class Transplant(unittest.TestCase):
     def test_self_is_exact(self):
         A, B = pair()
         self.assertEqual(self.check("self", A, B)[0].tobytes(), A.tobytes())
-        self.assertEqual(R.swap(A, A).tobytes(), A.tobytes())
-        np.testing.assert_allclose(R.swap(A, A * 2.0), A, rtol=1e-15)
+        self.assertEqual(R.exchange(A, A).tobytes(), A.tobytes())
+        np.testing.assert_allclose(R.exchange(A, A * 2.0), A, rtol=1e-15)
 
     def test_swap_proportions(self):
+        """Donor proportions where the host is thinner; elsewhere its excess keeps its own."""
         A, B = pair()
         for host, donor in ((A, B), (B, A)):
             out, facts = self.check("swap", host, donor)
-            m = (host.sum(axis=0) > 0) & (donor.sum(axis=0) > 0)
-            np.testing.assert_allclose((out / out.sum(axis=0).clip(1e-300))[:, m],
-                                       (donor / donor.sum(axis=0).clip(1e-300))[:, m], rtol=1e-12)
+            h, d = host.sum(axis=0), donor.sum(axis=0)
+            m, thin = (h > 0) & (d > 0), (h > 0) & (h <= d)
+            self.assertTrue(thin.any() and (m & ~thin).any())
+            np.testing.assert_allclose((out / h.clip(1e-300))[:, thin],
+                                       (donor / d.clip(1e-300))[:, thin], rtol=1e-12)
+            thick = m & ~thin
+            np.testing.assert_allclose(out[:, thick], (host * (1 - d / h.clip(1e-300)) + donor)[:, thick],
+                                       rtol=1e-12)
             self.assertEqual(facts["lost_channel_cells"], 0)
             self.assertEqual(out[:, ~m].tobytes(), host[:, ~m].tobytes())
+
+    def test_pair_only_trades(self):
+        A, B = pair()
+        facts = R.check_pair({"cw": A, "ccw": B})
+        self.assertLess(facts["max_site_residual"], 1e-15)
+        X, Y = R.exchange(A, B), R.exchange(B, A)
+        for out, host in ((X, A), (Y, B)):
+            self.assertTrue((out <= (A + B) * (1 + 1e-15)).all())
+        real = R.exchange
+        for wrong in (copy_proportions, lambda a, b: real(a, b) * (1 + 1e-9)):
+            with mock.patch.object(R, "exchange", wrong), self.assertRaises(R.RunError):
+                R.check_pair({"cw": A, "ccw": B})
+
+    def test_trace_donor_is_not_amplified(self):
+        """A donor cell of 1e-20, all in the third channel, against a full cell without it."""
+        A, B = np.zeros((3, 1, 1)), np.zeros((3, 1, 1))
+        A[:, 0, 0], B[2, 0, 0] = (0.25, 0.75, 0.0), 1e-20
+        self.assertEqual(copy_proportions(A, B)[2, 0, 0], 1.0)
+        out, _ = self.check("swap", A, B)
+        np.testing.assert_array_equal(out[:, 0, 0], (0.25, 0.75, 1e-20))
+        back, _ = self.check("swap", B, A)
+        np.testing.assert_allclose(back[:, 0, 0], (0.25e-20, 0.75e-20, 0), rtol=1e-15)
+        for mix in ("flat", "tiny_swap"):
+            self.assertLess(self.check(mix, A, B)[0][2, 0, 0], 1.1e-20)
 
     def test_flat_budget(self):
         A, B = pair()
         out, _ = self.check("flat", A, B)
-        np.testing.assert_allclose(out.sum(axis=(1, 2)), R.swap(A, B).sum(axis=(1, 2)), rtol=1e-13)
+        np.testing.assert_allclose(out.sum(axis=(1, 2)), R.exchange(A, B).sum(axis=(1, 2)), rtol=1e-13)
         m = A.sum(axis=0) > 0
         share = (out / out.sum(axis=0).clip(1e-300))[:, m]
         self.assertLess(np.ptp(share, axis=1).max(), 1e-14)
-        self.assertGreater(np.abs(out - R.swap(A, B)).max(), 0.1)
+        self.assertGreater(np.abs(out - R.exchange(A, B)).max(), 0.1)
 
     def test_tiny(self):
         A, B = pair()
         for side in R.HOSTS:
             z = np.random.default_rng(101000 + (side == "ccw")).standard_normal(SHAPE)
-            for mix, base in (("tiny_self", A), ("tiny_swap", R.swap(A, B))):
+            for mix, base in (("tiny_self", A), ("tiny_swap", R.exchange(A, B))):
                 out, _ = self.check(mix, A, B, side)
                 w = base * (1 + 1e-9 * z)
                 want = w * (A.sum(axis=0) / np.where(w.sum(axis=0) > 0, w.sum(axis=0), 1))
@@ -172,7 +211,7 @@ class Transplant(unittest.TestCase):
                 with self.assertRaises(R.RunError):
                     R.check_transplant(mix, bad, A, B)
         with self.assertRaises(R.RunError):
-            R.check_transplant("flat", R.swap(A, B)[[1, 0, 2]], A, B)
+            R.check_transplant("flat", R.exchange(A, B)[[1, 0, 2]], A, B)
 
 
 class Capture(unittest.TestCase):
@@ -244,26 +283,43 @@ class Archived(unittest.TestCase):
 
     def test_pairs(self):
         files = R.check_sources()
-        for seed, root in ((99, PRACTICE), (106, R.ROOT)):
+        for seed in HAVE:
             with self.subTest(seed=seed):
                 if not HAVE[seed]:
                     self.skipTest(f"no inputs for seed {seed}")
-                x = R.load_inputs(seed, seed == 99, OLD, files, root)
+                x = R.load_inputs(seed, seed == 99, OLD, files, PRACTICE if seed == 99 else ARCHIVE)
+                bodies = {h: x.hosts[h][0] for h in R.HOSTS}
+                pair = R.check_pair(bodies)
+                self.assertLess(pair["max_site_residual"], 1e-15)
+                row = {"seed": seed, "pair_site": pair["max_site_residual"],
+                       "pair_channel": pair["channel_residual"]}
+                third = [float(A[2].sum()) for A in bodies.values()]
                 for h, d in (R.HOSTS, R.HOSTS[::-1]):
-                    A, D = x.hosts[h][0], x.hosts[d][0]
+                    A, D = bodies[h], bodies[d]
+                    T, S = A.sum(axis=0), D.sum(axis=0)
+                    out, copy = R.exchange(A, D), copy_proportions(A, D)
+                    self.assertTrue((out <= (A + D) * (1 + 1e-15)).all())
+                    self.assertLessEqual(float(out[2].sum()), sum(third) * (1 + 1e-12))
+                    row[h] = {"third": [float(v[2].sum()) for v in (A, copy, out)],
+                              "reassigned": pair[h]["reassigned_fraction"]}
+                    if seed in (103, 106, 108):        # traces become a band only by copying
+                        self.assertGreater(float(copy[2].sum()), 5.0)
+                        self.assertLess(float(out[2].sum()), 0.003)
                     for mix in ("self", "swap", "flat", "tiny_self", "tiny_swap"):
-                        out = R.transplant(mix, A, D, seed, h)
-                        facts = R.check_transplant(mix, out, A, D)
+                        A0 = R.transplant(mix, A, D, seed, h)
+                        facts = R.check_transplant(mix, A0, A, D)
                         self.assertLess(facts["max_site_residual"], 1e-15)
+                        row[h][mix] = [facts["max_site_residual"], facts["lost_channel_cells"]]
                         if mix in ("swap", "tiny_swap"):     # only amounts no float64 can hold
-                            with np.errstate(divide="ignore", invalid="ignore"):
-                                size = np.log2(A.sum(axis=0)) + np.log2(D) - np.log2(D.sum(axis=0))
-                            gone = (out == 0) & (D > 0) & (A.sum(axis=0) > 0)
+                            hold = np.where(T > S, A, 0) + D
+                            gone = (A0 == 0) & (hold > 0)
                             self.assertEqual(facts["lost_channel_cells"], int(gone.sum()))
+                            with np.errstate(divide="ignore", invalid="ignore"):
+                                size = np.log2(np.minimum(T, S)) + np.log2(D) - np.log2(S)
                             self.assertTrue((size[gone] < -1073.9).all())
                         else:
                             self.assertEqual(facts["lost_channel_cells"], 0)
-                        print(json.dumps({"seed": seed, "host": h, "mix": mix, **facts}))
+                print(json.dumps(row))
 
     def tree(self, tmp, seed=99):
         """The practice tree again, by links, so that single files can be replaced."""
@@ -306,7 +362,7 @@ class Archived(unittest.TestCase):
 
         for target in ("106/cw.npz", "106/ccw.json", "106/start.npz", "106/start.meta.json", "SHA256SUMS"):
             with mock.patch.object(R, "read", altered), self.assertRaises(R.RunError):
-                R.load_inputs(106, False, OLD, files)
+                R.load_inputs(106, False, OLD, files, ARCHIVE)
         for target in ("manifest.json", "engine/nutrient.py", "loop_body_map/run_loop.py"):
             with mock.patch.object(R, "read", altered), self.assertRaises(R.RunError):
                 R.check_sources()
@@ -337,12 +393,16 @@ class Archived(unittest.TestCase):
                         A0 = z["A0"]
                         self.assertEqual(A0.sum(axis=0).tobytes(), z["body"][0].tobytes())
                     want = {"schema": 1, "seed": 99, "host": host, "mix": mix, "probe": probe,
-                            "practice": True, "interval": 10, "steps": 240, "finite": True,
+                            "practice": True, "exchange_rule": "shared-mass-v1",
+                            "interval": 10, "steps": 240, "finite": True,
                             "npz_sha256": R.sha(base.with_suffix(".npz").read_bytes()),
                             "host_sha256": x.npz_sha[host], "donor_sha256": x.npz_sha[donor],
                             "start_sha256": x.start_sha, "map_sha256": x.map_sha,
                             "state_sha256": OLD.SC.digest(A0, *x.hosts[host][1:])}
                     self.assertEqual({k: m[k] for k in want}, want)
+                    self.assertIs(m["valid"], True)
+                    self.assertEqual(m["pair_exchange"]["ccw"]["budget_before"],
+                                     x.hosts["ccw"][0].sum(axis=(1, 2)).tolist())
                     self.assertTrue(m["seconds"] > m["steady_seconds"] > 0)
                     self.assertNotIn(str(Path.home()), text)
                     self.assertNotIn(str(R.ROOT), text)
