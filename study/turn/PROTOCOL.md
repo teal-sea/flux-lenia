@@ -28,13 +28,37 @@ The size of the edit differs widely. Share of body mass reassigned at time zero,
 | World | Reassigned | World | Reassigned |
 |---|---:|---|---:|
 | 101 | 1.14% / 1.14% | 106 | 12.84% / 12.79% |
-| 102 | 1.08% / 1.09% | 107 | 0.066% / 0.066% |
-| 103 | 0.17% / 0.17% | 108 | 1.37% / 1.36% |
+| 102 | 1.08% / 1.08% | 107 | 0.066% / 0.066% |
+| 103 | 0.17% / 0.17% | 108 | 1.36% / 1.36% |
 | 104 | 0.006% / 0.006% | 109 | 0.015% / 0.015% |
 | 105 | 5.03% / 5.05% | 110 | 1.04% / 1.04% |
 
 A miss after a weak exchange is not evidence that mixture never matters. The score reports these
 fractions beside every result.
+
+## The arms and the clock
+
+Each world has 32 arms: these 16 on each body, `cw` and `ccw`.
+
+- `self` and `swap`, each with `fork`, `hold`, `ramp`, `cross`, `release` (10 arms)
+- `flat` with `fork` and `hold`; `tiny_self` and `tiny_swap` with `fork`; `self` with `plus` and
+  `minus` (6 arms)
+
+Every arm starts from the archived body and food at the end of the earlier hold (its update 80,000)
+and runs 12,000 new updates. Density is saved at update 0 and every 500 updates, 25 samples in all.
+
+| Probe | Sensor map |
+|---|---|
+| `fork` | average of the home map moved by (+12, +12) and (-12, -12), at every update |
+| `hold` | home map, not moved |
+| `ramp` | the same average at distance `k = min(12, 1 + (step - 1) // 500)`: 1 cell for updates 1 to 500, one more every 500, and 12 cells from update 5,501 |
+| `cross` | average of the home map moved by (-12, +12) and (+12, -12) |
+| `release` | live food, read at every update |
+| `plus`, `minus` | one copy only, moved by (+12, +12) or (-12, -12) |
+
+`tiny` multiplies each starting channel amount by `1 + 1e-9 * z`, then rescales each cell to its
+original total. `z` is `default_rng(1000 * seed + c).standard_normal(A.shape)`, with `c` = 0 for `cw`
+and 1 for `ccw`. The same `z` is used for `tiny_self` and `tiny_swap` on one body.
 
 ## Reading one picture
 
@@ -105,9 +129,11 @@ For each probe, late means of the beyond-hold response on both bodies and both m
   unedited);
 - **directional change with host**: average of `cw` minus `ccw`, unedited and edited;
 - **change toward donor** on each body, and that change as a fraction of the native difference. The
-  fraction is null when the native difference is below 0.20.
+  fraction is null when the absolute native difference is below 0.20.
 
-All are directional: positive is toward plus. The two averages add up to the native difference, but
+For the first three, positive means toward plus. **Change toward donor** is different: positive means
+toward the donor body's own unedited response, whichever side that is. If the native difference is
+exactly zero there is no donor direction, and the sign of that value means nothing. The two averages add up to the native difference, but
 that is arithmetic. They do not separate a pure mix effect from a body effect, because the exchange is
 partial and its size varies by cell and by world.
 
@@ -148,13 +174,15 @@ Limits were set on archived bodies and made-up pictures, with no new trajectory:
 |---|---:|---:|
 | 15 real world 106 bodies (three arms, five stops), each moved to both exits | 28 of 30 | 27 of 30 |
 | Ten original bodies moved exactly to both exits | 20 of 20 | 20 of 20 |
-| Torn: 50% at the exit, rest at home or the other exit | 0 of 640 | 0 of 640 |
-| Torn: 70% at the exit | 13 of 640 | 30 of 640 |
-| Torn: 85% at the exit | 536 of 640 | 510 of 640 |
-| Real bodies blended: 70% at the exit | 1 of 60 | 0 of 60 |
-| Real bodies blended: 85% at the exit | 5 of 60 | 3 of 60 |
+| Torn: 64 of 128 rows or columns at the exit, rest at home or the other exit | 0 of 640 | 0 of 640 |
+| Torn: 90 of 128 rows or columns (70%) at the exit | 13 of 640 | 30 of 640 |
+| Torn: 109 of 128 rows or columns (85%) at the exit | 536 of 640 | 510 of 640 |
+| Real bodies blended: weight 0.70 at the exit | 1 of 60 | 0 of 60 |
+| Real bodies blended: weight 0.85 at the exit | 5 of 60 | 3 of 60 |
 
-So an exit means most of the body, not every fragment.
+Torn shares count rows or columns, not body mass. An exit call means the picture passed the limits. It
+does not guarantee that any given share of the body moved, and a body with a sizeable piece left behind
+can still pass.
 
 The first draft used fixed tiles and a `whole` limit of 0.75. It passed all 15 real bodies at plus but
 only 11 of 15 at minus, because fixed tiles depend on where a body sits on the grid. A sliding window
@@ -168,10 +196,41 @@ All real examples come from one world and were moved by a grid roll, not steered
 
 **World 108 is the other fragile one.** After the hold its bodies matched home at only 0.62 (`cw`) and
 0.49 (`ccw`), the lowest of the ten on both routes. The exit limit on match is 0.40. Its arrays were not
-available when the limits were set, so the rule is untested on it. It is also the world where the
+available when the limits were set. The static check below tests it afterwards. It is also the world where the
 choice of exchange matters most: full copying would have reassigned 34% / 27%, against 1.4% now.
 So neither world is a neutral test: the exit limits were set on 106's own archived bodies, and 108's
 trace channel helped decide the exchange rule.
+
+## A known blind spot, and a secondary reading
+
+This check was added after the limits were set and before any arm was run. It changes no limit and no
+primary rule. `verification/translation.py` took the 20 archived final bodies, moved each one exactly to
+both exits on both axes, and read the result against two references: the original home body, as in the
+score, and that same body's own archived final picture.
+
+| Static picture | Home reference | Own final body |
+|---|---:|---:|
+| Moved exactly, main axis: recognized | 33 of 40 | 40 of 40 |
+| Moved exactly, cross axis: recognized | 31 of 40 | 40 of 40 |
+| Moved exactly: called the wrong exit | 0 of 80 | 0 of 80 |
+| 50:50 blend with the other exit: called an exit | 0 of 80 | 0 of 80 |
+| 50:50 blend with the unmoved body: called an exit | 0 of 80 | 0 of 80 |
+| Left 64 columns moved, right 64 not: called an exit | 0 of 80 | 0 of 80 |
+| Not moved: called an exit | 0 of 40 | 0 of 40 |
+
+On the main axis the home reference recognizes all four exact moves (two bodies, two exits) only in
+worlds 101, 102, 107, 109 and 110. In **103, 104, 105, 106 and 108** at least one perfect move would be
+missed. If bodies there move without re-forming, the healthy-probe test can fail and the world will read
+`unreadable`. That includes 105 and 106, the two named in the prediction. An `unreadable` there may
+be a limit of the ruler, not of the creature.
+
+The own-body result is close to guaranteed: it compares a body with an exact copy of itself. It shows
+that the limits can recognize a rigid move. It says nothing about bodies that change shape as they go.
+
+After the runs, `translation.py read` reports both readings side by side for the main fork and its
+controls. The reference is always the archived final body of the same host, whatever mix it carries.
+This reading is **secondary**. It has no candidate rule, and it cannot change a miss, repair an unhealthy
+probe or restore a failed primary. A disagreement is a reason to design a new test, not a result.
 
 ## Not established here
 
@@ -182,8 +241,8 @@ trace channel helped decide the exchange rule.
   every channel total is conserved, and it recomputes the exchange from the two recorded self arms.
   For a trace channel that bound is absolute, so a relative error there would pass. The channel
   totals before and after are printed for that reason.
-- It does not compare the self arms with the archived arrays, rebuild the noise, or replay the engine.
-  A separate check must do that.
+- The score does not compare the self arms with the archived arrays, rebuild the noise, or replay the
+  engine. `translation.py read` does the first. A separate check must do the rest.
 - A candidate would still need fresh starts, both copies given the same final approach, and an
   attempt to rewrite the preference. None of that is in this screen.
 - Nothing here would show learning, intent, or a memory of the whole journey.
