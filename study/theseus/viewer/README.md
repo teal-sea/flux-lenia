@@ -1,6 +1,6 @@
 # Evidence viewer for the material itinerary study
 
-One page that works offline. At each stop it shows two counts of the same dyed patch: how much is in the ring **here now**, and how much was in the ring at **every stop so far**. Download `index.html` and open it in a current browser.
+One page that works offline. At each stop it shows two counts of the same dyed patch: how much is in the ring **here now**, and how much was in the ring at **every stop so far**. On GitHub, open [`index.html`](index.html), use **Download raw file** and open the saved file in a current browser.
 
 Three pictures sit side by side: the driven run, the same run with the ring taking the corners in the wrong order, and the copy whose map never moved. The page opens on world 102, clockwise, at stop 4, the planned comparison.
 
@@ -23,7 +23,7 @@ Printed shares are never rounded to zero. The ruler is shaded below a fraction o
 
 From the repository root, with Python 3.14 and NumPy 2.5.5, after `results/runs` and `results/score.json` exist:
 
-    python -B study/theseus/viewer/build.py --out study/theseus/viewer/index.html
+    python -B study/theseus/viewer/build.py --out "$(mktemp -d)/index.html"
 
 Rehearsal on outside world 99, labelled as such on the page:
 

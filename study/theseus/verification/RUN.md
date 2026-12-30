@@ -27,6 +27,10 @@ The readers recount all 20 directional rows from the same captures. Comparing th
 
 The [independent reader](../independent/README.md) also reconstructed 150 individual updates, five per run, including the first update after each of the first four inspections. It checked the effect of deliberately sticking the map and skipping a filter at the first turn of each moving run. It did not re-execute the long stretches between inspections. The [Lean check](../lean/verification.json) applies to [the exact counting rule](../lean/README.md), not these floating-point states.
 
+## Related work
+
+[Plantec and colleagues](https://arxiv.org/abs/2212.07906) describe mass transport and localized parameters in Flow-Lenia. [Akhtyrchenko and colleagues](https://arxiv.org/html/2606.17091v2) use passive tracers in Flow-Lenia to study paths. Their tracer setup disables food and baseline decay. The dye here follows the gross exchange between body and food, and a separate counter tests passage at a sequence of inspections. Neither paper is a validation of these runs.
+
 ## File identity
 
 SHA-256, with paths relative to `study/theseus`:
