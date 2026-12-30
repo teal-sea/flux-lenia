@@ -5,8 +5,10 @@
 
 Reads the saved captures and the finished score, and writes one HTML file with no external
 requests. The share in the ring at each stop and the share at every stop so far are recounted from the
-saved float64 states, and the build stops at the first disagreement. Room, pooled shares and shape
-results are read from the score. --out must be a new file. Without --practice it accepts only the ten study worlds. Needs NumPy.
+saved float64 states, and the build stops at the first disagreement. The ring pictures carry those
+float64 values. Whole dish totals of dye in body and food are sums of the saved float32 frames. Room,
+pooled shares and shape results are read from the score. --out must be a new file. Without --practice
+it accepts only the ten study worlds. Needs NumPy.
 """
 from __future__ import annotations
 
@@ -60,7 +62,9 @@ def disk(center, offset) -> np.ndarray:
 
 
 def pack(raw: bytes) -> str:
-    return base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
+    text = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
+    need(zlib.decompress(base64.b64decode(text)) == raw, "a packed picture does not unpack to the same bytes")
+    return text
 
 
 # ------------------------------- one world -------------------------------
@@ -98,6 +102,8 @@ def load_arm(folder: Path, seed: int, arm: str, world: dict, interval: int, prac
                 "mark_food": gate_DF[:, 0]}[key]
         need(np.abs(x[8::8] - full).max() <= 1e-6 * max(1.0, full.max()),
              f"{where}: {key} film disagrees with the full states")
+        need(np.abs(x[8::8].sum((1, 2), dtype=np.float64) - full.sum((1, 2))).max() <= 1e-6 * P0,
+             f"{where}: {key} film total disagrees with the full states")
     start = disk(center, (0, 0))
     need(np.array_equal(films["mark_body"][0], np.where(start, films["body"][0], 0))
          and films["mark_food"][0].max() == 0, f"{where}: the dye does not start as the round patch")
@@ -123,10 +129,11 @@ def load_arm(folder: Path, seed: int, arm: str, world: dict, interval: int, prac
             rolled = np.roll(m, (HOME_AT[0] - center[0], HOME_AT[1] - center[1]), (0, 1))
             for field in (0, p):
                 view = np.roll(gate_DA[k, field].sum(0), (HOME_AT[0] - center[0], HOME_AT[1] - center[1]), (0, 1))
-                discs[order, k, field == p] = view[rolled].astype("<f4")
+                discs[order, k, field == p] = view[rolled].astype("<f8")
     for k in range(5):
         close(float(tv[32 * (k + 1)]), world["arms"][arm]["tv"][k], f"{where}: tv at stop {k + 1}")
     shift = (HOME_AT[0] - center[0], HOME_AT[1] - center[1])
+    # "share" is the whole dish total, summed from the float32 frames. Ring shares never use it.
     return {"discs": discs, "offsets": offsets[::4].tolist(),
             "films": {k: np.roll(np.maximum(v, 0), shift, (1, 2)) for k, v in films.items()},
             "share": [[float(films[k][f].sum(dtype=np.float64)) / P0 for k in ("mark_body", "mark_food")]
@@ -211,7 +218,7 @@ def build(runs: Path, score_path: Path, practice: bool) -> str:
                  f"world {w['seed']}: copies start differently")
 
     # One scale per kind of picture for the whole file. Each top is at or above the largest
-    # recorded value. Low values can round to black; shares never come from these pictures.
+    # recorded value. Low values can round to black; ring shares never come from these pictures.
     up = lambda v: math.ceil(v * 20) / 20
     top = {k: float(max(a["films"][k].max() for arms in loaded for a in arms.values())) for k in FILMS}
     top = {"body": up(top["body"]), "mark_body": up(top["mark_body"]),
@@ -229,6 +236,7 @@ def build(runs: Path, score_path: Path, practice: bool) -> str:
                                     linear_codes(arms[a]["films"]["mark_food"], top["mark_food"])]) for a in ARMS])
         discs = b"".join(arms[a]["discs"][o, k, kept].tobytes() for a in ARMS for o in DIRECTIONS
                          for k in range(5) for kept in (False, True))
+        need(len(discs) == 3 * 2 * 5 * 2 * int(disk((64, 64), (0, 0)).sum()) * 8, "ring pictures have the wrong size")
         blobs.append([pack(predicted(codes)), pack(discs)])
     shown = [v for w in worlds for d in w["dirs"].values() for pair in d["rows"].values() for vs in pair for v in vs]
     ruler_floor = min(-4, math.floor(math.log10(min(v for v in shown if v > 0))))
@@ -363,8 +371,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 section{margin-top:38px}
 section>h2{font-size:28px;line-height:1.15;letter-spacing:-.012em} section>.lead{color:var(--soft);max-width:86ch;margin-top:6px;text-wrap:pretty}
 .true{margin-top:18px}
-.truebar{position:relative;height:16px;background:#211e1a;overflow:hidden}
-.truebar i{position:absolute;left:0;top:0;height:8px;background:var(--now)} .truebar u{position:absolute;left:0;top:8px;height:8px;background:var(--all)}
+.truebar{display:block;width:100%;height:16px;background:#211e1a;overflow:hidden}
+.truebar rect:first-child{fill:var(--now)} .truebar rect:last-child{fill:var(--all)}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--quiet);margin-bottom:5px}
 .true p{font-size:14px;color:var(--soft);margin-top:7px}
 .rows{display:grid;grid-template-columns:218px minmax(0,1fr) 176px 176px;gap:0 20px;margin-top:22px;align-items:center}
@@ -463,7 +471,7 @@ footer h2{font:600 14px/1.4 var(--sans);color:var(--ink);margin-bottom:4px} foot
 <section aria-labelledby="rh">
   <h2 id="rh"></h2>
   <div class="true"><div class="ends"><span>Actual size</span><span>the whole marked patch</span></div>
-    <div class="truebar" id="truebar" role="img"><i></i><u></u></div><p id="truenote"></p></div>
+    <svg class="truebar" id="truebar" role="img" viewBox="0 0 1 2" preserveAspectRatio="none"><rect width="0" height="1"/><rect y="1" width="0" height="1"/></svg><p id="truenote"></p></div>
   <div class="rows" id="rows"></div>
   <p class="shade" id="shade"></p>
   <p class="verdict" id="verdict"></p>
@@ -537,12 +545,16 @@ async function inflate(b64){
   const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
   return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
 }
+/* bytes of the film codes, and count of little endian float64 ring cells, in one world */
+const FRAMES=3*3*41*N*N, DISCS=3*2*5*2*RING.length;
 const cache=new Map();
 function load(w){
   if(!cache.has(w)){
     cache.set(w,Promise.all(BLOBS[w].map(inflate)).then(([f,d])=>{
+      if(f.length!==FRAMES||d.byteLength!==DISCS*8)throw new Error("saved pictures have the wrong size");
+      const view=new DataView(d.buffer,d.byteOffset,d.byteLength);
       for(let r=0;r<f.length;r+=N)for(let x=1;x<N;x++)f[r+x]=(f[r+x]+f[r+x-1])&255;
-      return {frames:f,discs:new Float32Array(d.buffer)};
+      return {frames:f,discs:Float64Array.from({length:DISCS},(_,i)=>view.getFloat64(i*8,true))};
     }));
     if(cache.size>3)cache.delete(cache.keys().next().value);
   }
@@ -610,7 +622,7 @@ $("cols").innerHTML=COLS.map(c=>`<figure class="col" data-c="${c}"><h2></h2><p c
   <div class="cups"><div class="cup" data-m="now"><canvas role="img"></canvas><div class="k now">here now</div><div class="v num"></div></div><div class="cup" data-m="all"><canvas role="img"></canvas><div class="k all">every stop so far</div><div class="v num"></div></div></div></div><p class="foot"></p></figure>`).join("");
 $("stops").innerHTML=STOP.map((s,k)=>`<button class="stop" type="button" data-k="${k}" style="left:${s*2.5}%"><b>${k===4?"<i>After </i><span>hold</span>":SL[k]}</b><span class="num">${whole(step(s))}</span></button>`).join("");
 const COL=Object.fromEntries([...document.querySelectorAll(".col")].map(e=>[e.dataset.c,e]));
-$("aboutpics").textContent=`A 128 by 128 grid, saved every ${whole(step(1))} updates. Playback shows those 41 saved pictures and nothing in between. The thin line is the edge of the body, at density 0.2. The small discs magnify the ring, one square per grid cell. Pictures are rounded for display, and very faint amounts can turn black, so black does not mean zero. The printed shares come from the full 64 bit states, not from the pictures.`;
+$("aboutpics").textContent=`A 128 by 128 grid, saved every ${whole(step(1))} updates. Playback shows those 41 saved pictures and nothing in between. The thin line is the edge of the body, at density 0.2. The small discs magnify the ring, one square per grid cell. Colors are rounded for display, and very faint amounts can turn black, so black does not mean zero. Shares in the ring come from the full 64 bit states, and the ring pictures use those same values. The whole dish figures for dye in body and in food are different: they are added up from the 41 saved pictures, which hold 32 bit numbers.`;
 $("tiny").innerHTML=rich(`Very small shares are printed as computed. They come from smooth amounts being split again and again, not from pieces anyone could count. The study accepts its totals if they agree within a fraction of 10${sup(-8)}, which is 10${sup(-6)} percent. That is a threshold for its checks. It is not an error bar or a detection limit, and it does not show that a smaller share is the same as zero.`+(RF<-8?" The ruler is shaded below it.":""));
 put($("shade"),RF<-8?`<i></i>Shaded: shares below 10${sup(-8)}, or 10${sup(-6)} percent, the threshold of the study's checks. This is not an error bar or a detection limit. A share here is not shown to be zero.`:"");
 $("key").innerHTML=[["now","here now"],["all","every stop so far"],["wrong","wrong order, every stop"],["still","map never moved, every stop"],["rest","rest of the dish, every stop"]].map(([k,t])=>`<span><svg viewBox="-7 -7 14 14" aria-hidden="true">${mark(k,0,0)}</svg>${t}</span>`).join("");
@@ -639,7 +651,7 @@ function paintField(c){
   const body=frame(arm,0,S.at),only=S.mode==="all"&&k>=0,L=S.view==="mark"?LUT["mark"+S.scale]:LUT[S.view],f=S.view==="body"?body:frame(arm,S.view==="food"?2:1,S.at);
   if(only)px32.fill(LUT.marklin[0]);else for(let i=0;i<N*N;i++)px32[i]=L[f[i]];
   if(only||(k>=0&&S.view==="mark")){
-    /* inside the ring, the state saved just before the filter, as float32 for display, replaces the film */
+    /* inside the ring, the state saved just before the filter, as float64, replaces the film */
     const r=DATA.ring[order][k],v=disc(arm,order,k,only),o=(DATA.home[0]+r[0])*N+DATA.home[1]+r[1];
     RING.forEach(([y,x],i)=>{px32[o+y*N+x]=pack(shade(only?"all":"mark",level(v[i],S.scale)));});
   }
@@ -708,10 +720,11 @@ let shownKey="";
 function counts(k){
   const kk=k>=0?k:3,d=D(),key=[S.w,S.dir,k,innerWidth].join();if(key===shownKey)return;shownKey=key;
   $("rh").textContent=k<0?"No count at this moment. Shown below: stop 4.":`${SL[k]}: how big are the two counts?`;
-  const bar=$("truebar"),tw=bar.clientWidth,[a,b]=d.rows.own.map(v=>v[kk]);
-  bar.children[0].style.width=a*100+"%";bar.children[1].style.width=b*100+"%";
+  const bar=$("truebar"),tw=bar.getBoundingClientRect().width,[a,b]=d.rows.own.map(v=>v[kk]);
+  /* The bar is one unit wide, so each width is the share itself. Exponent form, because browsers drop digits from long decimals. */
+  [a,b].forEach((v,i)=>bar.children[i].setAttribute("width",v.toExponential()));
   bar.setAttribute("aria-label",`At actual size, here now fills ${pct(a)} of the bar and every stop so far fills ${pct(b)}.`);
-  const wide=v=>v===0?"empty":v*tw>=1.5?`${Math.round(v*tw)} pixels wide`:v*tw>=1?"about one pixel wide":`${mag(v*tw)} of one pixel wide, too thin to see`;
+  const wide=v=>v===0?"empty":v*tw>=1.5?`${Math.round(v*tw)} pixels wide`:v*tw>=1?"about one pixel wide":`${mag(v*tw)} of one pixel wide${v*tw<.01?", too thin to see":""}`;
   put($("truenote"),`On this bar, <span class="now">here now</span> is ${wide(a)}. <span class="all">Every stop so far</span> is ${wide(b)}. The ruler below counts in powers of ten, so even these show.`.replace(a*tw>=1&&b*tw>=1?", so even these show":/$^/,""));
   put($("rows"),rowsHTML(kk));put($("rows"),rowsHTML(kk));  /* the second pass knows the plot width */
   put($("verdict"),verdict(kk));
