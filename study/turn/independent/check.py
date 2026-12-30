@@ -1,6 +1,6 @@
 """Independent check of the channel transplant inputs and captured first steps. NumPy only.
 
-Written from the study contract. Imports no runner or scorer. The one-step replay is the earlier
+Written from the study contract and the pre-run exchange decision (shared-mass-v1). Imports no runner or scorer. The one-step replay is the earlier
 published pure NumPy implementation, study/loop_body_map/independent/replay.py.
 
     python -B study/turn/independent/check.py static --root ROOT --seeds 101-110 --out NEW.json
@@ -28,6 +28,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 SUMS_SHA256 = "c2925419028cb71b0425d7974eddaae4b8a4a48cc2f4c57687b028c642d3f094"
 HOSTS = ("cw", "ccw")
+EXCHANGE_RULE = "shared-mass-v1"
+PAIR_TOL = 1e-12
 PROBES = ("fork", "hold", "ramp", "cross", "release")
 ARMS = tuple((h, m, p) for h in HOSTS for m, p in
              [(m, p) for m in ("self", "swap") for p in PROBES]
@@ -75,12 +77,28 @@ def body_map(A0):
 
 
 # ------------------------------- variants -------------------------------
+def exchange_sites(host, donor):
+    """Sites that trade: both occupied and the two channel vectors not already identical."""
+    return (host.sum(axis=0) > 0) & (donor.sum(axis=0) > 0) & (host != donor).any(axis=0)
+
+
+def shared_exchange(host, donor):
+    """Trade q = min(h, d) in each body's local proportions and keep the host's excess.
+
+    Every term is nonnegative. Where q is the whole donor the traded part is the donor vector itself.
+    """
+    h, d = host.sum(axis=0), donor.sum(axis=0)
+    q = np.minimum(h, d)
+    mine = host / np.where(h > 0, h, 1.0)
+    theirs = donor / np.where(d > 0, d, 1.0)
+    taken = np.where(q == d, donor, q * theirs)
+    return np.where(exchange_sites(host, donor), (h - q) * mine + taken, host)
+
+
 def variants(host, donor, seed, host_name):
     """The five starting bodies of one host."""
     rho = host.sum(axis=0)
-    rho_d = donor.sum(axis=0)
-    use = (rho > 0) & (rho_d > 0)
-    swap = np.where(use, rho * (donor / np.where(rho_d > 0, rho_d, 1.0)), host)
+    swap = shared_exchange(host, donor)
     share = swap.sum(axis=(1, 2)) / swap.sum()
     flat = np.where(rho > 0, rho * share[:, None, None], host)
     z = np.random.default_rng(1000 * seed + HOSTS.index(host_name)).standard_normal(host.shape)
@@ -101,9 +119,10 @@ def lost_support(x, host, donor, seed, name, mix):
     base = variants(host, donor, seed, name)
     rho, rho_d = host.sum(axis=0), donor.sum(axis=0)
     swapped = mix in ("swap", "tiny_swap")
-    use = (rho > 0) & (rho_d > 0)
+    use = exchange_sites(host, donor)
     if swapped:
-        support = np.where(use, donor > 0, host > 0)
+        # support of the mathematical mixture: the donor's channels, plus the host's where it keeps an excess
+        support = np.where(use, (donor > 0) | ((rho > rho_d) & (host > 0)), host > 0)
     elif mix == "flat":
         share = base["swap"].sum(axis=(1, 2)) / base["swap"].sum()
         support = np.where(rho > 0, share[:, None, None] > 0, host > 0)
@@ -118,7 +137,9 @@ def lost_support(x, host, donor, seed, name, mix):
     for i in zip(*np.nonzero(support & (x == 0))):
         c, cell = i[0], i[1:]
         if swapped and use[cell]:
-            exact = Fraction(float(donor[i])) * Fraction(float(rho[cell])) / Fraction(float(rho_d[cell]))
+            h, d = Fraction(float(rho[cell])), Fraction(float(rho_d[cell]))
+            q = min(h, d)
+            exact = (h - q) * Fraction(float(host[i])) / h + q * Fraction(float(donor[i])) / d
         elif mix == "flat" and rho[cell] > 0:
             exact = Fraction(float(rho[cell])) * Fraction(float(share[c]))
         else:
@@ -149,6 +170,22 @@ def preservation(x, host):
 def budget_residual(flat, swap):
     a, b = flat.sum(axis=(1, 2)), swap.sum(axis=(1, 2))
     return float((np.abs(a - b) / np.maximum(1.0, np.abs(b))).max())
+
+
+def pair_conservation(a, b, new_a, new_b):
+    """The two exchanged bodies together must hold what the two originals held, site and channel."""
+    before, after = a + b, new_a + new_b
+    site = np.abs(after - before)
+    total_before, total_after = before.sum(axis=(1, 2)), after.sum(axis=(1, 2))
+    total = np.abs(total_after - total_before)
+    scaled_site = float((site / np.maximum(1.0, np.abs(before))).max())
+    scaled_total = float((total / np.maximum(1.0, np.abs(total_before))).max())
+    return {"site_absolute_residual": float(site.max()), "site_scaled_residual": scaled_site,
+            "channel_totals_before": total_before.tolist(), "channel_totals_after": total_after.tolist(),
+            "channel_total_absolute_residual": total.tolist(), "channel_total_scaled_residual": scaled_total,
+            "third_channel_total_before": float(total_before[2]),
+            "third_channel_total_after": float(total_after[2]),
+            "passes": bool(scaled_site <= PAIR_TOL and scaled_total <= PAIR_TOL)}
 
 
 def contrast(a, b):
@@ -263,22 +300,27 @@ def load_seed(root, seed):
 
 
 def static_audit(root, seeds):
-    out = {"schema": 1, "kind": "setup facts, no update was run", "seeds": {}}
+    out = {"schema": 1, "kind": "setup facts, no update was run",
+           "exchange_rule": EXCHANGE_RULE, "seeds": {}}
     for seed in seeds:
         s = load_seed(root, seed)
         cw, ccw = s["hosts"]["cw"], s["hosts"]["ccw"]
-        row = {"inputs": {"cw_sha256": cw["sha"], "ccw_sha256": ccw["sha"],
+        N = s["interval"]
+        swaps = [shared_exchange(cw["A"], ccw["A"]), shared_exchange(ccw["A"], cw["A"])]
+        row = {"pair": pair_conservation(cw["A"], ccw["A"], *swaps),
+               "inputs": {"cw_sha256": cw["sha"], "ccw_sha256": ccw["sha"],
                           "start_sha256": s["start_sha"], "map_sha256": digest(s["M"]),
                           "state_sha256": {h: {m: digest(x, s["hosts"][h]["G"], s["hosts"][h]["F"])
                                                for m, x in variants(s["hosts"][h]["A"],
                                                                     s["hosts"][other(h)]["A"], seed, h).items()}
                                            for h in HOSTS}},
-               "contrast_cw_vs_ccw": {"update_64000": contrast(cw["A64"], ccw["A64"]),
-                                      "update_80000": contrast(cw["A"], ccw["A"])},
+               "contrast_cw_vs_ccw": {f"update_{128 * N}": contrast(cw["A64"], ccw["A64"]),
+                                      f"update_{160 * N}": contrast(cw["A"], ccw["A"])},
                "hosts": {h: host_audit(s["hosts"][h]["A"], s["hosts"][other(h)]["A"], seed, h)
                          for h in HOSTS}}
         out["seeds"][str(seed)] = row
-    out["all_pass"] = all(h["passes"] for r in out["seeds"].values() for h in r["hosts"].values())
+    out["all_pass"] = all(r["pair"]["passes"] and all(h["passes"] for h in r["hosts"].values())
+                          for r in out["seeds"].values())
     return out
 
 
@@ -334,12 +376,13 @@ def check_arm(folder, source, arm, expected, step):
             "practice": source["practice"], "interval": N, "steps": BLOCKS * N,
             "npz_sha256": file_sha(npz), "host_sha256": h["sha"],
             "donor_sha256": source["hosts"][other(host)]["sha"], "start_sha256": source["start_sha"],
-            "map_sha256": digest(source["M"]), "cue_sha256": cue_digests(maps), "finite": True}
+            "map_sha256": digest(source["M"]), "cue_sha256": cue_digests(maps), "finite": True,
+            "exchange_rule": EXCHANGE_RULE, "valid": True}
     for key, value in want.items():
         require(meta.get(key) == value and type(meta.get(key)) is type(value), f"sidecar {key}")
     for key in ("seconds", "steady_seconds"):
         v = meta.get(key)
-        require(type(v) in (int, float) and v >= 0 and (type(v) is int or math.isfinite(v)), f"sidecar {key}")
+        require(type(v) in (int, float) and v > 0 and (type(v) is int or math.isfinite(v)), f"sidecar {key}")
     end = meta.get("end_sha256")
     require(isinstance(end, str) and len(end) == 64, "sidecar end_sha256")
 
@@ -411,7 +454,18 @@ def check_seed(runs, source, step):
                       if a[:2] == (host, mix) and arm_id(*a) in arms}
             if len(states) > 1:
                 failures.append(f"{host}_{mix}: the start differs between probes")
-    return {"valid": not failures, "arms_checked": len(arms), "failures": failures, "arms": arms}
+    pair = None
+    try:    # on the recorded starts themselves; all swap probes of a host share one state digest
+        new = []
+        for host in HOSTS:
+            with np.load(folder / f"{arm_id(host, 'swap', 'fork')}.npz", allow_pickle=False) as z:
+                new.append(z["A0"])
+        pair = pair_conservation(source["hosts"]["cw"]["A"], source["hosts"]["ccw"]["A"], *new)
+        if not pair["passes"]:
+            failures.append("pair: the recorded exchange does not conserve the two bodies")
+    except (OSError, KeyError, ValueError) as e:
+        failures.append(f"pair: {e}")
+    return {"valid": not failures, "arms_checked": len(arms), "failures": failures, "arms": arms, "pair": pair}
 
 
 def parse_seeds(text):
@@ -443,7 +497,7 @@ def main(argv):
             ok = result["all_pass"]
         else:
             step = replay_step()
-            result = {"schema": 1, "practice": a.practice, "seeds": {
+            result = {"schema": 1, "exchange_rule": EXCHANGE_RULE, "practice": a.practice, "seeds": {
                 str(s): check_seed(a.runs, load_seed(a.root, s), step) for s in seeds}}
             ok = result["all_valid"] = all(r["valid"] for r in result["seeds"].values())
         with open(a.out, "x") as f:
