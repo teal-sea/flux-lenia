@@ -82,7 +82,7 @@ Only **3 of 31** simulated species stayed intact on both dark starts. We gave 40
 
 ### Can a lamp push a body away?
 
-We lit matched copies of 12 starts from opposite sides, then switched the lamp off or moved it across, for 108 paired paths. **None of the four claims was established.** Only 5 of 12 unlit controls stayed healthy. When a fixed 40% of the mass could sense the lamp, that material's response still differed from the rest: at step 1,000, both its travel gap and its position gap beat a uniformly dimmed twin in the same 9 of 12 starts, but in only 2 of the 3 where every relevant path stayed healthy. This is a descriptive contrast, not steering. The earlier negative result for steering toward a lamp is unchanged.
+We lit matched copies of 12 starts from opposite sides, then switched the lamp off or moved it across. Each start had nine matched paths, including one kept in darkness, for 108 in all. **None of the four claims was established.** Only 5 of 12 unlit controls stayed healthy. When a fixed 40% of the mass could sense the lamp, that material's response still differed from the rest. We compared how differently the two groups responded when the lamp changed sides, in both travel and position. At step 1,000, both measures showed more separation than when everyone sensed a dimmer light in the same 9 of 12 starts, but in only 2 of the 3 where every relevant path stayed healthy. This is a descriptive contrast, not steering. The earlier negative result for steering toward a lamp is unchanged.
 
 <img src="study/light/results/retreat/full/figures/switch.gif" width="760" alt="Saved frames and travel charts for seed 3103 of Tendril, Nodulus and Bifida. The north lamp is on for 1,000 steps, then goes off in one column and moves south in the other. All three examples failed a dark-control body check.">
 
@@ -141,7 +141,7 @@ python3 -B -m chase.replay          # rescore the chase reversal games (Python 3
 
 For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations. The mirrored-lamp study has its own [offline replay commands](study/light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation).
 
-The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. These checks do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
+The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. The mirrored-lamp replay linked above also rebuilds its figures. The other checks described here do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
 
 Run the JAX engine, full one-step simulator replays, discovery loop and interactive viewport:
 

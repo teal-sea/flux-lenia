@@ -1,12 +1,12 @@
 # Light changed the balance of motion inside Flux Lenia bodies
 
-**The 108 paired paths on 12 starts did not establish that light can steer an intact body away.** At step 1,000, the strongest whole-body response to full light, measured as half the difference in travel between opposite lamps, was 0.714 grid cells. The target was one cell. This is true even if we count broken bodies. Only five of the twelve unlit controls passed the full run, so there were too few intact comparisons to establish any of the four claims.
+**The 108 paths from 12 starts did not establish that light can steer an intact body away.** At step 1,000, the strongest whole-body response to full light, measured as half the difference in travel between opposite lamps, was 0.714 grid cells. The target was one cell. This is true even if we count broken bodies. Only five of the twelve unlit controls passed the full run, so there were too few intact comparisons to establish any of the four claims.
 
 The lead is a difference **within** the material. When only a fixed 40% could sense the lamp, its signed response exceeded the remaining 60%'s in 11 of 12 starts. The comparison is a dim lamp at 40% strength for everyone, which matches the nominal average sensitivity but not necessarily the light each piece of material receives. The median gap was **+0.429 cells**, compared with **+0.001** when all the material could sense a uniformly dimmer lamp. Only three starts passed every health check needed for this particular comparison. Two showed a larger gap under minority sensing; one did not. This is a reason to test whether we can control the relative motion, not proof we can.
 
 [All 12 starts](full/figures/overview.png) · [Light off versus light switched](full/figures/switch.gif) · [Frozen protocol](../../retreat/PROTOCOL.md) · [Original score](full/scored/summary.txt) · [Independent readout](full/diagnostic/summary.txt) · [Class-by-class check](MATERIAL.md)
 
-This class-by-class contrast is a descriptive diagnostic that the protocol asked to report. It is not one of the four pass or fail claims, and it does not turn any of them into a pass.
+The protocol calls for comparing the fixed-minority and dim responses. Reading the gap between the two groups as a lead is exploratory, not a fifth decision, and it does not turn any of the four claims into a pass. The model can give sensing and blind material different velocities directly, so a gap alone is not proof of cooperation.
 
 <img src="full/figures/switch.gif" width="760" alt="Saved frames and travel charts for seed 3103 of Tendril, Nodulus and Bifida. The north lamp is on for the first 1,000 steps. In one column it then goes off, and in the other the south lamp turns on. All three examples failed a dark-control body check.">
 
@@ -52,6 +52,10 @@ Nodulus 3105 is the clearest example: weighting +0.788 by 40% and −0.331 by 60
 A [post-hoc check using the saved class positions](MATERIAL.md) instead of cumulative travel also gave a positive directional separation in 10 of 12 starts with minority sensing. At step 1,000, the travel gap beat uniform dimming in 10 of 12 starts and so did the position gap, but not in exactly the same starts: both beat it in **9 of 12**, including only **2 of the 3** fully matched healthy starts. It is the same experiment and not an independent replication. Deformation and disintegration remain possible explanations in the full set.
 
 The full-strength switch in this experiment lit all the material, so it does not show whether a sensing minority can be countersteered.
+
+## A question for a future experiment
+
+This has not been run, and it is neither a result nor a registration. Can a directional light leave a hidden arrangement of sensing material that changes how the whole body later responds to a uniform flash? One could write with a north or south lamp, wait in darkness, then compare an unchanged copy with a remixed one. The remix would spread light sensitivity uniformly within each channel while keeping each cell's total density and each channel's sensing mass fixed. Both copies would get the same spatially uniform flash, each with a paired dark twin. The measure would be actual whole-material travel after opposite writes. It would be interesting if a difference between writes vanished on remixing and was not explained by the dark twins drifting apart. Separation of the material alone would not count.
 
 ## Reproduce the results without running a simulation
 
