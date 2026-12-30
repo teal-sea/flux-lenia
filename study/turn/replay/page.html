@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the turn follow the mix?</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0f0e0c;--line:#2c2823;--line2:#6a6256;--ink:#f5eee0;--soft:#c0b6a6;--quiet:#9c9283;--hot:#ffb35c;--px:256px;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Liberation Serif",Georgia,serif;
+--sans:"Avenir Next","Helvetica Neue","Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 15px/1.5 var(--sans)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(27px,3vw,40px);line-height:1.1}
+h2{font-size:23px;line-height:1.25;margin-bottom:8px}h3{font-size:14.5px;line-height:1.35}
+button,select{font:inherit;color:inherit;background:none;border:1px solid var(--line2);min-height:44px;cursor:pointer;touch-action:manipulation}
+select{background:var(--bg);padding:0 8px}button:hover{background:#1d1a16}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.num,table{font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:12px 28px 48px}
+#practice{background:var(--hot);color:#1b1206;font-weight:700;padding:8px 28px;text-align:center}
+#practice[hidden]{display:none}
+.lead{color:var(--soft);max-width:92ch;margin-top:6px}
+#panel{margin-top:6px;font-weight:600}
+.worlds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.worlds button{padding:3px 10px;min-width:92px;line-height:1.25;text-align:left}
+.worlds b{display:block}.worlds small{color:var(--quiet);font-size:12px}
+.worlds button[aria-pressed=true]{background:var(--ink);color:#15130f}.worlds button[aria-pressed=true] small{color:#3a352c}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"movies head" "movies side";grid-template-rows:auto 1fr;gap:22px 32px;align-items:start}
+.head{grid-area:head;min-width:0}.movies{grid-area:movies}.side{grid-area:side}
+.grid{display:grid;grid-template-columns:var(--px) var(--px);gap:12px 14px}
+.movie h3{margin-bottom:2px;font-size:13.5px}.movie canvas{display:block;width:var(--px);height:var(--px);image-rendering:pixelated;background:#000}
+.movie .call{font-size:12.5px;line-height:1.35;margin-top:3px;min-height:2.7em;width:var(--px)}.movie .call b{display:block}
+.movie svg{display:block;width:100%;height:24px}.movie .lean{color:var(--quiet);font-size:12px;line-height:1.3}
+.transport{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 0;margin-top:6px;width:calc(2*var(--px) + 14px);z-index:2}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.row button{min-width:44px;padding:0 10px}#play{min-width:92px;background:var(--ink);color:#15130f;font-weight:600}
+#clock{font-size:14.5px;font-weight:600}
+#scrub{flex:1;min-width:120px;height:44px;margin:0;accent-color:var(--hot)}
+.side{display:grid;gap:22px;min-width:0;max-width:560px}
+.side p+p{margin-top:8px}.side .quiet,.quiet{color:var(--quiet);font-size:13.5px}
+#verdict{font-size:clamp(22px,2.2vw,28px)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:3px 0}
+.map{display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap}.map svg{width:170px;height:170px;flex:none}.map p{flex:1;min-width:200px}
+section.below{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}
+th{color:var(--quiet);font-weight:400;font-size:13px}
+tr.group th{color:var(--ink);font-weight:600;font-size:14px;padding-top:16px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.fine{color:var(--soft);font-size:14px;max-width:100ch}.fine p{margin-top:10px}
+.hash{overflow-wrap:anywhere;color:var(--quiet);font-size:12.5px}
+@media(max-width:959px){.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "movies" "side";grid-template-rows:none}.side{max-width:none}}
+@media(max-width:699px){.wrap{padding:12px 14px 40px}#practice{padding:8px 14px}.grid{gap:10px 8px}.transport{width:auto}
+ .worlds button{min-width:0;flex:1 0 30%}.movie .call{min-height:0;font-size:12px}.movie .call .why,.movie .lean{display:none}.movie svg{height:18px}
+ .row{gap:4px}.row button,#play{min-width:44px;padding:0 8px}#play{flex:1}#speed{padding:0 2px}#clock{font-size:13.5px}#scrub{height:44px}.grid{row-gap:6px}.movie h3{font-size:13px;min-height:2.7em}
+ table,tbody,tr,td,th{display:block;width:auto}thead{display:none}tr{border-bottom:1px solid var(--line);padding:6px 0}td,th{border:0;padding:1px 0}td[data-l]::before{content:attr(data-l) ": ";color:var(--quiet)}}
+</style></head><body>
+<p id="practice" hidden>PRACTICE BUILD. A 240 update dry run on world 99. Not a study result, no verdict.</p>
+<main class="wrap">
+<div class="stage">
+<header class="head">
+<h1>Does the turn follow the channel mix?</h1>
+<p class="lead">Two copies of one simulated creature came home from opposite trips, one clockwise and one counterclockwise. Each now faces the same still sensor map with two exits. Then the two trade some of their internal channel mixture and face it again. If the untouched bodies leave by opposite exits, do the traded bodies leave by each other's exit?</p>
+<p id="panel"></p>
+<div class="worlds" id="worlds" role="group" aria-label="Choose a world, in numerical order"></div>
+<p class="quiet" id="named"></p>
+</header>
+<div class="movies">
+ <div class="grid" id="grid">
+ </div>
+ <div class="transport">
+  <p id="clock" class="num" aria-live="off">Loading pictures</p>
+  <div class="row">
+   <input id="scrub" type="range" min="0" max="24" step="1" value="0" aria-label="Saved picture">
+  </div>
+  <div class="row">
+   <button id="rewind" aria-label="Rewind to update 0">Rewind</button>
+   <button id="back" aria-label="Previous saved picture">&#8592;</button>
+   <button id="play">Play</button>
+   <button id="next" aria-label="Next saved picture">&#8594;</button>
+   <select id="speed" aria-label="Playback speed"><option value="600">Slow</option><option value="300" selected>Normal</option><option value="120">Fast</option></select>
+  </div>
+ </div>
+</div>
+<div class="side">
+ <div><h2 id="verdict"></h2><div id="why"></div></div>
+ <div><h2>Reading the comparison</h2>
+  <p><b>Rows</b> are the two original returns. <b>Across a row</b> the recipient is the same: only its channel mixture was edited. Comparing the two rows compares the two journeys. Comparing the two columns compares the two edits.</p>
+  <p>In each cell the two bodies trade mixture on the mass they share. At update 0 the total density is the same left and right, so each pair of pictures starts identical. Also fixed across all four: the sensor map, the movement rule, the clock, and each body's own starting food.</p>
+  <p id="moved" class="num"></p>
+  <div class="map">
+   <svg viewBox="0 0 170 170" role="img" aria-label="Plus is down and right of home, minus is up and left"><rect x="1" y="1" width="168" height="168" fill="none" stroke="#6a6256"/><rect x="60" y="60" width="50" height="50" fill="none" stroke="#9c9283" stroke-dasharray="4 4"/><rect x="92" y="92" width="50" height="50" fill="none" stroke="#f5eee0" stroke-width="2"/><rect x="28" y="28" width="50" height="50" fill="none" stroke="#f5eee0" stroke-width="2"/><g fill="#f5eee0" font-size="13" font-family="sans-serif"><text x="100" y="157">plus</text><text x="30" y="21">minus</text><text x="68" y="89" fill="#9c9283">home</text></g></svg>
+   <p>The map is the average of two copies of the home map, moved 12 cells diagonally: <b>plus</b> down and right, <b>minus</b> up and left. "Home" is not in the map. The sketch is not to scale. An exit means the whole density picture matches the body placed there. It is a template match, not a dot that a spread out body has to reach.</p>
+  </div>
+ </div>
+</div>
+</div>
+
+<section class="below"><h2>The controls, and why each call came out as it did</h2>
+<p class="fine" id="rule"></p>
+<table><thead><tr><th>Test</th><th>Clockwise body</th><th>Counterclockwise body</th></tr></thead><tbody id="main"></tbody></table>
+<details><summary>Every other arm: tiny nudge, flat mixture, ramp, cross, release</summary>
+<p class="fine">Tiny nudge arms must repeat their parent's call. Flat is a much larger edit than the exchange, so it cannot show that arrangement is needed. Ramp and cross are scored separately and cannot rescue the main fork. Release goes back to live food.</p>
+<table><thead><tr><th>Test</th><th>Clockwise body</th><th>Counterclockwise body</th></tr></thead><tbody id="rest"></tbody></table></details>
+</section>
+
+<section class="below fine"><h2>What the pictures are</h2>
+<p id="scale"></p>
+<p>Gray is total body density, the three channels added. It is not dye, not food, and brightness is not a score. The grid wraps at its edges. The position is shown as saved: nothing is recentred or cropped. There are 25 saved pictures. Playback jumps from one to the next, and nothing is drawn for the updates between them.</p>
+<p>The line under each picture is the saved "side" reading: match with plus minus match with minus. Above the middle leans plus, below leans minus. A lean is not an exit. The calls use the full precision score, never these gray pictures.</p>
+<p>Ten worlds that had been looked at before make a first screen, not a confirmation. Counts are of worlds, not arms. Nothing here shows learning, intent or a memory of the journey.</p>
+<p class="hash" id="hashes"></p></section>
+</main>
+<script>
+"use strict";
+const DATA=/*DATA*/;
+const $=s=>document.querySelector(s),N=128,F=25,L=N*N,T=DATA.t;
+const MOVIES=[["cw","self"],["cw","swap"],["ccw","self"],["ccw","swap"]],WAY={cw:"Clockwise",ccw:"Counterclockwise"},EXIT={1:"plus","-1":"minus"};
+const NEED={match:"match",lead:"lead",clean:"clean",whole:"whole",beyond_hold:"beyond hold"};
+const STATUS={candidate:"Turn candidate",miss:"Healthy miss",unreadable:"Unreadable probe"};
+const S={w:null,i:0,px:null,timer:0,ask:0};
+const n=v=>v.toLocaleString("en-US"),f=v=>(v<0?"":"+")+v.toFixed(3),pct=v=>(v<.001?+(100*v).toPrecision(2):(100*v).toFixed(2))+"%";
+const world=()=>DATA.worlds.find(w=>w.seed===S.w);
+const lateText=()=>`updates ${n(T[20])} to ${n(T[24])}`;
+
+function reason(a,name){
+  const hold=name.endsWith("_hold");
+  if(a.call){const s=a.sustained_from_sample;return{head:"Exit "+EXIT[a.call],why:`Every limit held at all five last pictures, and without a break from update ${n(T[s])}.`}}
+  return{head:"No exit",why:`Leans ${EXIT[a.leans]}; missed ${a.failed.map(k=>NEED[k]).join(", ")}.${hold?" (A hold has no drift test.)":""}`}}
+function averages(a,name){
+  const l=a.late,side=a.leans>0?"plus":"minus";
+  let s=`Averages: match ${l[side].toFixed(2)}, lead ${l.lead.toFixed(2)}, clean ${l.clean.toFixed(2)}, whole ${l.whole.toFixed(2)}`;
+  if(a.beyond_hold!==null)s+=`, beyond hold ${f(a.leans*a.beyond_hold)}`;
+  return s+"."}
+
+function verdict(w){
+  const p=w.primary,c=(h,a)=>w.arms[h][a].call,word=v=>v?`exit ${EXIT[v]}`:"no exit",items=[];
+  if(!p.healthy_probe){
+    for(const h of["cw","ccw"])for(const[a,want,label]of[["self_plus",1,"the single plus target"],["self_minus",-1,"the single minus target"],["self_hold",0,"the centered map"]])
+      if(c(h,a)!==want)items.push(`${WAY[h]} body, ${label}: ${word(c(h,a))}, needed ${word(want)}.`);
+  }else{
+    items.push("Healthy probe: yes. Both untouched bodies follow each single target and stay put with the centered map.");
+    items.push(`Native split (untouched bodies take opposite exits): ${p.native_split?"yes":"no"}. Clockwise ${word(c("cw","self_fork"))}, counterclockwise ${word(c("ccw","self_fork"))}.`);
+    for(const[h,o]of[["cw","ccw"],["ccw","cw"]])items.push(`${WAY[h]} body takes the other body's exit after the exchange: ${p.takes_donor_exit[h]?"yes":"no"}. It shows ${word(c(h,"swap_fork"))}; the other untouched body shows ${word(c(o,"self_fork"))}.`);
+    items.push(`Same calls after a tiny nudge: ${p.stable_to_tiny?"yes":"no"}.`);
+    if(p.turn_candidate)items.push(`Flat mixture, described only: ${p.flat}.`);
+  }
+  const head=!p.healthy_probe?"The probe did not work here, so this world cannot count as a hit or a miss.":
+    p.turn_candidate?"All four conditions hold. This is a candidate, not a confirmed effect.":
+    p.one_way?"The probe worked. The exit transferred one way only, which is not a candidate.":"The probe worked and at least one of the conditions for a turn failed.";
+  return{title:DATA.practice?`Practice readout: ${STATUS[w.status].toLowerCase()}`:`World ${w.seed}: ${STATUS[w.status].toLowerCase()}`,
+    head:(DATA.practice?"Dry run of 240 updates. These lines test the page and say nothing about the study. ":"")+head,items}}
+
+const MAIN=[["Fork, the two exit map",[["self_fork","Untouched"],["swap_fork","After the exchange"]]],
+ ["Hold, the home map not moved (should not exit)",[["self_hold","Untouched"],["swap_hold","After the exchange"]]],
+ ["Single targets, untouched body (should follow)",[["self_plus","Plus only"],["self_minus","Minus only"]]]];
+const REST=[["Tiny nudge",[["tiny_self_fork","Untouched, fork"],["tiny_swap_fork","Exchanged, fork"]]],
+ ["Flat mixture",[["flat_fork","Fork"],["flat_hold","Hold"]]],
+ ["Ramp",[["self_ramp","Untouched"],["swap_ramp","After the exchange"]]],
+ ["Cross exits: plus is up and right, minus down and left",[["self_cross","Untouched"],["swap_cross","After the exchange"]]],
+ ["Release to live food",[["self_release","Untouched"],["swap_release","After the exchange"]]]];
+const table=(w,groups)=>groups.map(([title,rows])=>`<tr class="group"><th colspan="3">${title}</th></tr>`+rows.map(([a,label])=>
+  `<tr data-arm="${a}"><th scope="row">${label}</th>${["cw","ccw"].map(h=>{const x=w.arms[h][a],r=reason(x,a);return`<td data-h="${h}" data-l="${WAY[h]}"><b>${r.head}.</b> ${r.why}<br><span class="quiet">${averages(x,a)}</span></td>`}).join("")}</tr>`).join("")).join("");
+
+const YMAX=Math.max(.5,...DATA.worlds.flatMap(w=>Object.values(w.side).flat().map(Math.abs)));
+const xy=(v,i)=>[2+i*(196/24),17-v/YMAX*15];
+function spark(path){return`<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="17" x2="198" y2="17" stroke="#6a6256" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><rect x="${xy(0,20)[0]}" y="0" width="${198-xy(0,20)[0]}" height="34" fill="#ffffff0d"/><polyline fill="none" stroke="#c0b6a6" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${path.map((v,i)=>xy(v,i).join()).join(" ")}"/><line class="at" y1="0" y2="34" stroke="#ffb35c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+
+const cells=MOVIES.map(([h,m])=>{
+  const d=document.createElement("div");d.className="movie";d.dataset.v=h+"_"+m;
+  d.innerHTML=`<h3>${WAY[h]} return, ${m==="self"?"untouched":"exchanged"}</h3><canvas width="128" height="128" role="img"></canvas><p class="call"></p><div class="spark"></div><p class="lean num"></p>`;
+  $("#grid").append(d);return d});
+
+function paint(){
+  const w=world(),i=S.i;
+  cells.forEach((d,k)=>{
+    const g=d.querySelector("canvas").getContext("2d"),im=g.createImageData(N,N),a=im.data,at=(k*F+i)*L;
+    for(let p=0;p<L;p++){a[4*p]=a[4*p+1]=a[4*p+2]=S.px[at+p];a[4*p+3]=255}
+    g.putImageData(im,0,0);
+    const v=w.side[d.dataset.v][i],x=xy(v,i)[0],line=d.querySelector(".at");line.setAttribute("x1",x);line.setAttribute("x2",x);
+    d.querySelector(".lean").textContent=`side now ${f(v)}`;
+    d.querySelector("canvas").setAttribute("aria-label",`World ${w.seed}, ${WAY[MOVIES[k][0]].toLowerCase()} return, ${MOVIES[k][1]==="self"?"untouched":"exchanged"}, density at update ${n(T[i])}`)});
+  $("#clock").textContent=`Update ${n(T[i])} of ${n(T[24])}  (saved picture ${i+1} of ${F})`;
+  $("#scrub").value=i;$("#scrub").setAttribute("aria-valuetext",`update ${n(T[i])}`);
+  $("#back").disabled=$("#rewind").disabled=i===0;$("#next").disabled=i===24;
+  document.body.dataset.shown=`${w.seed}:${i}`}
+
+function stop(){clearInterval(S.timer);S.timer=0;$("#play").textContent="Play"}
+function go(i){S.i=Math.max(0,Math.min(24,i));if(S.px)paint()}
+function play(){
+  if(S.timer)return stop();if(!S.px)return;
+  if(S.i===24)go(0);
+  $("#play").textContent="Pause";
+  S.timer=setInterval(()=>{go(S.i+1);if(S.i===24)stop()},+$("#speed").value)}
+
+function words(){
+  const w=world(),v=verdict(w);
+  $("#verdict").textContent=v.title;
+  $("#why").innerHTML=`<p>${v.head}</p><ul>${v.items.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  $("#moved").textContent=`Size of this world's edit: the exchange changed the channel of ${pct(w.moved.cw)} of the clockwise body's mass and ${pct(w.moved.ccw)} of the counterclockwise body's. A miss after a weak exchange does not show that mixture never matters.`;
+  $("#main").innerHTML=table(w,MAIN);$("#rest").innerHTML=table(w,REST);
+  cells.forEach(d=>{const[h,m]=d.dataset.v.split("_"),a=w.arms[h][m+"_fork"],r=reason(a,m+"_fork");
+    d.querySelector(".call").innerHTML=`<b>${r.head}${a.call?"":", leans "+EXIT[a.leans]}</b><span class="why">${a.call?"held through the last five":"missed: "+a.failed.map(k=>NEED[k]).join(", ")}</span>`;
+    d.querySelector(".spark").innerHTML=spark(w.side[d.dataset.v])});
+  document.querySelectorAll("#worlds button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===w.seed))}
+
+async function choose(seed){
+  const me=++S.ask;stop();document.body.dataset.shown="";$("#clock").textContent="Loading pictures";
+  try{
+    const z=Uint8Array.from(atob(DATA.blobs[seed]),c=>c.charCodeAt(0));
+    const b=new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    if(me!==S.ask)return;
+    if(b.length!==4*F*L)throw Error("picture data has the wrong size");
+    S.w=seed;S.px=b;S.i=0;words();paint();try{history.replaceState(null,"","#"+seed)}catch{}
+  }catch(e){if(me===S.ask){S.px=null;$("#clock").textContent="This page could not open its pictures: "+e.message}}}
+
+function size(){
+  const r=devicePixelRatio||1,phone=innerWidth<700,wide=innerWidth>=960,W=document.documentElement.clientWidth;
+  let p=wide?Math.min((W-56-32-400-14)/2,(innerHeight-($("#practice").hidden?0:40)-290)/2):(Math.min(W,780)-(phone?28+8:56+14))/2;
+  // half steps of the 128 grid on screen; phones use the full half width
+  p=phone?(W-36)/2:Math.max(1.5,Math.floor(p*r/(N/2)+1e-6)/2)*N/r;
+  document.documentElement.style.setProperty("--px",p+"px")}
+
+$("#practice").hidden=!DATA.practice;size();
+$("#worlds").innerHTML=DATA.worlds.map(w=>`<button class="num" data-w="${w.seed}"><b>World ${w.seed}</b><small>${DATA.practice?"practice":STATUS[w.status].toLowerCase()}</small></button>`).join("");
+$("#panel").textContent=DATA.panel?`Of ${DATA.worlds.length} worlds: ${DATA.panel.candidate.length} turn candidate, ${DATA.panel.miss.length} healthy miss, ${DATA.panel.unreadable.length} unreadable probe.`:"Practice has no panel and no count.";
+$("#named").textContent=DATA.practice?"":"Chosen before any outcome was seen: the page opens on 106, the first prediction; 105 and 102 are the other two named examples. All ten are here, misses included.";
+$("#rule").textContent=`An exit counts only if every limit holds at all five last saved pictures (${lateText()}): match at least ${DATA.limits.match.toFixed(2)} (rank correlation with the body placed at that exit), lead at least ${DATA.limits.lead.toFixed(2)} (over the other exit and home), clean at least ${DATA.limits.clean.toFixed(2)} (that exit's share of a fit, low for split or blended bodies), whole at least ${DATA.limits.whole.toFixed(2)} (share of mass in neighbourhoods that look like that exit, low for torn bodies), and beyond hold at least ${DATA.limits.beyond_hold.toFixed(2)} (movement toward the exit past what the same body does under the centered map). Hold arms use the first four. "Missed" below means missed at one or more of those five pictures, toward the side the body leans; the averages shown can pass while a single picture fails.`;
+$("#scale").textContent=`One gray scale for every picture, saved time and world on this page: black is density 0 and white is ${DATA.top.toFixed(4)}, the largest density in any movie here. Gray is linear in density, rounded to 256 steps of ${(DATA.top/255).toFixed(5)}, so anything under half a step draws black.`;
+$("#hashes").textContent=`${DATA.practice?"Practice build":"Study build"}. Score sha256 ${DATA.score_sha}. Capture list sha256 ${DATA.manifest_sha}.`;
+document.querySelectorAll("#worlds button").forEach(b=>b.onclick=()=>choose(+b.dataset.w));
+$("#play").onclick=play;$("#rewind").onclick=()=>{stop();go(0)};$("#back").onclick=()=>{stop();go(S.i-1)};$("#next").onclick=()=>{stop();go(S.i+1)};
+$("#scrub").oninput=e=>{stop();go(+e.target.value)};
+$("#speed").onchange=()=>{if(S.timer){stop();play()}};
+addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|BUTTON|SUMMARY)$/.test(e.target.tagName))return;
+  if(e.key===" "){e.preventDefault();play()}else if(e.key==="ArrowLeft"){stop();go(S.i-1)}else if(e.key==="ArrowRight"){stop();go(S.i+1)}});
+addEventListener("resize",size);
+const at=+location.hash.slice(1),has=s=>DATA.worlds.some(w=>w.seed===s);
+choose(has(at)?at:has(106)?106:DATA.worlds[0].seed);
+</script></body></html>
