@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same film, different count</title>
+<style>
+  :root {
+    --bg: #141210;
+    --paper: #f3ecdf;
+    --muted: #c9bfb0;
+    --quiet: #a39888;
+    --line: #3c362e;
+    --acid: #e4f56a;
+    --ink: #16140f;
+    --white: #f7f4ee;
+    --hidden: #d9d0c3;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--paper); }
+  body {
+    font-family: "Bitstream Charter", "Liberation Serif", "FreeSerif", serif;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 32px 40px;
+  }
+  .mark {
+    width: 2.25rem;
+    height: 2px;
+    background: var(--acid);
+    margin: 0 0 16px;
+  }
+  .kicker {
+    font-family: "Liberation Sans", "FreeSans", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--quiet);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-weight: 400;
+    font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 16em;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .lede {
+    max-width: 40em;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+  .films {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 40px;
+    margin-top: 22px;
+    align-items: start;
+  }
+  h2 {
+    font-family: "Liberation Sans", "FreeSans", sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  svg.film {
+    width: min(100%, 40vh, 380px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+  }
+  .read, .who {
+    font-family: "Liberation Sans", "FreeSans", sans-serif;
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+    min-height: 1.35em;
+    max-width: 36ch;
+  }
+  .kept {
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 2px 0 0;
+    min-height: 1.35em;
+  }
+  .who { min-height: 2.7em; white-space: pre-line; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .times { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    font-family: "Liberation Sans", "FreeSans", sans-serif;
+    font-size: 0.95rem;
+    color: var(--paper);
+    background: transparent;
+    border: 1px solid var(--line);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--quiet); }
+  button[aria-checked="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  button[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus { outline: none; }
+  button:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: 3px;
+  }
+  .now, .note, .keys {
+    font-family: "Liberation Sans", "FreeSans", sans-serif;
+    color: var(--quiet);
+    font-size: 0.92rem;
+  }
+  .now { margin: 14px 0 0; color: var(--muted); }
+  .note { margin: 6px 0 0; max-width: 46em; }
+  .keys { margin: 8px 0 0; }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  ::selection { background: var(--acid); color: var(--ink); }
+  @media (max-width: 760px) {
+    .page { padding: 20px 16px 32px; }
+    .films { grid-template-columns: 1fr; gap: 22px; }
+    svg.film { width: min(100%, 420px); }
+  }
+  @media (forced-colors: active) {
+    .mark { background: CanvasText; }
+    button { border: 1px solid ButtonText; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="app" data-time="0" data-revealed="false">
+  <div class="mark" aria-hidden="true"></div>
+  <p class="kicker">Lean toy, not a measurement</p>
+  <h1>Same picture at every stop. One unit through all four, or none.</h1>
+  <p class="lede">Four cells start with one unit each. The ring visits 1, then 2, then 3, then 0. At every sampled time both films show one unit in every cell, and each stop reads 1. Show the names to tell a rotating crowd from a still one. Whole units, from the proof, not a measured replay.</p>
+  <div class="films">
+    <section id="riding" aria-labelledby="riding-title">
+      <h2 id="riding-title">Riding</h2>
+      <svg class="film" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <p class="read" data-field="read"></p>
+      <p class="kept" data-field="kept"></p>
+      <p class="who" data-field="who"></p>
+    </section>
+    <section id="standing" aria-labelledby="standing-title">
+      <h2 id="standing-title">Standing</h2>
+      <svg class="film" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <p class="read" data-field="read"></p>
+      <p class="kept" data-field="kept"></p>
+      <p class="who" data-field="who"></p>
+    </section>
+  </div>
+  <p class="now" id="now"></p>
+  <div class="controls">
+    <div class="times" role="radiogroup" aria-label="Sampled time" id="times"></div>
+    <button type="button" id="replay">Replay</button>
+    <button type="button" id="reveal" aria-pressed="false">Show names</button>
+  </div>
+  <p class="note" id="note"></p>
+  <p class="keys">Arrow keys change the time. R replays. V shows or hides names.</p>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  "use strict";
+  // Toy from Theseus.lean, whole units only.
+  // riding: carry (· + 1) inspecting cells 1, 2, 3, 0.
+  // standing: carry id, same inspections.
+  // crowd: one unit in each of four cells.
+  // same_film: one unit in every cell at times 0,1,2,3,4.
+  // same_visits: both read 1, 1, 1, 1.
+  // riding_joint = 1, standing_joint = 0.
+  // rider history 0, 1, 2, 3, 0 has weight 1.
+  var STOPS = [1, 2, 3, 0];
+  var NAMES = ["A", "B", "C", "D"];
+  var COLORS = ["#e4f56a", "#f4efe4", "#ef8b4c", "#c9a27a"];
+  var PTS = [
+    {x: 70, y: 70},
+    {x: 230, y: 70},
+    {x: 230, y: 230},
+    {x: 70, y: 230}
+  ];
+  var INK = "#16140f";
+  var HIDDEN = "#d9d0c3";
+  var NS = "http://www.w3.org/2000/svg";
+
+  function pos(mode, origin, t) {
+    return mode === "riding" ? (origin + t) % 4 : origin;
+  }
+  function seenOrigin(mode, t) {
+    if (t === 0) return null;
+    var cell = STOPS[t - 1];
+    for (var o = 0; o < 4; o++) if (pos(mode, o, t) === cell) return o;
+    return null;
+  }
+  function eligible(mode, t) {
+    var out = [];
+    for (var o = 0; o < 4; o++) {
+      var ok = true;
+      for (var k = 1; k <= t; k++) {
+        if (pos(mode, o, k) !== STOPS[k - 1]) ok = false;
+      }
+      if (ok) out.push(o);
+    }
+    return out;
+  }
+  function assertToy() {
+    var t, mode, cells, o;
+    for (t = 0; t < 5; t++) {
+      for (var m = 0; m < 2; m++) {
+        mode = m ? "standing" : "riding";
+        cells = {};
+        for (o = 0; o < 4; o++) cells[pos(mode, o, t)] = 1;
+        if (Object.keys(cells).length !== 4) throw new Error("density " + mode + " " + t);
+      }
+    }
+    for (t = 1; t <= 4; t++) {
+      if (seenOrigin("riding", t) !== 0) throw new Error("rider seen");
+      if (seenOrigin("standing", t) !== STOPS[t - 1]) throw new Error("standing seen");
+      if (STOPS[t - 1] !== [1, 2, 3, 0][t - 1]) throw new Error("stops");
+    }
+    var rj = [0, 1, 2, 3, 4].map(function (k) { return eligible("riding", k).length; }).join(",");
+    var sj = [0, 1, 2, 3, 4].map(function (k) { return eligible("standing", k).length; }).join(",");
+    if (rj !== "4,1,1,1,1") throw new Error("riding joint " + rj);
+    if (sj !== "4,1,0,0,0") throw new Error("standing joint " + sj);
+    var route = [0, 1, 2, 3, 4].map(function (k) { return pos("riding", 0, k); }).join(",");
+    if (route !== "0,1,2,3,0") throw new Error("route " + route);
+  }
+  assertToy();
+
+  function el(name, attrs) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    return node;
+  }
+
+  function buildFilm(svg) {
+    svg.appendChild(el("rect", {x: "70", y: "70", width: "160", height: "160", fill: "none", stroke: "#3c362e", "stroke-width": "1.25"}));
+    var labels = [[0, 18, 18], [1, 282, 18], [2, 282, 282], [3, 18, 282]];
+    labels.forEach(function (L) {
+      var tx = el("text", {
+        x: String(L[1]), y: String(L[2]), "text-anchor": "middle",
+        "dominant-baseline": "central", fill: "#a39888",
+        "font-family": "Liberation Sans, FreeSans, sans-serif", "font-size": "13"
+      });
+      tx.textContent = String(L[0]);
+      svg.appendChild(tx);
+    });
+    var ring = el("g", {"data-part": "ring", opacity: "0"});
+    ring.appendChild(el("circle", {cx: "0", cy: "0", r: "48", fill: "none", stroke: "#f7f4ee", "stroke-width": "1.75"}));
+    [[0, -40, 0, -56], [0, 40, 0, 56], [-40, 0, -56, 0], [40, 0, 56, 0]].forEach(function (t) {
+      ring.appendChild(el("line", {x1: String(t[0]), y1: String(t[1]), x2: String(t[2]), y2: String(t[3]), stroke: "#f7f4ee", "stroke-width": "1.75"}));
+    });
+    svg.appendChild(ring);
+    var units = [];
+    for (var o = 0; o < 4; o++) {
+      var g = el("g", {"data-origin": String(o)});
+      var mark = el("circle", {"data-part": "mark", cx: "0", cy: "0", r: "36", fill: "none", stroke: "#e4f56a", "stroke-width": "1.6", opacity: "0"});
+      var disc = el("circle", {"data-part": "disc", cx: "0", cy: "0", r: "26", fill: HIDDEN, stroke: "none"});
+      var letter = el("text", {
+        "data-part": "letter", x: "0", y: "1", "text-anchor": "middle",
+        "dominant-baseline": "central", fill: INK,
+        "font-family": "Bitstream Charter, Liberation Serif, serif",
+        "font-size": "20", "font-weight": "700"
+      });
+      g.appendChild(mark);
+      g.appendChild(disc);
+      g.appendChild(letter);
+      svg.appendChild(g);
+      units.push({g: g, mark: mark, disc: disc, letter: letter, origin: o});
+    }
+    return {ring: ring, units: units};
+  }
+
+  var films = {
+    riding: buildFilm(document.querySelector("#riding svg")),
+    standing: buildFilm(document.querySelector("#standing svg"))
+  };
+  var app = document.getElementById("app");
+  var time = 0;
+  var revealed = false;
+  var raf = 0;
+  var pending = null;
+  var reduceQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function reduced() { return reduceQ.matches; }
+
+  function readText(t) {
+    if (t === 0) return "No stop yet. One unit sits in each cell.";
+    return "Cell " + STOPS[t - 1] + " reads 1.";
+  }
+  function keptText(mode, t) {
+    var n = eligible(mode, t).length;
+    if (t === 0) return "All four units start eligible.";
+    if (t === 4 && n === 1) return "1 unit meets all four stops.";
+    if (t === 4 && n === 0) return "No unit meets all four stops.";
+    if (n === 1) return "1 unit meets every stop so far.";
+    if (n === 0) return "No unit meets every stop so far.";
+    return String(n) + " units meet every stop so far.";
+  }
+  function seqText(mode, t) {
+    var seq = [];
+    for (var k = 1; k <= t; k++) seq.push(NAMES[seenOrigin(mode, k)]);
+    return seq.join(", then ");
+  }
+  function whoText(mode, t) {
+    if (!revealed) return "Names hidden.";
+    if (t === 0) return "A, B, C, and D are in cells 0, 1, 2, and 3.";
+    var line = "The ring met " + seqText(mode, t) + ".";
+    if (mode === "riding" && t === 4) line += "\nCells of A: 0, 1, 2, 3, 0.";
+    if (mode === "standing" && t === 4) line += " No name repeats.";
+    return line;
+  }
+  function nowText() {
+    if (time === 0) return "Time 0. No inspection.";
+    return "Time " + time + ". Ring on cell " + STOPS[time - 1] + ".";
+  }
+  function noteText() {
+    if (!revealed) return "Names are hidden, so nothing marks one unit from another. Only the ring moves.";
+    return "The lime ring marks a unit that has met every stop so far. On each step the riders move one cell clockwise. The others stay put. This is the proof example, not simulation data.";
+  }
+
+  function styleUnit(unit, mode, t) {
+    var cell = pos(mode, unit.origin, t);
+    var on = eligible(mode, t).indexOf(unit.origin) !== -1;
+    unit.g.setAttribute("data-cell", String(cell));
+    unit.g.setAttribute("data-eligible", on ? "true" : "false");
+    unit.g.setAttribute("transform", "translate(" + PTS[cell].x + " " + PTS[cell].y + ")");
+    if (!revealed) {
+      unit.g.setAttribute("opacity", "1");
+      unit.disc.setAttribute("fill", HIDDEN);
+      unit.disc.setAttribute("stroke", "none");
+      unit.letter.textContent = "";
+      unit.mark.setAttribute("opacity", "0");
+      return;
+    }
+    unit.letter.textContent = NAMES[unit.origin];
+    unit.letter.setAttribute("fill", INK);
+    unit.disc.setAttribute("fill", COLORS[unit.origin]);
+    unit.disc.setAttribute("stroke", "none");
+    var survivor = t > 0 && on;
+    unit.g.setAttribute("opacity", survivor || t === 0 ? "1" : "0.45");
+    unit.mark.setAttribute("opacity", survivor ? "1" : "0");
+  }
+
+  function styleRing(part, t) {
+    if (t === 0) {
+      part.ring.setAttribute("opacity", "0");
+      part.ring.removeAttribute("data-cell");
+      return;
+    }
+    var p = PTS[STOPS[t - 1]];
+    part.ring.setAttribute("opacity", "1");
+    part.ring.setAttribute("data-cell", String(STOPS[t - 1]));
+    part.ring.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");
+  }
+
+  function paintCopy() {
+    ["riding", "standing"].forEach(function (mode) {
+      var sec = document.getElementById(mode);
+      sec.querySelector("[data-field=read]").textContent = readText(time);
+      sec.querySelector("[data-field=kept]").textContent = keptText(mode, time);
+      sec.querySelector("[data-field=who]").textContent = whoText(mode, time);
+    });
+    document.getElementById("now").textContent = nowText();
+    document.getElementById("note").textContent = noteText();
+    var live = nowText() + " Names " + (revealed ? "shown. " : "hidden. ")
+      + "Riding: " + keptText("riding", time) + " Standing: " + keptText("standing", time);
+    if (revealed && time > 0) {
+      live += " Riding met " + seqText("riding", time) + ". Standing met " + seqText("standing", time) + ".";
+    }
+    document.getElementById("live").textContent = live;
+  }
+
+  function settle() {
+    styleRing(films.riding, time);
+    styleRing(films.standing, time);
+    ["riding", "standing"].forEach(function (mode) {
+      films[mode].units.forEach(function (unit) { styleUnit(unit, mode, time); });
+    });
+    app.setAttribute("data-time", String(time));
+    app.setAttribute("data-revealed", revealed ? "true" : "false");
+    var buttons = document.querySelectorAll("#times button");
+    var inTimes = document.activeElement && document.getElementById("times").contains(document.activeElement);
+    for (var i = 0; i < buttons.length; i++) {
+      var on = i === time;
+      buttons[i].setAttribute("aria-checked", on ? "true" : "false");
+      buttons[i].tabIndex = on ? 0 : -1;
+    }
+    if (inTimes) buttons[time].focus();
+    var revealBtn = document.getElementById("reveal");
+    revealBtn.setAttribute("aria-pressed", revealed ? "true" : "false");
+    revealBtn.textContent = revealed ? "Hide names" : "Show names";
+    paintCopy();
+  }
+
+  function cancel() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  function lerp(a, b, u) { return a + (b - a) * u; }
+
+  function frameAt(from, to, u) {
+    var e = u * u * (3 - 2 * u);
+    ["riding", "standing"].forEach(function (mode) {
+      var move = revealed && !reduced();
+      films[mode].units.forEach(function (unit) {
+        styleUnit(unit, mode, from);
+        var a = PTS[pos(mode, unit.origin, from)];
+        var b = PTS[pos(mode, unit.origin, to)];
+        var x = move ? lerp(a.x, b.x, e) : a.x;
+        var y = move ? lerp(a.y, b.y, e) : a.y;
+        unit.g.setAttribute("transform", "translate(" + x + " " + y + ")");
+      });
+      var ring = films[mode].ring;
+      var dest = PTS[STOPS[to - 1]];
+      if (from === 0) {
+        ring.setAttribute("opacity", String(e));
+        ring.setAttribute("transform", "translate(" + dest.x + " " + dest.y + ")");
+        ring.setAttribute("data-cell", String(STOPS[to - 1]));
+      } else if (!reduced()) {
+        var src = PTS[STOPS[from - 1]];
+        ring.setAttribute("opacity", "1");
+        ring.setAttribute("transform", "translate(" + lerp(src.x, dest.x, e) + " " + lerp(src.y, dest.y, e) + ")");
+        ring.setAttribute("data-cell", String(STOPS[to - 1]));
+      } else {
+        styleRing(films[mode], to);
+      }
+    });
+  }
+
+  var extra = 0;
+
+  function jump(next) {
+    next = Math.max(0, Math.min(4, next));
+    extra = 0;
+    cancel();
+    pending = null;
+    time = next;
+    settle();
+  }
+
+  function begin(next) {
+    if (reduced()) {
+      time = next;
+      settle();
+      if (extra > 0) { extra -= 1; begin(time + 1); }
+      return;
+    }
+    pending = next;
+    var from = time;
+    var t0 = performance.now();
+    function tick(now) {
+      var u = Math.min(1, (now - t0) / 440);
+      frameAt(from, next, u);
+      if (u < 1) raf = requestAnimationFrame(tick);
+      else {
+        raf = 0;
+        pending = null;
+        time = next;
+        settle();
+        if (extra > 0) { extra -= 1; begin(Math.min(4, time + 1)); }
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function forward() {
+    var queued = (raf ? 1 : 0) + extra;
+    if (time + queued >= 4) return;
+    if (raf) { extra += 1; return; }
+    begin(time + 1);
+  }
+
+  function showNames(on) {
+    revealed = on;
+    var revealBtn = document.getElementById("reveal");
+    revealBtn.setAttribute("aria-pressed", revealed ? "true" : "false");
+    revealBtn.textContent = revealed ? "Hide names" : "Show names";
+    app.setAttribute("data-revealed", revealed ? "true" : "false");
+    if (raf) paintCopy();
+    else settle();
+  }
+
+  var times = document.getElementById("times");
+  for (var i = 0; i <= 4; i++) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = String(i);
+    b.setAttribute("aria-label", i === 0 ? "Time 0, no inspection" : "Time " + i + ", inspect cell " + STOPS[i - 1]);
+    (function (n) {
+      b.addEventListener("click", function () {
+        if (!raf && n === time + 1) forward();
+        else jump(n);
+      });
+    })(i);
+    times.appendChild(b);
+  }
+  document.getElementById("replay").addEventListener("click", function () { jump(0); });
+  document.getElementById("reveal").addEventListener("click", function () { showNames(!revealed); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var k = ev.key;
+    if (k === "ArrowRight" || k === "ArrowDown") { ev.preventDefault(); forward(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp") { ev.preventDefault(); jump(time - 1); }
+    else if (k === "Home" || k === "r" || k === "R") { ev.preventDefault(); jump(0); }
+    else if (k === "v" || k === "V") { ev.preventDefault(); showNames(!revealed); }
+  });
+  settle();
+})();
+</script>
+</body>
+</html>

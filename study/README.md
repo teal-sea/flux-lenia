@@ -1,9 +1,10 @@
 # Spatial response, sensor cues and body-map steering
 
-This directory holds a **16-study OSCILLIS series** (`SPECIES_001_OSCILLIS`, discovered in world 442; total body plus food conserved up to rounding), plus separate [light-sensitivity studies](#light-studies-separate-from-the-oscillis-series). The OSCILLIS series splits into two parts:
+This directory holds a **17-study OSCILLIS series** (`SPECIES_001_OSCILLIS`, discovered in world 442; total body plus food conserved up to rounding), plus separate [light-sensitivity studies](#light-studies-separate-from-the-oscillis-series). The OSCILLIS series splits into three parts:
 
 1. **One-step spatial patterns and flow forecasts (7 studies):** what geometric features or pre-transport flow fields of a starting layout predict how switching on food sensing changes one step of feeding (`triple_response`, `marked_l`, `triple_law`, `pair_response`, `threshold_flow`, `reached_flow`, `response_law`).
 2. **Sensor cues and body-map steering (9 studies):** what the food sensor actually responds to on 300,000-step reached checkpoints, whether an inverted map of the creature's own body replaces food coordinates, and whether shifting or sliding that frozen body map steers the creature, including round a square on worlds new to steering (`cue_accuracy`, `body_mirror`, `donor_mirror`, `scaled_donor`, `donor_total`, `live_body_map`, `moved_body_map`, `gradual_body_map`, `loop_body_map`).
+3. **Material tracing (1 study):** whether the marked material that is in place at the end of the square tour was in place at every stop (`theseus`).
 
 **Start with the square tour.** The picture given to the food sensor slides round a square while real food is left to diffuse and be eaten. After the final hold, all 20 tours met the final pattern criterion, but the study missed its bar: both directions were completed in 7 of 10 worlds, where 8 were needed. [Watch a recorded example](loop_body_map/visuals/tour.gif), see the [checkpoints](loop_body_map/visuals/waypoints.png) and [how they were drawn](loop_body_map/visuals/README.md), or read the [study guide](loop_body_map/README.md).
 
@@ -103,6 +104,14 @@ python3 study/replay.py            # exact-math groups ring, law, tiles (stdlib 
 python3 study/replay.py --engine   # all groups, including simulator fixtures (needs jax and numpy)
 python3 study/replay_flow.py       # regenerate threshold_flow and reached_flow forecasts and 1-step runs
 ```
+
+---
+
+## Part III: Did the same material make all four stops? (1 study)
+
+The [Ship of Theseus study](theseus/README.md) repeated the square tour from the same ten starts, this time with virtual dye on one dense patch of each body. A pattern can match home even if most of the marked material missed a corner. We predicted that most worlds would not show a large advantage for the patch in both directions. None of the ten cleared the bar: more than one percentage point above each of three comparisons in both directions. The original square tour still missed its separate target.
+
+The count assumes proportional mixing and only checks the patch at the stops. See [every result](theseus/REPORT.md), [the run record](theseus/verification/RUN.md), [the Lean proof](theseus/lean/README.md) and [the offline replay instructions](theseus/README.md#check-it-offline).
 
 ---
 
