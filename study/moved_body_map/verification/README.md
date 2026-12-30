@@ -30,11 +30,17 @@ The checker's full output is [independent-check.json](independent-check.json).
 
 ## One single-cell genome replay note (world 56, south)
 
+**Correction:** The original explanation below is superseded by the [transport erratum](#erratum-added-after-the-run-genome-transport). The measured discrepancy stands; its cause is unknown.
+
 In `per_channel` genome transport, genome components 0 to 2 belong to channel 0, 3 to 5 to channel 1, and 6 to 8 to channel 2; each group divides by its own channel's density plus `1e-8`. The protocol masked `G_end` where *total* body density `A_end.sum(axis=0)` exceeds `1e-6`, rather than where that channel's own density exceeds `1e-6`.
 
 In `world 56, south` at cell `(row 18, col 40)`, total density is `8.0e-6` while channel 2's density is `6.7e-61`. At that empty-channel cell, genome component 8 differs by `2.04e-9` against the `1e-9` limit (even replaying in JAX on a different CPU differs by `1.13e-9` there, while `A_end` agrees to `9.8e-11`, `F_end` to `4.5e-14`, and `G_end` in world 61 agrees to `4.7e-14`).
 
 Tolerances are never widened after a run, so `independent-check.json` leaves world 56 marked invalid (9 valid worlds) while `score.json` scores all 10. **No study verdict or reading changes:** with world 56 treated as an open invalid slot, `world_follows` still passes (9 of 10, with 4 of 5 in `pulse` and 5 of 5 in `density`), `steers_and_feeds` still misses (at most 2 of 10), both controls still pass (9 of 10 each), every single direction still passes `follows` (8 or 9 of 10), and the reading is still `steers at a feeding cost`.
+
+## Erratum, added after the run: genome transport
+
+The pinned `per_channel` code in [`engine/neural_field.py`](../../../engine/neural_field.py) (`reintegrate`, lines 475 to 488) sums the arriving mass over the three channels and applies it to all 9 shared genome rows. There are no separate blocks of genome rows per channel (`g // 3`), and nothing is divided by one channel's density. The first two paragraphs of the world 56 note above say otherwise and are wrong: that explanation of the difference is unsupported. The measured values, the total-density mask and the decisions stand. World 56 is still invalid in the independent check, its cause is not established here, and no tolerance, code, data or score has changed.
 
 ## Machine logs
 

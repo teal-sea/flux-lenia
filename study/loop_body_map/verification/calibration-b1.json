@@ -1,0 +1,310 @@
+{
+ "schema": "loop-body-map-calibration/1",
+ "checks": {
+  "genome_matches_constants": true,
+  "all_published_map_digests_reproduced": true,
+  "one_step_within_1e-13": true,
+  "map_sum_within_1e-9": true,
+  "long_run_follows_series": true
+ },
+ "constants_sha256": "2f6fe04280b4d35722d4647a5a07d6e45f72ea73e1da62bc5db5ef27bab1fb75",
+ "published_maps": 30,
+ "maps_reproduced": 30,
+ "worst_one_step_abs": 8.881784197001252e-16,
+ "worst": {
+  "eaten": 8.881784197001252e-16,
+  "decayed": 2.220446049250313e-16,
+  "food_total": 0.0,
+  "fraction": 2.6020852139652106e-18,
+  "map_sum": 5.684341886080802e-14
+ },
+ "long_run": {
+  "steps": 1000,
+  "got": {
+   "body": 2724.0112276930577,
+   "food": 1219.8729441137475,
+   "share": 0.4820168396255448
+  },
+  "published": {
+   "body": 2723.955126050448,
+   "food": 1219.9290457563568,
+   "share": 0.48204741135506723
+  },
+  "body_rel": 2.0595655953803416e-05,
+  "food_rel": 4.598762756280461e-05,
+  "share_abs": 3.057172952242171e-05
+ },
+ "meals": [
+  {
+   "seed": 56,
+   "side": "Y",
+   "eaten": 0.0,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 0.0,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 56,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 57,
+   "side": "Y",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 57,
+   "side": "X",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 58,
+   "side": "Y",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 58,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 0.0,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 59,
+   "side": "Y",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 59,
+   "side": "X",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 60,
+   "side": "Y",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 60,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 51,
+   "side": "X",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 51,
+   "side": "Y",
+   "eaten": 6.661338147750939e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 52,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 52,
+   "side": "Y",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 1.3010426069826053e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 53,
+   "side": "X",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 53,
+   "side": "Y",
+   "eaten": 6.661338147750939e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 54,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 54,
+   "side": "Y",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 1.3010426069826053e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 55,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 55,
+   "side": "Y",
+   "eaten": 6.661338147750939e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 5.684341886080802e-14
+  },
+  {
+   "seed": 61,
+   "side": "X",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 61,
+   "side": "Y",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 62,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 0.0,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 62,
+   "side": "Y",
+   "eaten": 0.0,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 0.0,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 63,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 63,
+   "side": "Y",
+   "eaten": 4.440892098500626e-16,
+   "decayed": 2.220446049250313e-16,
+   "food_total": 0.0,
+   "fraction": 1.734723475976807e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 64,
+   "side": "X",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 64,
+   "side": "Y",
+   "eaten": 2.220446049250313e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 8.673617379884035e-19,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 65,
+   "side": "X",
+   "eaten": 8.881784197001252e-16,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 2.6020852139652106e-18,
+   "map_sum": 0.0
+  },
+  {
+   "seed": 65,
+   "side": "Y",
+   "eaten": 0.0,
+   "decayed": 0.0,
+   "food_total": 0.0,
+   "fraction": 0.0,
+   "map_sum": 0.0
+  }
+ ],
+ "numpy": "2.5.5"
+}
