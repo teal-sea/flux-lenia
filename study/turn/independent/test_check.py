@@ -109,9 +109,58 @@ class Captures(unittest.TestCase):
                                                      self.src["hosts"]["cw"]["F"])})
         self.fails("state_sha256")
 
+    def test_negative_A0(self):
+        h, o = self.src["hosts"]["cw"]["A"], self.src["hosts"]["ccw"]["A"]
+        bad = C.variants(h, o, 101, "cw")["swap"].copy()
+        self.assertEqual(bad[0, 0, 0], 0.0)
+        bad[0, 0, 0] = -5e-324          # an empty cell: inside every numerical tolerance
+        write_arm(self.folder, self.src, ("cw", "swap", "fork"), A0=bad)
+        self.fails("negative entry")
+
+    def test_timing_must_be_a_finite_number(self):
+        for bad in (True, float("inf"), "1"):
+            write_arm(self.folder, self.src, ("cw", "self", "fork"), meta_edit={"seconds": bad})
+            r = C.check_seed(self.tmp.name, self.src, fake_step)
+            self.assertFalse(r["valid"], bad)
+
     def test_missing_arm(self):
         (self.folder / "ccw_self_minus.npz").unlink()
         self.fails("ccw_self_minus: missing arm file")
+
+
+class Underflow(unittest.TestCase):
+    """Channel 2 of the donor holds the least float64; donor/total rounds to zero."""
+
+    def audit(self, host_cell):
+        rng = np.random.default_rng(5)
+        host, donor = rng.random((3, 4, 4)), rng.random((3, 4, 4))
+        host[:, 0, 0] = host_cell
+        donor[:, 0, 0] = [4.0, 0.0, 5e-324]
+        x = C.variants(host, donor, 101, "cw")["swap"]
+        self.assertEqual(x[2, 0, 0], 0.0)
+        # the old test asked for x > 0 and x == 0 at once, so it could never report this
+        self.assertEqual(int(((x > 0) & (x == 0)).sum()), 0)
+        return C.host_audit(host, donor, 101, "cw")
+
+    def test_avoidable_loss_is_refused(self):     # exact value: 4 least float64s
+        a = self.audit([8.0, 8.0, 0.0])
+        self.assertEqual(a["mixes"]["swap"]["positive_entries_zeroed"], 1)
+        self.assertEqual(a["mixes"]["tiny_swap"]["positive_entries_zeroed"], 1)
+        self.assertFalse(a["passes"])
+
+    def test_unavoidable_underflow_is_reported(self):   # exact value: a quarter of one
+        a = self.audit([0.5, 0.5, 0.0])
+        row = a["mixes"]["swap"]
+        self.assertEqual((row["positive_entries_zeroed"], row["positive_entries_underflow_unavoidable"]), (0, 1))
+        self.assertTrue(a["passes"], a)
+
+    def test_representable_subnormal_removed_is_refused(self):
+        h = np.ones((3, 4, 4))
+        h[0, 0, 0] = 5e-324
+        x = h.copy()
+        x[0, 0, 0] = 0.0
+        self.assertEqual(C.lost_support(x, h, h, 101, "cw", "self"), (1, 0))
+        self.assertEqual(C.lost_support(h, h, h, 101, "cw", "self"), (0, 0))
 
 
 class Pieces(unittest.TestCase):

@@ -18,7 +18,9 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -91,6 +93,43 @@ def variants(host, donor, seed, host_name):
     return {"self": host, "swap": swap, "flat": flat, "tiny_self": tiny(host), "tiny_swap": tiny(swap)}
 
 
+def lost_support(x, host, donor, seed, name, mix):
+    """Zeros in x where the construction has a positive entry, as (avoidable, unavoidable) counts.
+
+    Unavoidable means the exact rational value rounds to zero: at most half the least float64.
+    """
+    base = variants(host, donor, seed, name)
+    rho, rho_d = host.sum(axis=0), donor.sum(axis=0)
+    swapped = mix in ("swap", "tiny_swap")
+    use = (rho > 0) & (rho_d > 0)
+    if swapped:
+        support = np.where(use, donor > 0, host > 0)
+    elif mix == "flat":
+        share = base["swap"].sum(axis=(1, 2)) / base["swap"].sum()
+        support = np.where(rho > 0, share[:, None, None] > 0, host > 0)
+    else:
+        support = host > 0
+    if mix.startswith("tiny"):
+        z = np.random.default_rng(1000 * seed + HOSTS.index(name)).standard_normal(host.shape)
+        factor = 1.0 + 1e-9 * z
+        t = (base["swap" if swapped else "self"] * factor).sum(axis=0)
+    half = Fraction(1, 2 ** 1075)
+    counts = [0, 0]
+    for i in zip(*np.nonzero(support & (x == 0))):
+        c, cell = i[0], i[1:]
+        if swapped and use[cell]:
+            exact = Fraction(float(donor[i])) * Fraction(float(rho[cell])) / Fraction(float(rho_d[cell]))
+        elif mix == "flat" and rho[cell] > 0:
+            exact = Fraction(float(rho[cell])) * Fraction(float(share[c]))
+        else:
+            exact = Fraction(float(host[i]))
+        # a perturbation of an entry that is already representable must not remove it
+        if mix.startswith("tiny") and base["swap" if swapped else "self"][i] > 0 and t[cell] > 0:
+            exact *= Fraction(float(factor[i])) * Fraction(float(rho[cell])) / Fraction(float(t[cell]))
+        counts[int(exact <= half)] += 1
+    return tuple(counts)
+
+
 def moved(a, b):
     """Share of the host mass that changes channel; also the density weighted local gap."""
     return float(0.5 * np.abs(a - b).sum() / b.sum())
@@ -141,10 +180,11 @@ def host_audit(host, donor, seed, name):
            "host_positive_entries_below_1e-12": int(((host > 0) & (host < 1e-12)).sum()),
            "host_smallest_positive_entry": float(host[host > 0].min())}
     for mix, x in v.items():
-        source = v["swap"] if mix == "tiny_swap" else host if mix == "tiny_self" else x
         row = preservation(x, host)
         row["moved_from_host"] = moved(x, host)
-        row["positive_entries_zeroed"] = int(((source > 0) & (x == 0)).sum())
+        row["positive_entries_zeroed"], row["positive_entries_underflow_unavoidable"] = \
+            lost_support(x, host, donor, seed, name, mix)
+        row["subnormal_entries"] = int(((x > 0) & (x < np.finfo(np.float64).tiny)).sum())
         out["mixes"][mix] = row
     out["mixes"]["self"]["bit_exact_host"] = v["self"].tobytes() == host.tobytes()
     out["flat_channel_budget_residual"] = budget_residual(v["flat"], v["swap"])
@@ -298,7 +338,8 @@ def check_arm(folder, source, arm, expected, step):
     for key, value in want.items():
         require(meta.get(key) == value and type(meta.get(key)) is type(value), f"sidecar {key}")
     for key in ("seconds", "steady_seconds"):
-        require(isinstance(meta.get(key), (int, float)) and meta[key] >= 0, f"sidecar {key}")
+        v = meta.get(key)
+        require(type(v) in (int, float) and v >= 0 and (type(v) is int or math.isfinite(v)), f"sidecar {key}")
     end = meta.get("end_sha256")
     require(isinstance(end, str) and len(end) == 64, "sidecar end_sha256")
 
@@ -322,7 +363,9 @@ def check_arm(folder, source, arm, expected, step):
         require(A0.tobytes() == host_A.astype("<f8").tobytes(), "self is not the bit-exact host")
     err = np.abs(A0 - x)
     require(bool((err <= A0_TOL * np.abs(rho) + 1e-300).all()), "A0 differs from the rebuilt variant")
-    require(not ((x > 0) & (A0 <= 0)).any(), "a positive channel was removed or made negative")
+    require(not (A0 < 0).any(), "A0 has a negative entry")
+    avoidable, underflow = lost_support(A0, host_A, source["hosts"][other(host)]["A"], source["seed"], host, mix)
+    require(avoidable == 0, f"{avoidable} positive channel entries were removed")
     keep = preservation(A0, host_A)
     require(keep["float32_pixels_differing"] == 0, "displayed density differs from the host")
     require(keep["site_residual"] <= 1e-12 and keep["total_residual"] <= 1e-12, "density budget")
@@ -341,7 +384,7 @@ def check_arm(folder, source, arm, expected, step):
     predicted = step(A0, h["G"], h["F"], sensed)
     a1_error = float(np.abs(predicted - d["A1"]).max())
     require(a1_error <= A1_TOL, f"A1 differs from the replayed step by {a1_error:.3g}")
-    row = {"A0_max_error": float(err.max()), "A1_max_error": a1_error, "drift": drift,
+    row = {"positive_entries_underflow_unavoidable": underflow, "A0_max_error": float(err.max()), "A1_max_error": a1_error, "drift": drift,
            "state_sha256": meta["state_sha256"]}
     if probe == "fork":   # how far a wrong map (hold) would move A1
         wrong = step(A0, h["G"], h["F"], source["M"])
