@@ -4,8 +4,9 @@
     python -B study/theseus/viewer/build.py --practice --runs DIR --score SCORE --out PATH
 
 Reads the saved captures and the finished score, and writes one HTML file with no external
-requests. Every count on the page is recounted from the saved arrays first, and the build stops at
-the first disagreement. Without --practice it accepts only the ten study worlds. Needs NumPy.
+requests. The share in the ring at each stop and the share at every stop so far are recounted from the
+saved float64 states, and the build stops at the first disagreement. Room, pooled shares and shape
+results are read from the score. --out must be a new file. Without --practice it accepts only the ten study worlds. Needs NumPy.
 """
 from __future__ import annotations
 
@@ -101,7 +102,7 @@ def load_arm(folder: Path, seed: int, arm: str, world: dict, interval: int, prac
     need(np.array_equal(films["mark_body"][0], np.where(start, films["body"][0], 0))
          and films["mark_food"][0].max() == 0, f"{where}: the dye does not start as the round patch")
 
-    # Recount every number shown, from the states saved just before each filter.
+    # Recount the single visit and every stop shares, from the float64 states saved just before each filter.
     discs = {}
     for order in DIRECTIONS:
         p, q = COUNTER[order]
@@ -153,6 +154,17 @@ def direction_of(world: dict, row: dict) -> dict:
     return out
 
 
+def checked_panel(panel: dict, rows: list) -> dict:
+    """The verdict shown on the page, derived from the primary rows. A stale summary is refused."""
+    large = {s: [r["large"] for r in rows if r["seed"] == s] for s in SEEDS}
+    need(len(rows) == 20 and all(len(v) == 2 for v in large.values()), "a verdict needs both directions of all ten worlds")
+    above = sum(all(v) for v in large.values())
+    call = "contradicted" if above >= 6 else "supported" if len(SEEDS) - above >= 6 else "mixed"
+    for key, value in (("worlds_above", above), ("worlds_at_or_below", len(SEEDS) - above), ("prediction", call)):
+        need(panel[key] == value, f"panel {key} is {panel[key]!r}, the rows give {value!r}")
+    return {"worlds_above": above, "prediction": call}
+
+
 # ------------------------------- pictures -------------------------------
 def linear_codes(x, top):
     return np.rint(np.minimum(x / top, 1) * LEVELS).astype(np.uint8)
@@ -198,7 +210,8 @@ def build(runs: Path, score_path: Path, practice: bool) -> str:
             need(all(np.array_equal(arms[a]["films"][k][0], arms["home"]["films"][k][0]) for a in ARMS),
                  f"world {w['seed']}: copies start differently")
 
-    # One scale per kind of picture for the whole file. Nothing is clipped and nothing is rescaled.
+    # One scale per kind of picture for the whole file. Each top is at or above the largest
+    # recorded value. Low values can round to black; shares never come from these pictures.
     up = lambda v: math.ceil(v * 20) / 20
     top = {k: float(max(a["films"][k].max() for arms in loaded for a in arms.values())) for k in FILMS}
     top = {"body": up(top["body"]), "mark_body": up(top["mark_body"]),
@@ -222,7 +235,7 @@ def build(runs: Path, score_path: Path, practice: bool) -> str:
 
     data = {"practice": practice, "interval": interval, "ring": RING, "home": HOME_AT, "radius": RADIUS,
             "top": top, "cellFloor": cell_floor, "rulerFloor": ruler_floor, "knee": KNEE, "low": LOW, "levels": LEVELS,
-            "panel": score["panel"], "worlds": worlds}
+            "panel": None if practice else checked_panel(score["panel"], score["rows"]), "worlds": worlds}
     dump = lambda x: json.dumps(x, separators=(",", ":"), allow_nan=False)
     html = PAGE.replace("/*DATA*/", dump(data)).replace("/*BLOBS*/", dump(blobs))
     need("\u2013" not in html and "\u2014" not in html, "dash characters")
@@ -230,22 +243,33 @@ def build(runs: Path, score_path: Path, practice: bool) -> str:
     return html
 
 
+def write_new(out: Path, html: str) -> None:
+    """Write beside the target, then link it into place. Never replaces an existing file."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=out.parent, prefix=".viewer-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(html)
+        os.chmod(tmp, 0o644)
+        os.link(tmp, out)
+    except FileExistsError:
+        need(False, "--out already exists; it is kept, use a new path")
+    finally:
+        os.unlink(tmp)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True, help="a new file; an existing one is never replaced")
     ap.add_argument("--runs", type=Path, default=RESULTS / "runs")
     ap.add_argument("--score", type=Path, default=RESULTS / "score.json")
     ap.add_argument("--practice", action="store_true", help="outside world 99 only, labelled as rehearsal")
     a = ap.parse_args()
+    need(not os.path.lexists(a.out), "--out already exists; it is kept, use a new path")
     need(a.runs.is_dir() and a.score.is_file(), "runs folder or score file not found")
     need(not a.out.resolve().is_relative_to(a.runs.resolve()), "--out must be outside --runs")
     html = build(a.runs, a.score, a.practice)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=a.out.parent, prefix=".viewer-")
-    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
-    os.chmod(tmp, 0o644)
-    os.replace(tmp, a.out)
+    write_new(a.out, html)
     print(f"{a.out.name}: {len(html.encode()) / 1e6:.2f} MB, sha256 {hashlib.sha256(html.encode()).hexdigest()}")
 
 
@@ -586,9 +610,9 @@ $("cols").innerHTML=COLS.map(c=>`<figure class="col" data-c="${c}"><h2></h2><p c
   <div class="cups"><div class="cup" data-m="now"><canvas role="img"></canvas><div class="k now">here now</div><div class="v num"></div></div><div class="cup" data-m="all"><canvas role="img"></canvas><div class="k all">every stop so far</div><div class="v num"></div></div></div></div><p class="foot"></p></figure>`).join("");
 $("stops").innerHTML=STOP.map((s,k)=>`<button class="stop" type="button" data-k="${k}" style="left:${s*2.5}%"><b>${k===4?"<i>After </i><span>hold</span>":SL[k]}</b><span class="num">${whole(step(s))}</span></button>`).join("");
 const COL=Object.fromEntries([...document.querySelectorAll(".col")].map(e=>[e.dataset.c,e]));
-$("aboutpics").textContent=`A 128 by 128 grid, saved every ${whole(step(1))} updates. Playback shows those 41 saved pictures and nothing in between. The thin line is the edge of the body, at density 0.2. The small discs magnify the ring, one square per grid cell.`;
-$("tiny").innerHTML=rich(`Very small shares are printed as computed. They come from smooth amounts being split again and again, not from pieces anyone could count. The study checks its totals only to one part in 100 million, so read anything below 10${sup(-8)} as practically nothing, not as a precise amount.`+(RF<-8?" The ruler is shaded there.":""));
-put($("shade"),RF<-8?`<i></i>Shaded: below 10${sup(-8)}, finer than the study's own checks.`:"");
+$("aboutpics").textContent=`A 128 by 128 grid, saved every ${whole(step(1))} updates. Playback shows those 41 saved pictures and nothing in between. The thin line is the edge of the body, at density 0.2. The small discs magnify the ring, one square per grid cell. Pictures are rounded for display, and very faint amounts can turn black, so black does not mean zero. The printed shares come from the full 64 bit states, not from the pictures.`;
+$("tiny").innerHTML=rich(`Very small shares are printed as computed. They come from smooth amounts being split again and again, not from pieces anyone could count. The study accepts its totals if they agree within a fraction of 10${sup(-8)}, which is 10${sup(-6)} percent. That is a threshold for its checks. It is not an error bar or a detection limit, and it does not show that a smaller share is the same as zero.`+(RF<-8?" The ruler is shaded below it.":""));
+put($("shade"),RF<-8?`<i></i>Shaded: shares below 10${sup(-8)}, or 10${sup(-6)} percent, the threshold of the study's checks. This is not an error bar or a detection limit. A share here is not shown to be zero.`:"");
 $("key").innerHTML=[["now","here now"],["all","every stop so far"],["wrong","wrong order, every stop"],["still","map never moved, every stop"],["rest","rest of the dish, every stop"]].map(([k,t])=>`<span><svg viewBox="-7 -7 14 14" aria-hidden="true">${mark(k,0,0)}</svg>${t}</span>`).join("");
 
 /* ---------- words ---------- */
@@ -615,7 +639,7 @@ function paintField(c){
   const body=frame(arm,0,S.at),only=S.mode==="all"&&k>=0,L=S.view==="mark"?LUT["mark"+S.scale]:LUT[S.view],f=S.view==="body"?body:frame(arm,S.view==="food"?2:1,S.at);
   if(only)px32.fill(LUT.marklin[0]);else for(let i=0;i<N*N;i++)px32[i]=L[f[i]];
   if(only||(k>=0&&S.view==="mark")){
-    /* inside the ring, the exact state saved just before the filter replaces the film */
+    /* inside the ring, the state saved just before the filter, as float32 for display, replaces the film */
     const r=DATA.ring[order][k],v=disc(arm,order,k,only),o=(DATA.home[0]+r[0])*N+DATA.home[1]+r[1];
     RING.forEach(([y,x],i)=>{px32[o+y*N+x]=pack(shade(only?"all":"mark",level(v[i],S.scale)));});
   }

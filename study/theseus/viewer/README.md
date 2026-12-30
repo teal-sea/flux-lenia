@@ -11,11 +11,12 @@ Three pictures sit side by side: the driven run, the same run with the ring taki
 ## What is drawn
 
 - 41 saved pictures per run. Nothing is drawn between them, and nothing is counted between stops.
-- Inside the ring at a stop, the exact state saved just before the filter, as 32 bit numbers. Elsewhere, compressed pictures: dye in steps of about 0.009 above 0.02 per cell and even steps in powers of ten below it, body and food in 127 even steps.
-- One scale per kind of picture for the whole file, with nothing clipped. Dye in food has its own scale, stated on the page.
+- Inside the ring at a stop, the state saved just before the filter, converted from 64 to 32 bit numbers for display. Elsewhere, compressed pictures: dye in even steps above 0.02 per cell and in even steps of powers of ten below it, body and food in 127 even steps.
+- Very faint amounts can round to black, most of all in true brightness. Black does not mean zero. The printed shares come from the 64 bit states, never from the pictures.
+- One scale per kind of picture for the whole file. Dye in food has its own scale, stated on the page.
 - Every world is slid around the edgeless dish so its patch starts at the same place on screen.
 
-Small shares are never rounded to zero. The study checks its totals to one part in 100 million, so the ruler is shaded below that when it reaches so far.
+Printed shares are never rounded to zero. The ruler is shaded below a fraction of 1e-8, which is 1e-6 percent, when it reaches so far. That is the threshold the study uses to accept its totals. It is not an error bar or a detection limit, and it does not show that a smaller share is the same as zero.
 
 ## Build
 
@@ -27,7 +28,9 @@ Rehearsal on outside world 99, labelled as such on the page:
 
     python -B study/theseus/viewer/build.py --practice --runs DIR --score SCORE --out PATH
 
-The builder recounts every share from the arrays and compares it with the score, to one part in a billion of the share itself. It stops if a count, digest, clock, center or mode disagrees, or if a saved state is not the one before its filter. The same inputs give the same bytes. Edit the page inside `build.py`, not `index.html`.
+`--out` must be a new file. The builder never replaces an existing one, so build a revision to a new path.
+
+The builder recounts two kinds of share from the 64 bit states, marked and unmarked, in both ring orders: the share in the ring at each stop, and the share at every stop so far. Each must match the score to one part in a billion of the share itself. The leads and the ten world verdict are derived again from the score's rows, and a stale summary is refused. Room, pooled shares and shape results are read from the score, not recounted. The build also stops if a digest, clock, center or mode disagrees, or if a saved state is not the one before its filter. The same inputs give the same bytes. Edit the page inside `build.py`, not `index.html`.
 
 Keys: Space plays, left and right step, 1 to 5 choose a stop, V switches the count, B the brightness, D the direction, [ and ] the world.
 
