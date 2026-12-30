@@ -12,6 +12,10 @@ The replay ran in five parts of two worlds, and all five exited 0. The outer she
 
 The checker is a separate NumPy implementation ([../independent/](../independent/README.md)) that shares no code with the runner or scorer.
 
+## Independent check of the closest miss
+
+The [integer margin recount](MARGINS.md) was added after scoring. It starts from the saved checkpoint arrays and bounds the rank correlations without importing the scorer. For world 103 at the far corner the entire margin interval lies below zero. This checks the arithmetic given the saved values, not the numerical history that produced them.
+
 ## Runs
 
 Five guests each ran two worlds. All five exited 0 with Python 3.14.10, jax 0.12.1 and numpy 2.5.5, and each reported that its sources matched the frozen manifest. Logs: `guest-b1.txt` to `guest-b5.txt`. Calibration output: `calibration-b1.json` to `calibration-b5.json`, identical to each other with every check passed. The environments and the nine source files in the manifest were cross-checked afterwards.

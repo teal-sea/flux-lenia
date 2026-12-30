@@ -4,7 +4,7 @@ An inverted picture of the starting body (the frozen body map) is given to the f
 
 <img src="visuals/tour.gif" width="760" alt="Recorded clockwise and counterclockwise tours of an OSCILLIS body while the picture given to its food sensor slides round a square.">
 
-*One recorded example. The verdict below covers all ten worlds.*
+*World 103, chosen after scoring for the near miss. Cyan outlines the moving sensor input. Amber shows recorded body density. At the far corner the clockwise copy passes and the counterclockwise copy falls just short. Both pass the return check.*
 
 **Frozen primary check: fail, 7 of 10 worlds where 8 were needed.** All 20 loop runs passed the frozen return check; 73 of 80 waypoints were hit.
 
@@ -18,7 +18,8 @@ The frozen rule compares rank correlations at steps 16,000, 32,000, 48,000 and 8
 
 ## Read and check
 
-- [visuals/README.md](visuals/README.md): the tour animation and checkpoint image, with their separate build.
+- [How the figures were drawn](visuals/README.md): recorded frames, scale and build commands.
+- [Was the closest miss a rounding error?](verification/MARGINS.md) Recount the checkpoints with integer ranks and rational bounds.
 - [PROTOCOL.md](PROTOCOL.md): rules fixed before the test.
 - [REPORT.md](REPORT.md): results and post-hoc analysis.
 - [results/score.json](results/score.json): frozen scorer output.

@@ -10,7 +10,7 @@ We gave OSCILLIS a false food signal: an inverted picture of its own starting sh
 
 <img src="study/loop_body_map/visuals/tour.gif" width="760" alt="Recorded clockwise and counterclockwise tours of an OSCILLIS body while the picture given to its food sensor slides round a square.">
 
-*One recorded example. The counts above cover all ten new worlds, including the misses.*
+*World 103, chosen after scoring. Cyan outlines the moving input. Amber shows the simulated body. Watch the far corner at step 32,000: the counterclockwise copy on the right misses by [0.0017](study/loop_body_map/verification/MARGINS.md). Both copies pass the return check, even though the lower-right ring on the right is almost empty.*
 
 [Report](study/loop_body_map/REPORT.md) · [Protocol](study/loop_body_map/PROTOCOL.md) · [About the visuals](study/loop_body_map/visuals/README.md)
 
@@ -22,7 +22,7 @@ At each corner we asked: does the arrangement of dense and sparse regions look m
 
 <img src="study/loop_body_map/visuals/waypoints.png" width="760" alt="Static view of the square-loop checkpoints across the ten worlds in both directions, including missed checkpoints.">
 
-- **New: round a square and back.** Both directions completed in `7/10` worlds (`2/5` and `5/5` by group). That missed the requirement of `8/10` overall and at least 3 in each group. An [independent checker](study/loop_body_map/verification/README.md) replayed short sections and reproduced the score from the saved runs. [Protocol](study/loop_body_map/PROTOCOL.md) · [Score](study/loop_body_map/results/score.json) · [Report](study/loop_body_map/REPORT.md).
+- **New: round a square and back.** Both directions completed in `7/10` worlds (`2/5` and `5/5` by group). The rule required `8/10` overall and at least 3 per group. All seven misses occurred on the way out or around, four at the far corner. An [independent checker](study/loop_body_map/verification/README.md) replayed short sections and reproduced the score from the saved runs.
 
 | Square-loop measure | Result |
 | --- | --- |

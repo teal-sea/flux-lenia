@@ -40,7 +40,7 @@ All 7 misses happened on the way round, none at the return. Three worlds account
 | 101 | far corner, both directions | -0.1230 | match to the corner at least 0.20 above match to start |
 | 104 | `cw` first corner; `ccw` all three corners | -0.1631 | match to the corner at least 0.10 above every other corner |
 
-World 103 was the closest to being the eighth passing world: one waypoint, short on one condition by 0.0017. The threshold stays as written.
+World 103 was the closest to being the eighth passing world: one waypoint, short on one condition by 0.0017. The threshold stays as written. The [integer margin recount](verification/MARGINS.md) puts the entire interval below zero. [Watch the two copies](visuals/tour.gif) or [compare all 80 checkpoints](visuals/waypoints.png).
 
 ## Food after the tour
 
