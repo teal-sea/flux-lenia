@@ -6,13 +6,14 @@ Three pictures sit side by side: the driven run, the same run with the ring taki
 
 - **Here now / Every stop so far** changes what fills the ring. The second view shows only dye that never missed a stop, so everything outside the ring is empty. That dye left the count, not the dish.
 - **True brightness / Powers of ten** changes the brightness scale. True brightness is linear in amount. Powers of ten reveals faint dye.
-- **The bar** shows both counts at actual size. **The ruler** shows them in powers of ten beside the wrong order, the unmoved map and the rest of the dish.
+- **The bar** shows both counts at actual size, with no minimum width, so a tiny share can be thinner than a pixel can show. **The ruler** shows them in powers of ten beside the wrong order, the unmoved map and the rest of the dish.
 
 ## What is drawn
 
 - 41 saved pictures per run. Nothing is drawn between them, and nothing is counted between stops.
-- Inside the ring at a stop, the state saved just before the filter, converted from 64 to 32 bit numbers for display. Elsewhere, compressed pictures: dye in even steps above 0.02 per cell and in even steps of powers of ten below it, body and food in 127 even steps.
-- Very faint amounts can round to black, most of all in true brightness. Black does not mean zero. The printed shares come from the 64 bit states, never from the pictures.
+- Inside the ring at a stop, the state saved just before the filter, kept as 64 bit numbers. Elsewhere, compressed pictures: dye in even steps above 0.02 per cell and in even steps of powers of ten below it, body and food in 127 even steps.
+- Very faint amounts can round to black, most of all in true brightness. Black does not mean zero.
+- Two sources of numbers. The shares in the ring, here now and at every stop so far, come from the 64 bit states. The whole dish figures for dye in body and in food are sums of the saved pictures, which hold 32 bit numbers.
 - One scale per kind of picture for the whole file. Dye in food has its own scale, stated on the page.
 - Every world is slid around the edgeless dish so its patch starts at the same place on screen.
 
