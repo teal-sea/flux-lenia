@@ -1,0 +1,131 @@
+{
+ "lane": "flash",
+ "input": "study/light/results/flash/raw/collect.tar.gz!results.tar.gz!screen/",
+ "run_mode": "screen",
+ "headline": "Two bodies, one signal",
+ "recorded_steps": [
+  0,
+  32,
+  64,
+  96,
+  128,
+  160,
+  192,
+  224,
+  256,
+  288
+ ],
+ "video_frames_per_recorded_step": {
+  "0": 8,
+  "32": 8,
+  "64": 8,
+  "96": 8,
+  "128": 8,
+  "160": 8,
+  "192": 8,
+  "224": 8,
+  "256": 8,
+  "288": 24
+ },
+ "fps": 12,
+ "seconds": 6.0,
+ "final_hold_seconds": 2.0,
+ "size": [
+  1920,
+  1080
+ ],
+ "timing": "sample and hold; no interpolated or generated states",
+ "paths": "straight segments joining recorded centers, up to the shown step",
+ "axes": "row y down, column x right, periodic edges",
+ "brightness": {
+  "rule": "(mass / vmax) ** gamma, clipped at 1, same for all panels",
+  "vmax": 5.0355669646873125,
+  "gamma": 0.6,
+  "source": "8-bit PNG channels rescaled to the recorded channel mass at each step"
+ },
+ "panels": [
+  {
+   "case": "PAIR_dark",
+   "label": "No light",
+   "condition": "Dark throughout",
+   "lamp_yx": null,
+   "light_on_off_steps": null,
+   "clipped_cell_fraction": 0.000115966796875,
+   "step0_peak_relative_error_vs_init": 0.006259450240051487,
+   "sources": {
+    "PAIR_dark/meta.json": "a1370ce89932f5d84aa5df947ec4e3a9ebcfe65296478eacb5e2602ab8eedd7c",
+    "PAIR_dark/series.npz": "3da1c556f7db08dc2b200218b54cd9fb276774a95ca623a8f79813318c4f8e7c",
+    "PAIR_dark/init.npz": "ee69a0974cca3b0f2ca23cb1b4cfef53334f8666a66e1926e1f6353dd5b75e26",
+    "PAIR_dark/frame_0000.png": "06a373ad1df2d028119f695fc1e40e034932c0bbff6afa88c657470997cd2453",
+    "PAIR_dark/frame_0032.png": "13ded8493dbe0199308b75599faf9212a6efb5ff96d6c35885ea394a15458e8b",
+    "PAIR_dark/frame_0064.png": "9042743c19e08c42bc759d1196d120c2145135f4e10d71600ea44323aa813588",
+    "PAIR_dark/frame_0096.png": "c8c8eafe051d69d5382d3711c813bd4ed672ab2a0c39583d29959bc9ab3df3e9",
+    "PAIR_dark/frame_0128.png": "1580971c52999a21965fa6668a51f07b037b03b04af2739a9f00b4c5426573d7",
+    "PAIR_dark/frame_0160.png": "cfb09bb58792a1fff41529ba710b211320775b0a939130c8843941b554a77810",
+    "PAIR_dark/frame_0192.png": "ffb3c08fe59654a759b6d3b9a708e727ccb2b57b1133c76fb170d7785f50e152",
+    "PAIR_dark/frame_0224.png": "37eac2ded71132aaef413c7eb839914a28bfa6c37d07f7408a5b17292d1d937c",
+    "PAIR_dark/frame_0256.png": "b092dadd30b29e284ba2d4d9278dfcac1602c46ea150bb4aa9d3b12dc3fa812b",
+    "PAIR_dark/frame_0288.png": "80d0fa59836c5758ba8e9b759f8550d3e8eecca80d50da4960676c2f5953ad35"
+   }
+  },
+  {
+   "case": "PAIR_flash_t032",
+   "label": "Flash at step 32",
+   "condition": "Uniform light, steps 32 to 40",
+   "lamp_yx": null,
+   "light_on_off_steps": [
+    32,
+    40
+   ],
+   "clipped_cell_fraction": 0.000140380859375,
+   "step0_peak_relative_error_vs_init": 0.006259450240051487,
+   "sources": {
+    "PAIR_flash_t032/meta.json": "0d7270abaae06671e374bbdda476751349ff33ec8d221f092e8eaf96215fb201",
+    "PAIR_flash_t032/series.npz": "a696b068646afe77b5ca030b36edf9218252bd8aa514b9fff6269d688dba7965",
+    "PAIR_flash_t032/init.npz": "ee69a0974cca3b0f2ca23cb1b4cfef53334f8666a66e1926e1f6353dd5b75e26",
+    "PAIR_flash_t032/frame_0000.png": "06a373ad1df2d028119f695fc1e40e034932c0bbff6afa88c657470997cd2453",
+    "PAIR_flash_t032/frame_0032.png": "13ded8493dbe0199308b75599faf9212a6efb5ff96d6c35885ea394a15458e8b",
+    "PAIR_flash_t032/frame_0064.png": "8b7ff0f7017d27d1cbb2df256cf58a68bb8f75980f0d5c33c26f70d7f2f3bfb5",
+    "PAIR_flash_t032/frame_0096.png": "ead7fd2cf85b46b99d69649878c5702e2d4294cbacfaaabc78ab3f869524eb39",
+    "PAIR_flash_t032/frame_0128.png": "95945bcce444563439d56738ed48d9d5ace8ab55b009bd191f44d9c317e25897",
+    "PAIR_flash_t032/frame_0160.png": "e66a6b69d73c13831ad8bae6e77b949a965fb86567d5c8bdbe32029e5255587f",
+    "PAIR_flash_t032/frame_0192.png": "b4e73a6c525b3c46bd3b321b61a521b36b1919f5fa7c6dda894ffb547b005fd6",
+    "PAIR_flash_t032/frame_0224.png": "35ce5edefc56265ba2e54d3b19dcce707e3e4066e62077a429c6b514916a5f11",
+    "PAIR_flash_t032/frame_0256.png": "4052ca6372b15ef2e32e8c76a3dd9b743a2b301c00ed8911fcf0e7e2cb73f678",
+    "PAIR_flash_t032/frame_0288.png": "9587b62f9314b0598f885663019d7ae95dc7a7081ddfca6b7c06ed48a752f96f"
+   }
+  },
+  {
+   "case": "PAIR_flash_t224",
+   "label": "Flash at step 224",
+   "condition": "Uniform light, steps 224 to 232",
+   "lamp_yx": null,
+   "light_on_off_steps": [
+    224,
+    232
+   ],
+   "clipped_cell_fraction": 6.103515625e-05,
+   "step0_peak_relative_error_vs_init": 0.006259450240051487,
+   "sources": {
+    "PAIR_flash_t224/meta.json": "15e1b5283c67481d3c145d6037951c4c08d8d31c2b495226585fba19e9737256",
+    "PAIR_flash_t224/series.npz": "a159bb8475e7c998501399c1026b4af401a59307a8c2964306436e21d1013e2d",
+    "PAIR_flash_t224/init.npz": "ee69a0974cca3b0f2ca23cb1b4cfef53334f8666a66e1926e1f6353dd5b75e26",
+    "PAIR_flash_t224/frame_0000.png": "06a373ad1df2d028119f695fc1e40e034932c0bbff6afa88c657470997cd2453",
+    "PAIR_flash_t224/frame_0032.png": "13ded8493dbe0199308b75599faf9212a6efb5ff96d6c35885ea394a15458e8b",
+    "PAIR_flash_t224/frame_0064.png": "9042743c19e08c42bc759d1196d120c2145135f4e10d71600ea44323aa813588",
+    "PAIR_flash_t224/frame_0096.png": "c8c8eafe051d69d5382d3711c813bd4ed672ab2a0c39583d29959bc9ab3df3e9",
+    "PAIR_flash_t224/frame_0128.png": "1580971c52999a21965fa6668a51f07b037b03b04af2739a9f00b4c5426573d7",
+    "PAIR_flash_t224/frame_0160.png": "cfb09bb58792a1fff41529ba710b211320775b0a939130c8843941b554a77810",
+    "PAIR_flash_t224/frame_0192.png": "ffb3c08fe59654a759b6d3b9a708e727ccb2b57b1133c76fb170d7785f50e152",
+    "PAIR_flash_t224/frame_0224.png": "37eac2ded71132aaef413c7eb839914a28bfa6c37d07f7408a5b17292d1d937c",
+    "PAIR_flash_t224/frame_0256.png": "acea7c6c040847e9edd30753b5495ad31d25928368617c7b846733462d68c36d",
+    "PAIR_flash_t224/frame_0288.png": "a3e78cfb9524a37be62a1bf47cb040302563a0967fe58be85d5cad5903d54408"
+   }
+  }
+ ],
+ "renderer_sha256": "9373c72c4bad6fc82917520ada3687fbb649f860e565fc33eaa8ca2939b9e6e0",
+ "outputs": {
+  "reel.mp4": "ededdcbfefcf10aafa76b122364bb8eabe84796208241c14314269cba26ed800",
+  "end.png": "887253b16cad6fe5497ef4aa670e3d1617e66c41fe1a0e5edf60445ef39a1f5b"
+ }
+}

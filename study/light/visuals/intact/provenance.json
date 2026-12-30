@@ -1,0 +1,265 @@
+{
+  "inputs": {
+    "study/light/results/intact/raw/collect.tar.gz": "ac9bc93e960ec29519fe892b0fcec63d625fb4071494b60a5be8363e80676432",
+    "study/light/results/intact/scored/score.json": "00899a4c15499693141bcd09ff0f2f28a249dfc875603bbebc27b9c79ba59a22"
+  },
+  "measurements": {
+    "best_intact_whole": {
+      "full": {
+        "closure_percent": 0.5473669251057938,
+        "contrast": "SPECIES_016_NODULUS__3101__edge__pW"
+      },
+      "immutable": {
+        "closure_percent": 0.8913751042744836,
+        "contrast": "SPECIES_008_TENDRIL__3101__edge__pW"
+      }
+    },
+    "displayed_comparisons": {
+      "SPECIES_008_TENDRIL": {
+        "blind": {
+          "dark": {
+            "closure": -0.002007798466284282,
+            "displacement_cells": [
+              -0.07898681602775781,
+              -0.3650407247032774
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.93943842824376,
+            "projection_cells": -0.07646987062641122
+          },
+          "gain": 0.013291974537684732,
+          "lamp": {
+            "closure": 0.01128417607140045,
+            "displacement_cells": [
+              0.43933570518606757,
+              -0.010886181494441871
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.93943842824376,
+            "projection_cells": 0.4394002814676359
+          },
+          "met": false,
+          "projection_gain_cells": 0.5158701520940471
+        },
+        "body_failures": {},
+        "dark_body_failures": {},
+        "evaluable": true,
+        "intact_signal": false,
+        "whole": {
+          "dark": {
+            "closure": -0.0016154841361594914,
+            "displacement_cells": [
+              -0.0634228254605631,
+              -0.3505212030948499
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.592936684454095,
+            "projection_cells": -0.06075271452010366
+          },
+          "gain": 0.009399202687823712,
+          "lamp": {
+            "closure": 0.00778371855166422,
+            "displacement_cells": [
+              0.30015177549608296,
+              -0.035151265568330814
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.592936684454095,
+            "projection_cells": 0.30041066095735663
+          },
+          "met": false,
+          "projection_gain_cells": 0.3611633754774603
+        }
+      },
+      "SPECIES_016_NODULUS": {
+        "blind": {
+          "dark": {
+            "closure": 0.0022127543687827044,
+            "displacement_cells": [
+              0.08775654176465508,
+              -0.2300113999951492
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.413414308742546,
+            "projection_cells": 0.085694279848175
+          },
+          "gain": -0.004764543727009605,
+          "lamp": {
+            "closure": -0.002551789358226901,
+            "displacement_cells": [
+              -0.09824836130258063,
+              0.025775563774637078
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.413414308742546,
+            "projection_cells": -0.09801371820554847
+          },
+          "met": false,
+          "projection_gain_cells": -0.18370799805372345
+        },
+        "body_failures": {},
+        "dark_body_failures": {},
+        "evaluable": true,
+        "intact_signal": false,
+        "whole": {
+          "dark": {
+            "closure": 0.004247023402185714,
+            "displacement_cells": [
+              0.1643266371262797,
+              -0.2517686082652304
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.23984541735043,
+            "projection_cells": 0.16324253959362509
+          },
+          "gain": -0.010304849707675895,
+          "lamp": {
+            "closure": -0.006057826305490181,
+            "displacement_cells": [
+              -0.23036134451654533,
+              -0.1910678926371574
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.23984541735043,
+            "projection_cells": -0.23118078666094763
+          },
+          "met": false,
+          "projection_gain_cells": -0.3944233262545727
+        }
+      },
+      "SPECIES_029_BIFIDA": {
+        "blind": {
+          "dark": {
+            "closure": -0.0035780582871380797,
+            "displacement_cells": [
+              -0.1391740242855164,
+              0.028343489328356952
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.87774846279469,
+            "projection_cells": -0.1390962778723199
+          },
+          "gain": 0.0007438130679360616,
+          "lamp": {
+            "closure": -0.002834245219202018,
+            "displacement_cells": [
+              -0.11006966126009843,
+              -0.03747113885525266
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.87774846279469,
+            "projection_cells": -0.11017135326155254
+          },
+          "met": false,
+          "projection_gain_cells": 0.028924924610767358
+        },
+        "body_failures": {},
+        "dark_body_failures": {},
+        "evaluable": true,
+        "intact_signal": false,
+        "whole": {
+          "dark": {
+            "closure": 0.0012286075273145358,
+            "displacement_cells": [
+              0.047711420337527954,
+              -0.05251381460484339
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.70281886735145,
+            "projection_cells": 0.04758639915258375
+          },
+          "gain": 0.001341953561442954,
+          "lamp": {
+            "closure": 0.00257056108875749,
+            "displacement_cells": [
+              0.10032694034723733,
+              -0.17855751651222818
+            ],
+            "geometry": "ok",
+            "initial_distance_cells": 38.70281886735145,
+            "projection_cells": 0.09990201825587039
+          },
+          "met": false,
+          "projection_gain_cells": 0.05231561910328664
+        }
+      }
+    },
+    "immutable_body_pass": 30,
+    "immutable_intact_signal": 0,
+    "immutable_total": 36,
+    "source": "study/light/results/intact/scored/score.json"
+  },
+  "members_sha256": {
+    "screen/frames/SPECIES_008_TENDRIL__3101__scattered__dark__off.npz": "4e545c34ee7657cbf362432818faf96ee1e3f9a072b382c44bbf34e9898ecd0d",
+    "screen/frames/SPECIES_008_TENDRIL__3101__scattered__immutable__pS.npz": "7d8d2acb1d2262172dab81228df1c1ff679cd87f074134d0d86966f177b6b42a",
+    "screen/frames/SPECIES_016_NODULUS__3101__scattered__dark__off.npz": "1a3902cb122b26f17bd7915806f1b2fab51c98b790307618358167aa134ebe55",
+    "screen/frames/SPECIES_016_NODULUS__3101__scattered__immutable__pS.npz": "0e20f1b3c2d30d79912003345754eb756a29364696e5400ca7270833fcc699be",
+    "screen/frames/SPECIES_029_BIFIDA__3101__scattered__dark__off.npz": "6f1f9fcf435e19f0eb156328d4303e2f4c7af7b2e45b3a59f0b32862c273b705",
+    "screen/frames/SPECIES_029_BIFIDA__3101__scattered__immutable__pS.npz": "5c7cbe5069deae2346df10705cf3d558be329c527b5000fa4a396ab542d4e342",
+    "screen/records/SPECIES_008_TENDRIL__3101__scattered__dark__off.json": "00592b37ac1aa5a3080dd3b8b16955ff87a4aef0915b7f47bb68d16943d9cc07",
+    "screen/records/SPECIES_008_TENDRIL__3101__scattered__immutable__pS.json": "48aff7732c5eb4dd3c81e0454d9b288452dacb6b8b9780925d28d5ca9e67ea6a",
+    "screen/records/SPECIES_016_NODULUS__3101__scattered__dark__off.json": "38d25eda8d291be3e8d18189dcb545d935ec011865d2406737322448c035b701",
+    "screen/records/SPECIES_016_NODULUS__3101__scattered__immutable__pS.json": "8322e51112359605a7b0f4328903742d51d21ac6a8b9d005cc61d0037fcaf09d",
+    "screen/records/SPECIES_029_BIFIDA__3101__scattered__dark__off.json": "54294328d0d575e7c1da990e35f0471d42ad9c1816cdbd12f409ba8262703bfe",
+    "screen/records/SPECIES_029_BIFIDA__3101__scattered__immutable__pS.json": "26c746bcc4cd30966b06dba2f9bda647cff4b71cfb9623eb253dd841f0156278"
+  },
+  "nested_archive": {
+    "member": "results.tar.gz",
+    "sha256": "51f762e4f86cf146bd085ae2ae6933ebc92d17e41edc3567af01453d52e9d76f"
+  },
+  "outputs_sha256": {
+    "hosts.gif": "b4f79682ad0612a016e37089de6f18abc6768aef67888716f7a2c8388c455b92",
+    "overview.png": "209c283f21e6e7459c8823c0d42a8a7556ff0c3c9ec60231e13ed221fb54248d"
+  },
+  "rendering": {
+    "color": "linear BG to FG per species, fixed over arms and times",
+    "duration_ms": [
+      1200,
+      1200,
+      1200,
+      1200,
+      2400
+    ],
+    "field": "whole density only",
+    "font": "Pillow bundled default scalable font",
+    "restoration": "uint8 / 255 * JSON timeseries peak for each field and frame",
+    "scale_max_by_species": {
+      "SPECIES_008_TENDRIL": 6.130339563582293,
+      "SPECIES_016_NODULUS": 2.283905404091395,
+      "SPECIES_029_BIFIDA": 1.6381742034187878
+    },
+    "size_gif": [
+      760,
+      1130
+    ],
+    "size_overview": [
+      760,
+      890
+    ],
+    "spatial_mapping": "full 128x128 grid, x right/y down, nearest neighbor; fixed coordinates; no cropping, centering or motion interpolation",
+    "steps": [
+      0,
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "schema": "intact-visuals-v1",
+  "selection": {
+    "lamp": "pS",
+    "layout": "scattered",
+    "rule": "All three admitted hosts, first registered seed, same scattered layout and pS direction. No separate per-species choice.",
+    "seed": 3101,
+    "species": [
+      "SPECIES_008_TENDRIL",
+      "SPECIES_016_NODULUS",
+      "SPECIES_029_BIFIDA"
+    ],
+    "status": "post hoc illustration, not preregistered or best-ranked"
+  },
+  "software": {
+    "numpy": "2.5.2",
+    "pillow": "13.0.0"
+  }
+}

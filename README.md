@@ -2,19 +2,76 @@
 
 A continuous cellular automaton where simulated creatures move, eat and divide in a closed dish. Food becomes body mass, and decay turns it back into food. A small network with fixed random weights controls movement. Nothing is trained.
 
-**Can you steer a creature without moving its food?** For OSCILLIS, we replaced the signal at its food sensor with an inverted picture of its own starting shape. The body followed that picture across the dish. On a harder [square route](study/loop_body_map/REPORT.md), it matched the starting pattern at the end of every tour but sometimes missed a corner along the way.
+## Move what a creature senses, not its food
 
-[Reproduce the results](#reproduce) · [Browse 16 studies](study/README.md) · [How the simulator works](#how-the-dynamics-work)
+We gave OSCILLIS a false food signal: an inverted picture of its own starting shape. Then we slid that picture around a square, one cell every 500 steps. The simulator still let the real food diffuse and the body eat it. The controller had never been trained to follow a route.
+
+**All 20 tours passed the pattern check back at the start. Only 15 hit every checkpoint on the way.** We tested both directions from each of ten starting worlds. Seven worlds passed both ways, short of the eight required.
+
+<img src="study/loop_body_map/visuals/tour.gif" width="760" alt="Recorded clockwise and counterclockwise tours of an OSCILLIS body while the picture given to its food sensor slides round a square.">
+
+*One recorded example. The counts above cover all ten new worlds, including the misses.*
+
+[Report](study/loop_body_map/REPORT.md) · [Protocol](study/loop_body_map/PROTOCOL.md) · [About the visuals](study/loop_body_map/visuals/README.md)
+
+[16 OSCILLIS studies](study/README.md) · [Light studies](#does-it-matter-which-part-senses-light) · [Reproduce](#reproduce) · [How the simulator works](#how-the-dynamics-work)
+
+## Round the square
+
+At each corner we asked: does the arrangement of dense and sparse regions look more like the starting pattern placed here than at the other corners? We scored three turns at steps 16,000, 32,000 and 48,000. The map reached home at step 63,501. The fourth leg ended at 64,000, followed by a 16,000-step hold before we scored the return. The [exact thresholds](study/loop_body_map/PROTOCOL.md#quantities) apply at those four moments, not between them.
+
+<img src="study/loop_body_map/visuals/waypoints.png" width="760" alt="Static view of the square-loop checkpoints across the ten worlds in both directions, including missed checkpoints.">
+
+- **New: round a square and back.** Both directions completed in `7/10` worlds (`2/5` and `5/5` by group). That missed the requirement of `8/10` overall and at least 3 in each group. An [independent checker](study/loop_body_map/verification/README.md) replayed short sections and reproduced the score from the saved runs. [Protocol](study/loop_body_map/PROTOCOL.md) · [Score](study/loop_body_map/results/score.json) · [Report](study/loop_body_map/REPORT.md).
+
+| Square-loop measure | Result |
+| --- | --- |
+| Both directions completed (primary; `8` and 3 per group needed) | **`7/10`** worlds (`2/5`, `5/5`): missed |
+| Single tours completed / waypoints hit | `15/20` / `73/80` |
+| Final body pattern matched home after the hold | `20/20` tours |
+| Both loops completed and each body left at most `5%` more food than with the unmoved map | `6/10` worlds |
+| Unmoved map held the body / stood in for real sensing | `10/10` / `7/10` worlds |
+
+The final pattern hit measures how closely the arrangement of denser and thinner regions resembles the starting pattern. It does not mean all the mass returned to its original position. The median circular center-of-mass offset was `17.15` cells, compared with `10.6` even when the map stayed still. [See the pattern and the mass side by side](study/loop_body_map/figures/return_vs_com.png). The two directions share one starting world, so they are not independent trials.
+
+## Before the square: a straight slide
 
 ![Four copies of OSCILLIS world 57 after a straight slide north, east, south or west. Warm colors show body density, dotted outlines mark the start and cyan outlines mark the target.](docs/figures/hero.svg)
 
 *The [straight slide](study/gradual_body_map/README.md), not the square route. World 57 is shown. On worlds 56 to 65, the best pattern match finished within 2.2 cells of the target in all 40 runs, measured after scoring. The 2,736 comparisons are two scorings of the same records, not a second simulation.*
 
+| Sudden 32-cell jump (`study/moved_body_map`) | Gradual 1-cell / 500-step slide (`study/gradual_body_map`) |
+| --- | --- |
+| ![Bodies after a sudden 32-cell map jump](study/moved_body_map/figures/bodies.png) | ![Gradual slide vs sudden jump](study/gradual_body_map/figures/comparison.png) |
+
+*Left: the sudden jump. Right: the gradual slide compared with the jump.*
+
+## Does it matter which part senses light?
+
+Two separate light studies, apart from the 16-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
+
+Moving the same light sensitivity from the middle of a simulated pattern to its edge changed where the material ended up. In the [held-out light study](study/light/results/fable/FINDINGS.md), edge sensing beat core sensing on whole-pattern approach in **11 of 12 matched starts**, by a median **5.38 percentage points**. Scattered sensing passed the rule for moving initially blind material in **5 of 12 starts** (10 required). No intact swimmer was demonstrated: 11 starts were already unsuitable, and the remaining pattern split even in darkness.
+
+<img src="study/light/visuals/placement.gif" width="760" alt="Five saved steps of three copies of start 2101 under a north lamp. The same 40% sensing mass starts in the core, at the edge or scattered. Blue means zero local sensitivity, amber means full sensitivity and pale means 40%. The scattered copy turns pale as the material mixes.">
+
+*Watch the speckles in the right dish fade. The white ring marks the lamp. This is one held-out example, not the average: for this particular lamp, the core beat the edge.*
+
+[See all 12 starts](study/light/results/fable/FINDINGS.md) · [Static comparison](study/light/visuals/mixing.png) · [Study and film](study/light/README.md) · [Offline replay](study/light/REPLAY.md)
+
+### Can a sighted minority steer the rest?
+
+Only **3 of 31** simulated species stayed intact on both dark starts. We gave 40% of each body's mass the ability to sense light and kept the other 60% blind. In **30 of 36** trials the body stayed together at every check. **None passed the steering test.** Even with all the mass sensing light, the best intact approach closed just **0.55%** of the distance to the lamp. The test required more than **5%**.
+
+<img src="study/light/visuals/intact/hosts.gif" width="600" alt="Five saved observations compare Tendril, Nodulus and Bifida. On the left, 40% of the mass senses a lamp to the south. On the right, the same starting bodies remain in darkness. Their shapes change without demonstrated steering.">
+
+*Compare each row across the two columns. Both show total density, not which material can see. These examples use the same start and scattered layout for each species. The 36 trials reuse six starts across two layouts and three lamp directions.*
+
+[Follow-up findings and controls](study/light/results/intact/FINDINGS.md) · [Results overview](study/light/visuals/intact/overview.png) · [Offline replay](study/light/REPLAY_INTACT.md)
+
 ## What the experiments show
 
 - **Mass stays in the dish.** Each cell distributes its mass among neighboring cells. What one cell gains, another cell or the food supply loses. In the 50,000-step steering studies, the largest relative change in total mass was `1.1e-14`.
 - **A map of the creature's own body, fed to its food sensor, can hold and move it ([`study/`](study/README.md), 16 studies, 9 on sensor cues and steering).** Frozen at the start, it can be jumped or slid 32 cells and the body mostly follows. This was shown on reused worlds `56` to `65`.
-- **New: round a square and back.** Both directions completed in `7/10` worlds (`2/5` and `5/5` by group). That missed the requirement of `8/10` overall and at least 3 in each group. An [independent checker](study/loop_body_map/verification/README.md) replayed short sections and reproduced the score from the saved runs. [Protocol](study/loop_body_map/PROTOCOL.md) · [Score](study/loop_body_map/results/score.json) · [Report](study/loop_body_map/REPORT.md).
 - **Two-lineage selection and genome turnover ([`docs/`](docs/GPU-CAMPAIGN-2026-11-18.md), [`dragnet/`](dragnet/REPLAY.md)).** Replacing mean genome advection with exact per-channel transport removed an earlier `10`-point neutral drift artifact (`<= 3.4e-15`). Across a 7,173-run 30-species scan and 300,000-step horizons, OSCILLIS met the takeover rule with food sensing both on and off (opposite winners), and sensing did not significantly raise the 30-species selection count (`p = 0.1185`). A setup with localized boundary mutation and a chase term sustained genome-vector turnover in `5/5` unseen worlds.
 - **Misses stay listed beside passes.** Sensor and steering protocols were committed locally before their test runs (not a public preregistration). See each study for what its independent check covers.
 
@@ -34,6 +91,8 @@ The sensor and steering studies fixed their decision rules before running their 
 | Sudden 32-cell map jump (50k steps) | Does shifting the frozen starting body map 32 cells steer the creature? | 10 lifelong worlds x 6 copies | **steers (`10/10` worlds, `36/40` runs; independent check: 9 worlds confirmed, 1 unknown)**; joint follow-and-feed rule (within `5%`) **missed (`2/10`)** | [`moved_body_map`](study/moved_body_map/README.md) |
 | Gradual 32-cell map slide (50k steps) | Does sliding the frozen map 1 cell per 500 steps eliminate the feeding cost? | 10 lifelong worlds x 6 copies | **follows (`10/10` worlds, `39/40` runs)**; joint follow-and-feed rule (within `5%`) **missed (`7/10`, `8` needed)**; median extra food left `+1.6%` | [`gradual_body_map`](study/gradual_body_map/README.md) |
 | Square loop on worlds new to steering (80k steps) | Does the body follow the map round a 32-cell square, both ways, and return? | 10 new worlds x 5 copies | **missed (`7/10` worlds; `8` needed, 3 per group)**; independent replay agrees | [`loop_body_map`](study/loop_body_map/README.md) |
+| Light-sensitivity placement | Does it matter where the same 40% of mass starts sensing light? | One-start discovery; 12 matched held-out starts | Edge beat core for the whole pattern: **`11/12`, median `+5.38 pp`**. Scattered sensing missed the initially blind-material rule: **`5/12`**, `10` required. No intact swimmer. | [Light study](study/light/README.md), [held-out report](study/light/results/fable/FINDINGS.md) |
+| Intact-host light follow-up | Can a permanently light-sensitive minority steer a blind majority? | 31 candidate types × 2 dark starts; 6 admitted starts reused across 2 layouts and 3 lamps | **`3/31`** passed both dark starts. **`30/36`** minority trials stayed intact; **`0/36`** met the steering rule. Full-body sensing also missed. | [Follow-up findings](study/light/results/intact/FINDINGS.md), [offline replay](study/light/REPLAY_INTACT.md) |
 | Genome turnover at 300k steps | Does localized boundary mutation sustain genome-vector turnover on new worlds? | 96-run search + 5 unseen worlds | **passed (`5/5` worlds with local food, `4/5` map-wide)**; engineered mutation rule, control without chase also turned over in `5/5` | [`dragnet/REPLAY.md`](dragnet/REPLAY.md), [`OSCILLIS-CONFIRM`](docs/OSCILLIS-CONFIRM.md) |
 | Chase reversal | Does changing which side chases change who wins? | 80 OSCILLIS matchups x 3 chase settings x 2 positions, from 5 source histories | **supported**: reversing the rule changed the winner in `51/80`, `49` of them toward the side newly pushed away; its direction, not tracked movement, was tested | [`findings`](chase/results/boat-cpu-92001-92040/README.md), [`OSCILLIS-CHASE`](docs/OSCILLIS-CHASE.md), [`chase/replay.py`](chase/replay.py) |
 
@@ -47,6 +106,10 @@ python3 -B study/replay.py          # exact-math spatial studies: ring, law, til
 python3 -B -m dragnet.replay        # rescore the 96-run search and 5-world confirmation
 python3 -B -m chase.replay          # rescore the chase reversal games (Python 3.13.5, NumPy 2.5.2)
 ```
+
+For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations.
+
+For the nine steering checks, the reference environment is Python 3.14.10 and NumPy 2.5.5. The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. These checks do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
 
 Run the JAX engine, full one-step simulator replays, discovery loop and interactive viewport:
 
@@ -68,24 +131,10 @@ Nine studies ([index](study/README.md#part-ii-sensor-cues-and-body-map-steering-
 1. **A true food map on an unfamiliar layout did not help for one step.** In `14/15` states the body ate less when shown the true map than on average with wrong maps. The stricter joint rule passed `0/15`. The true map did beat wrong maps at home. [Notes](study/cue_accuracy/NOTES.md).
 2. **A map made from the body (dense = little food) passed the one-step rule in lifelong worlds, not switched ones.** It passed `10/10` lifelong, `0/5` switched ([`body_mirror`](study/body_mirror/README.md); donor variants: [`donor_mirror`](study/donor_mirror/README.md), [`scaled_donor`](study/scaled_donor/README.md), [`donor_total`](study/donor_total/README.md)).
 3. **Over 50,000 steps the frozen map beat the updated one.** On the joint feed-and-stay rule: updated `5/15`, frozen `10/15`, `12` needed, both missed ([`live_body_map`](study/live_body_map/REPORT.md)).
-4. **Moving the frozen map moved the body.** A sudden 32-cell jump was followed in `10/10` lifelong worlds, but only `2/10` both followed and fed within `5%` ([`moved_body_map`](study/moved_body_map/REPORT.md)). A straight slide of 1 cell per 500 steps was followed in `10/10`; `7/10` both followed and fed within `5%`, one short ([`gradual_body_map`](study/gradual_body_map/REPORT.md)).
-5. **The square loop missed its bar on worlds new to steering** ([protocol](study/loop_body_map/PROTOCOL.md), [report](study/loop_body_map/REPORT.md), [score](study/loop_body_map/results/score.json), [checksums](study/loop_body_map/results/SHA256SUMS), [frozen manifest](study/loop_body_map/frozen/manifest.json), [verification](study/loop_body_map/verification/README.md), [independent checker](study/loop_body_map/independent/README.md)):
+4. **Moving the frozen map moved the body.** The scorer counted tracking after a sudden 32-cell jump in `10/10` lifelong worlds, but only `2/10` both followed and fed within `5%`. The independent check confirmed nine worlds and left one unresolved ([`moved_body_map`](study/moved_body_map/REPORT.md)). A straight slide of 1 cell per 500 steps was followed in `10/10`; `7/10` both followed and fed within `5%`, one short ([`gradual_body_map`](study/gradual_body_map/REPORT.md)).
+5. **The square loop missed its bar on worlds new to steering** ([story and checkpoints](#round-the-square)) ([protocol](study/loop_body_map/PROTOCOL.md), [report](study/loop_body_map/REPORT.md), [score](study/loop_body_map/results/score.json), [checksums](study/loop_body_map/results/SHA256SUMS), [frozen manifest](study/loop_body_map/frozen/manifest.json), [verification](study/loop_body_map/verification/README.md), [independent checker](study/loop_body_map/independent/README.md)):
 
    Seeds `101` to `110` had no earlier steering outcomes. Seed 101's starting build had been inspected at step 0, not used for outcomes. The independent replay found all `10` worlds valid and `881/881` score values equal. It replayed short windows, not the full runs. Local commits: `275f16ef` (protocol) -> `83534ec9` (freeze) -> `2d0448ee` (checker) -> `c2319fe7` (checker joined) -> `323d4bd9` (raw) -> `c03b8e9f` (score).
-
-| Square-loop measure | Result |
-| --- | --- |
-| Both directions completed (primary; `8` and 3 per group needed) | **`7/10`** worlds (`2/5`, `5/5`): missed |
-| Single tours completed / waypoints hit | `15/20` / `73/80` |
-| Final body pattern matched home after the hold | `20/20` tours |
-| Both loops completed and each body left at most `5%` more food than with the unmoved map | `6/10` worlds |
-| Unmoved map held the body / stood in for real sensing | `10/10` / `7/10` worlds |
-
-The final pattern hit measures how closely the arrangement of denser and thinner regions resembles the starting pattern. It does not mean all the mass returned to its original position. The median circular center-of-mass offset was `17.15` cells, compared with `10.6` even when the map stayed still. [See the pattern and the mass side by side](study/loop_body_map/figures/return_vs_com.png). The two directions share one starting world, so they are not independent trials.
-
-| Sudden 32-cell jump (`study/moved_body_map`) | Gradual 1-cell / 500-step slide (`study/gradual_body_map`) |
-| --- | --- |
-| ![Bodies after a sudden 32-cell map jump](study/moved_body_map/figures/bodies.png) | ![Gradual slide vs sudden jump](study/gradual_body_map/figures/comparison.png) |
 
 **What these steering results do not show:**
 
@@ -137,6 +186,7 @@ The November 2026 two-lineage selection series ([`docs/GPU-CAMPAIGN-2026-11-18.m
 | --- | --- |
 | `engine/` | `neural_field.py` (perception, FiLM MLP, flow, reintegration), `nutrient.py` (food, neutral tag, mutation), `novelty_oracle.py`, `render.py` |
 | `study/` | 16 mechanistic studies on spatial response, flow forecasts, sensor cues and body-map steering ([`study/README.md`](study/README.md)) |
+| `study/light/` | Separate light-sensitivity studies (placement and intact hosts), recordings and offline rescoring ([`study/light/README.md`](study/light/README.md)) |
 | `dragnet/`, `climate/` | 300,000-step genome-turnover search, 5-world confirmation and offline rescoring ([`dragnet/REPLAY.md`](dragnet/REPLAY.md)) |
 | `chase/`, `timeleague/`, `tournament/` | Matched contests, their starting conditions and the [chase reversal study](docs/OSCILLIS-CHASE.md) |
 | `density/`, `locality/`, `fixed/`, `late/`, `reversal/` | 300,000-step OSCILLIS feeding-threshold and sensory-signal follow-ups (saved checkpoints `51` to `65` are reused in `study/`) |

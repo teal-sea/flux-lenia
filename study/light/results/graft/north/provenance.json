@@ -1,0 +1,97 @@
+{
+ "lane": "graft",
+ "input": "study/light/results/graft/raw/collect.tar.gz!results.tar.gz!screen/",
+ "run_mode": "screen",
+ "headline": "Same lamp, 40% sensing. Where did the blind 60% end up?",
+ "recorded_steps": [
+  0,
+  100,
+  200,
+  300,
+  400
+ ],
+ "video_frames_per_recorded_step": {
+  "0": 18,
+  "100": 18,
+  "200": 18,
+  "300": 18,
+  "400": 24
+ },
+ "fps": 12,
+ "seconds": 6.0,
+ "final_hold_seconds": 2.0,
+ "size": [
+  1920,
+  1080
+ ],
+ "timing": "sample and hold; no interpolated or generated states",
+ "paths": "straight segments joining recorded centers, up to the shown step",
+ "axes": "row y down, column x right, periodic edges",
+ "brightness": {
+  "rule": "(mass / vmax) ** gamma, clipped at 1, same for all panels",
+  "vmax": 4.0853554687500235,
+  "gamma": 0.6,
+  "source": "recorded float16 mass"
+ },
+ "panels": [
+  {
+   "case": "d040_core_pN",
+   "label": "Core: 10.96% farther",
+   "condition": "Lamp at top",
+   "lamp_yx": [
+    25.6,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.00010986328125,
+   "sources": {
+    "records/d040_core_pN.json": "0a43baffaaa74d250e3e6f77d2451a4466ea5486fcb771f96ea1d4a0179329b8",
+    "frames/d040_core_pN.npz": "772db84344d4a13cbc08833e4bcfec19e3fa52ecf6cbbdf0169836b3b054cbfd"
+   }
+  },
+  {
+   "case": "d040_edge_pN",
+   "label": "Edge: 10.35% closer, spread",
+   "condition": "Lamp at top",
+   "lamp_yx": [
+    25.6,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.00054931640625,
+   "sources": {
+    "records/d040_edge_pN.json": "7099162440fcb36cf2738700bdb7ca6e5bbe95d8c68db329533bc2ce451b77a1",
+    "frames/d040_edge_pN.npz": "599f5da2e1ab177062eccc78f7ad8600b01bed25515dd1b5429f4fd5f980f4a4"
+   }
+  },
+  {
+   "case": "d040_dispersed_pN",
+   "label": "Dispersed: 7.91% closer",
+   "condition": "Lamp at top",
+   "lamp_yx": [
+    25.6,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.00025634765625,
+   "sources": {
+    "records/d040_dispersed_pN.json": "0b44466165984afec421f83a141aa671cad70ee17b4ed97dcdc9bca2bc940a2e",
+    "frames/d040_dispersed_pN.npz": "cd64a1b25eaed83437970b731b4987846fdda38a40a70ba5803cec2499878a7a"
+   }
+  }
+ ],
+ "renderer_sha256": "9373c72c4bad6fc82917520ada3687fbb649f860e565fc33eaa8ca2939b9e6e0",
+ "outputs": {
+  "reel.mp4": "3b30b4b3c4046baa115cbc61d6b5e129c8842bc4bc1961fb0853e80ddb784cfe",
+  "end.png": "ff34be75186766cb957d584ed126f6b65d248ca8d849ab0b2348c5b83f757787"
+ }
+}

@@ -1,11 +1,13 @@
 # Spatial response, sensor cues and body-map steering
 
-This directory holds **16 linked studies** on OSCILLIS (`SPECIES_001_OSCILLIS`, seed 442 world, exact mass-and-nutrient conservation). They split into two parts:
+This directory holds a **16-study OSCILLIS series** (`SPECIES_001_OSCILLIS`, discovered in world 442; total body plus food conserved up to rounding), plus separate [light-sensitivity studies](#light-studies-separate-from-the-oscillis-series). The OSCILLIS series splits into two parts:
 
 1. **One-step spatial patterns and flow forecasts (7 studies):** what geometric features or pre-transport flow fields of a starting layout predict how switching on food sensing changes one step of feeding (`triple_response`, `marked_l`, `triple_law`, `pair_response`, `threshold_flow`, `reached_flow`, `response_law`).
 2. **Sensor cues and body-map steering (9 studies):** what the food sensor actually responds to on 300,000-step reached checkpoints, whether an inverted map of the creature's own body replaces food coordinates, and whether shifting or sliding that frozen body map steers the creature, including round a square on worlds new to steering (`cue_accuracy`, `body_mirror`, `donor_mirror`, `scaled_donor`, `donor_total`, `live_body_map`, `moved_body_map`, `gradual_body_map`, `loop_body_map`).
 
-Offline verification across the repository root (needs only Python 3 and NumPy; runs no simulation):
+**Start with the square tour.** The picture given to the food sensor slides round a square while real food is left to diffuse and be eaten. After the final hold, all 20 tours met the final pattern criterion, but the study missed its bar: both directions were completed in 7 of 10 worlds, where 8 were needed. [Watch a recorded example](loop_body_map/visuals/tour.gif), see the [checkpoints](loop_body_map/visuals/waypoints.png) and [how they were drawn](loop_body_map/visuals/README.md), or read the [study guide](loop_body_map/README.md).
+
+Offline verification for the OSCILLIS arc, from the repository root (needs only Python 3 and NumPy; runs no simulation):
 
 ```sh
 python3 -B study/verify_arc.py     # checksums, rescoring and index numbers for the 9 cue/steering studies
@@ -101,3 +103,14 @@ python3 study/replay.py            # exact-math groups ring, law, tiles (stdlib 
 python3 study/replay.py --engine   # all groups, including simulator fixtures (needs jax and numpy)
 python3 study/replay_flow.py       # regenerate threshold_flow and reached_flow forecasts and 1-step runs
 ```
+
+---
+
+<a id="light-studies"></a>
+
+## Light studies (separate from the OSCILLIS series)
+
+Two studies ask where light sensitivity sits in a simulated pattern. [Guide, recordings and figures](light/README.md).
+
+- **Placement.** A one-start screen led to a held-out test on 12 matched starts. Edge sensing beat core sensing on whole-pattern approach in 11 of 12 (median +5.38 percentage points). Scattered sensing missed the rule for moving initially blind material (5 of 12, 10 required). No intact swimmer was demonstrated. [Held-out report](light/results/fable/FINDINGS.md), [offline replay](light/REPLAY.md).
+- **Intact hosts.** Only 3 of 31 candidate types stayed intact on both dark starts. With 40% of the mass sensing light, 30 of 36 trials stayed intact and none met the steering rule. Full-body sensing also missed. [Follow-up findings](light/results/intact/FINDINGS.md), [recorded observations](light/visuals/intact/hosts.gif), [offline replay](light/REPLAY_INTACT.md).

@@ -1,0 +1,97 @@
+{
+ "lane": "graft",
+ "input": "study/light/results/graft/raw/collect.tar.gz!results.tar.gz!screen/",
+ "run_mode": "screen",
+ "headline": "40% dispersed: distance change for the blind 60%",
+ "recorded_steps": [
+  0,
+  100,
+  200,
+  300,
+  400
+ ],
+ "video_frames_per_recorded_step": {
+  "0": 18,
+  "100": 18,
+  "200": 18,
+  "300": 18,
+  "400": 24
+ },
+ "fps": 12,
+ "seconds": 6.0,
+ "final_hold_seconds": 2.0,
+ "size": [
+  1920,
+  1080
+ ],
+ "timing": "sample and hold; no interpolated or generated states",
+ "paths": "straight segments joining recorded centers, up to the shown step",
+ "axes": "row y down, column x right, periodic edges",
+ "brightness": {
+  "rule": "(mass / vmax) ** gamma, clipped at 1, same for all panels",
+  "vmax": 3.983626953125004,
+  "gamma": 0.6,
+  "source": "recorded float16 mass"
+ },
+ "panels": [
+  {
+   "case": "d040_dispersed_pN",
+   "label": "North: 7.91% closer",
+   "condition": "Lamp at top",
+   "lamp_yx": [
+    25.6,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.0004638671875,
+   "sources": {
+    "records/d040_dispersed_pN.json": "0b44466165984afec421f83a141aa671cad70ee17b4ed97dcdc9bca2bc940a2e",
+    "frames/d040_dispersed_pN.npz": "cd64a1b25eaed83437970b731b4987846fdda38a40a70ba5803cec2499878a7a"
+   }
+  },
+  {
+   "case": "d040_dispersed_pS",
+   "label": "South: 10.49% closer",
+   "condition": "Lamp at bottom",
+   "lamp_yx": [
+    102.4,
+    64.0
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.00050048828125,
+   "sources": {
+    "records/d040_dispersed_pS.json": "62e2dd7181ed2381e61083c887fb15adb491af1fc0952cb2c34734fe5c065dc5",
+    "frames/d040_dispersed_pS.npz": "634d5245673b84d5405fc082c545d210d285bb3a22f4e84bddef16e8fdeda9f3"
+   }
+  },
+  {
+   "case": "d040_dispersed_pW",
+   "label": "West: 4.97% closer",
+   "condition": "Lamp at left",
+   "lamp_yx": [
+    64.0,
+    25.6
+   ],
+   "light_on_off_steps": [
+    0,
+    400
+   ],
+   "clipped_cell_fraction": 0.00048828125,
+   "sources": {
+    "records/d040_dispersed_pW.json": "edeb08975b17aeb7ad89a709706da26159890ce08425edbf32d8f342d3d0f5fc",
+    "frames/d040_dispersed_pW.npz": "9dea2a5bea8dccf53bc44c4cc04610e581f9bae653fd30fb8175c7a41df8791e"
+   }
+  }
+ ],
+ "renderer_sha256": "9373c72c4bad6fc82917520ada3687fbb649f860e565fc33eaa8ca2939b9e6e0",
+ "outputs": {
+  "reel.mp4": "7a62fce85f06ba6a2d89160d02028ad0807c4aae67777383f35dd38e270e7eaa",
+  "end.png": "5e842537a57a07e0a439ff6673eb501d0ffda86bd6533998a8016b0e975f2393"
+ }
+}
