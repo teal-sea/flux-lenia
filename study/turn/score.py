@@ -38,6 +38,7 @@ ARMS += (("flat", "fork"), ("flat", "hold"), ("tiny_self", "fork"), ("tiny_swap"
          ("self", "plus"), ("self", "minus"))
 HOLD = {"self": "self_hold", "swap": "swap_hold", "flat": "flat_hold",
         "tiny_self": "self_hold", "tiny_swap": "swap_hold"}
+EXCHANGE = "shared-mass-v1"
 MAIN, CROSS = (12, 12), (-12, 12)
 BLOCKS, LATE = 24, slice(20, 25)
 MATCH, LEAD, CLEAN, WHOLE, DRIFT = 0.40, 0.20, 0.80, 0.65, 0.20
@@ -154,13 +155,22 @@ def judge(call, beyond):
         donor = {h: call[OTHER[h]]["self_fork"] for h in HOSTS}
         same = [call[h]["flat_fork"] == donor[h] for h in HOSTS]
         gap = [donor[h] * (beyond[h]["swap_fork"] - beyond[h]["flat_fork"]) for h in HOSTS]
-        flat = ("global mix is enough" if all(same) else
-                "arrangement needed" if not any(same) and min(gap) >= DRIFT else "mixed")
+        flat = ("flat also follows" if all(same) else
+                "flat falls short" if not any(same) and min(gap) >= DRIFT else "mixed")
     return {"healthy_probe": healthy, **p, "one_way": sum(p["takes_donor_exit"].values()) == 1,
             "stable_to_tiny": stable, "turn_candidate": turn, "flat": flat}
 
 
+def status(p):
+    """Reading of a world: an unhealthy probe is not a miss."""
+    if not p["healthy_probe"]:
+        return "unreadable"
+    return "candidate" if p["turn_candidate"] else "miss"
+
+
 def contrasts(beyond, probe, mixes=("swap",)):
+    """Directional changes, positive toward plus. The two averages are bookkeeping: they do not
+    separate a pure mix effect from a body effect, because the size of the edit varies."""
     own = {h: beyond[h][f"self_{probe}"] for h in HOSTS}
     out = {"self": own, "native_difference": own["cw"] - own["ccw"]}
     for m in mixes:
@@ -171,8 +181,8 @@ def contrasts(beyond, probe, mixes=("swap",)):
             toward[h] = (new[h] - own[h]) * (1.0 if gap >= 0 else -1.0)
             part[h] = (new[h] - own[h]) / gap if abs(gap) >= DRIFT else None
         out[m] = {"response": new, "toward_donor": toward, "fraction_of_native": part,
-                  "mix_effect": 0.5 * ((own["cw"] + new["ccw"]) - (own["ccw"] + new["cw"])),
-                  "body_effect": 0.5 * ((own["cw"] + new["cw"]) - (own["ccw"] + new["ccw"]))}
+                  "directional_change_with_edit": 0.5 * ((own["cw"] + new["ccw"]) - (own["ccw"] + new["cw"])),
+                  "directional_change_with_host": 0.5 * ((own["cw"] + new["cw"]) - (own["ccw"] + new["ccw"]))}
     return out
 
 
@@ -196,7 +206,8 @@ def score_world(recs, home):
         beyond[h] = {n: a["beyond_hold"] for n, a in arms[h].items()}
     tiny = max(abs(beyond[h][f"tiny_{m}_fork"] - beyond[h][f"{m}_fork"])
                for h in HOSTS for m in ("self", "swap"))
-    return {"primary": judge(call, beyond), "calls": call,
+    primary = judge(call, beyond)
+    return {"status": status(primary), "primary": primary, "calls": call,
             "fork": {**contrasts(beyond, "fork", ("swap", "flat")), "largest_tiny_change": tiny},
             "separate": {**{p: {**pattern(call, p), **contrasts(beyond, p)}
                             for p in ("ramp", "cross")},
@@ -260,15 +271,18 @@ def load_arm(folder, seed, host, mix, probe, practice, source, cue):
             "practice": practice, "interval": step, "steps": BLOCKS * step, "finite": True,
             "npz_sha256": file_sha(npz), "host_sha256": source["npz"][host],
             "donor_sha256": source["npz"][OTHER[host]], "start_sha256": source["start"],
-            "map_sha256": source["map"]}
+            "map_sha256": source["map"], "exchange_rule": EXCHANGE, "valid": True}
     for k, v in want.items():
         require(type(side.get(k)) is type(v) and side[k] == v, f"{k} is missing or wrong")
     for k in HASHES:
-        require(type(side.get(k)) is str and re.fullmatch("[0-9a-f]{64}", side[k]), f"{k} is not a hash")
-    require(side.get("cue_sha256") == cue or (probe == "release" and side.get("cue_sha256") == "live"),
+        require(type(side.get(k)) is str and re.fullmatch("[0-9a-f]{64}", side[k]),
+                f"{k} is not a hash")
+    seen = side.get("cue_sha256")
+    require(seen == cue or (probe == "release" and seen == "live"),
             "cue_sha256 does not follow the probe")
     for k in ("seconds", "steady_seconds"):
-        require(type(side.get(k)) in (int, float) and side[k] > 0, f"{k} is not positive")
+        require(type(side.get(k)) in (int, float) and math.isfinite(side[k]) and side[k] > 0,
+                f"{k} is not positive and finite")
     with np.load(npz, allow_pickle=False) as z:
         require(set(SHAPES) <= set(z.files), "array keys are missing")
         rec = {k: np.array(z[k]) for k in SHAPES}
@@ -279,6 +293,7 @@ def load_arm(folder, seed, host, mix, probe, practice, source, cue):
     require(np.array_equal(rec["t"], np.arange(25) * step), "t does not follow the clock")
     require(min(float(rec[k].min()) for k in ("low", "body", "A0", "A1", "food")) >= -1e-12,
             "negative amount")
+    require(float(rec["A0"].min()) >= 0, "negative starting amount")
     total = rec["body"].sum(axis=(1, 2)) + rec["food"]
     require(total[0] > 0, "empty system")
     rec["drift"] = float(np.abs(total / total[0] - 1).max())
@@ -292,11 +307,51 @@ def gap(a, b):
     return float((np.abs(a - b) / np.maximum(1.0, np.abs(b))).max())
 
 
+def exchange(a, b):
+    """shared-mass-v1: trade the mixtures of q = min(host, donor) mass per cell, keep the excess."""
+    h, d = a.sum(axis=0), b.sum(axis=0)
+    q = np.minimum(h, d)
+    same = (q == 0) | (a == b).all(axis=0)
+    one_h, one_d = np.where(same, 1.0, h), np.where(same, 1.0, d)
+    return np.where(same, a, (h - q) * (a / one_h) + q * (b / one_d)), same
+
+
+def moved(new, old):
+    return float(0.5 * np.abs(new - old).sum() / old.sum())
+
+
+def check_pair(recs):
+    """The two unperturbed swaps must be one exchange between the two recorded returns."""
+    own = {h: recs[h]["self_fork"]["A0"] for h in HOSTS}
+    new = {h: recs[h]["swap_fork"]["A0"] for h in HOSTS}
+    before, after = own["cw"] + own["ccw"], new["cw"] + new["ccw"]
+    require(gap(after, before) <= 1e-12, "the pair does not conserve each channel in each cell")
+    sums = {k: {h: x[h].sum(axis=(1, 2)) for h in HOSTS} for k, x in (("b", own), ("a", new))}
+    total = {k: v["cw"] + v["ccw"] for k, v in sums.items()}
+    require(gap(total["a"], total["b"]) <= 1e-12, "the pair does not conserve channel totals")
+    error = 0.0
+    for h in HOSTS:
+        want, same = exchange(own[h], own[OTHER[h]])
+        error = max(error, gap(new[h], want))
+        require(error <= 1e-12, f"{h}: swap is not the shared-mass exchange")
+        require(np.array_equal(new[h][:, same], own[h][:, same]),
+                f"{h}: a cell with nothing to exchange changed")
+    return {"cell_residual_abs": float(np.abs(after - before).max()),
+            "channel_total_residual_abs": np.abs(total["a"] - total["b"]).tolist(),
+            "exchange_error": error,
+            "channel_totals": {
+                h: {"before": sums["b"][h].tolist(), "after": sums["a"][h].tolist()} for h in HOSTS},
+            "reassigned_fraction": {
+                m: {h: moved(recs[h][f"{m}_fork"]["A0"], own[h]) for h in HOSTS}
+                for m in ("swap", "flat", "tiny_self")}}
+
+
 def check_host(recs):
     """Relations that must hold between the starting states of one body's 16 arms."""
     base = recs["self_fork"]
     by_mix = {m: recs[f"{m}_fork"] for m in HOLD}
-    out = {"density_error": 0.0, "float32_cells_differing": 0, "budget_error": 0.0}
+    shown = base["body"][0].astype("<f4")
+    out = {"density_error": 0.0, "budget_error": 0.0}
     for m, p in ARMS:
         r, name = recs[f"{m}_{p}"], f"{m}_{p}"
         require(r["state"] == by_mix[m]["state"] and np.array_equal(r["A0"], by_mix[m]["A0"]),
@@ -305,11 +360,14 @@ def check_host(recs):
         err = max(gap(r["body"][0], base["body"][0]), gap(r["A0"].sum(axis=0), r["body"][0]))
         require(err <= 1e-12, f"{name}: starting density differs")
         out["density_error"] = max(out["density_error"], err)
-        cells = int((r["body"][0].astype("<f4") != base["body"][0].astype("<f4")).sum())
-        out["float32_cells_differing"] = max(out["float32_cells_differing"], cells)
+        for x in (r["body"][0], r["A0"].sum(axis=0)):
+            require(np.array_equal(x.astype("<f4"), shown), f"{name}: float32 picture differs")
     require(len({r["state"] for r in by_mix.values()}) == 5, "two mixes share one start")
     out["budget_error"] = gap(*(by_mix[m]["A0"].sum(axis=(1, 2)) for m in ("flat", "swap")))
     require(out["budget_error"] <= 1e-12, "flat and swap channel budgets differ")
+    share = by_mix["swap"]["A0"].sum(axis=(1, 2)) / by_mix["swap"]["A0"].sum()
+    require(gap(by_mix["flat"]["A0"], share[:, None, None] * base["body"][0]) <= 1e-12,
+            "flat is not one uniform mix")
     for m in ("self", "swap"):
         require(gap(by_mix[f"tiny_{m}"]["A0"], by_mix[m]["A0"]) <= 1e-7, f"tiny_{m} is not tiny")
     out["conservation_error"] = max(r["drift"] for r in recs.values())
@@ -320,7 +378,8 @@ def load_world(folder, seed, practice, root):
     source = load_source(seed, practice, root)
     want = {f"{h}_{m}_{p}{e}" for h in HOSTS for m, p in ARMS for e in (".npz", ".json")}
     have = {p.name for p in folder.iterdir()}
-    require(have == want, f"seed {seed}: missing {sorted(want - have)}, extra {sorted(have - want)}")
+    require(have == want,
+            f"seed {seed}: missing {sorted(want - have)}, extra {sorted(have - want)}")
     cue, recs, errors, checks = cues(source["M"]), {}, [], {}
     for h in HOSTS:
         recs[h] = {}
@@ -334,12 +393,17 @@ def load_world(folder, seed, practice, root):
                 checks[h] = check_host(recs[h])
             except Invalid as e:
                 errors.append(f"seed {seed} {h}: {e}")
+    if not errors:
+        try:
+            checks["pair"] = check_pair(recs)
+        except Invalid as e:
+            errors.append(f"seed {seed} pair: {e}")
     require(not errors, "\n".join(errors))
     return recs, source["home"], checks
 
 
 # ------------------------------- panel -------------------------------
-def chance(k, n=len(SEEDS), p=1 / 8):
+def coin_tail(k, n=len(SEEDS), p=1 / 8):
     return math.fsum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
 
 
@@ -348,10 +412,15 @@ def panel(worlds):
     get = lambda key: [w["seed"] for w in worlds if w["primary"][key]]
     out = {k: get(k) for k in ("healthy_probe", "native_split", "one_way", "reciprocal",
                                "stable_to_tiny", "turn_candidate")}
+    for name in ("candidate", "miss", "unreadable"):
+        out[f"status_{name}"] = [w["seed"] for w in worlds if w["status"] == name]
     out["flat"] = {str(w["seed"]): w["primary"]["flat"] for w in worlds}
     out["all_four_exit"] = [w["seed"] for w in worlds if all(
         w["calls"][h][f"{m}_fork"] for h in HOSTS for m in ("self", "swap"))]
-    out["chance_of_this_many_reciprocal_at_one_in_eight"] = chance(len(out["reciprocal"]))
+    out["illustration_only"] = {
+        "tail": coin_tail(len(out["reciprocal"])), "reciprocal_worlds": len(out["reciprocal"]),
+        "assumes": "ten iid worlds, each with four independent fair coins for its four exits; "
+                   "not a significance level and not a bound"}
     return out
 
 
@@ -372,6 +441,7 @@ def score(runs, practice=False, root=None):
             errors.append(f"seed {seed}: {type(e).__name__}: {e}")
     require(not errors, "\n".join(errors))
     return {"study": "turn", "schema": 1, "practice": practice, "discovery_screen": True,
+            "exchange_rule": EXCHANGE,
             "limits": {"match": MATCH, "lead": LEAD, "clean": CLEAN, "whole": WHOLE,
                        "beyond_hold": DRIFT},
             "panel": None if practice else panel(worlds), "worlds": worlds}
@@ -398,11 +468,14 @@ def main(argv):
         print(f"INVALID, nothing written:\n{e}", file=sys.stderr)
         return 1
     for w in result["worlds"]:
-        p, f = w["primary"], w["fork"]
-        print(w["seed"], "candidate" if p["turn_candidate"] else "miss",
+        p, f, part = w["primary"], w["fork"], w["checks"]["pair"]["reassigned_fraction"]["swap"]
+        name = "unreadable (unhealthy probe)" if w["status"] == "unreadable" else w["status"]
+        print(w["seed"], name,
               f"healthy={p['healthy_probe']} split={p['native_split']} "
               f"reciprocal={p['reciprocal']} stable={p['stable_to_tiny']} flat={p['flat']!r} "
-              f"native={f['native_difference']:+.3f} mix={f['swap']['mix_effect']:+.3f}")
+              f"native={f['native_difference']:+.3f} "
+              f"edit_change={f['swap']['directional_change_with_edit']:+.3f} "
+              f"reassigned={100 * part['cw']:.3g}%/{100 * part['ccw']:.3g}%")
     print("PRACTICE, not a study result" if a.practice else "wrote " + a.out.name)
     return 0
 

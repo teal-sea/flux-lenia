@@ -24,6 +24,7 @@ with np.load(S.ROOT / START.format(106)) as z:
 HOME = A106.sum(axis=0)
 PLUS, MINUS = S.roll(HOME, (12, 12)), S.roll(HOME, (-12, -12))
 RULER = S.Ruler(HOME, S.MAIN)
+EDIT, HOST = "directional_change_with_edit", "directional_change_with_host"
 ROWS = np.arange(128)[:, None]
 
 
@@ -132,7 +133,7 @@ class Worlds(unittest.TestCase):
     def test_turn_and_its_near_misses(self):
         good = judged(table(1, -1, -1, 1))
         self.assertTrue(good["turn_candidate"])
-        self.assertEqual(good["flat"], "arrangement needed")
+        self.assertEqual(good["flat"], "flat falls short")
         self.assertTrue(judged(table(-1, 1, 1, -1))["turn_candidate"])
         for name, t in {"nothing traded": (1, -1, 1, -1), "one way": (1, -1, -1, -1),
                         "donor stalls": (1, -1, -1, 0), "all one side": (1, 1, 1, 1),
@@ -153,9 +154,11 @@ class Worlds(unittest.TestCase):
             got = judged(t)
             self.assertTrue(got["reciprocal"])
             self.assertFalse(got["turn_candidate"], arm)
+            self.assertEqual(S.status(got), "miss" if arm.startswith("tiny") else "unreadable")
+        self.assertEqual(S.status(judged(table(0, 0, 0, 0))), "miss")
 
     def test_flat(self):
-        self.assertEqual(judged(table(1, -1, -1, 1, -1, 1))["flat"], "global mix is enough")
+        self.assertEqual(judged(table(1, -1, -1, 1, -1, 1))["flat"], "flat also follows")
         self.assertEqual(judged(table(1, -1, -1, 1, -1, 0))["flat"], "mixed")
         t = table(1, -1, -1, 1)
         b = {h: {k: float(v) for k, v in c.items()} for h, c in t.items()}
@@ -167,23 +170,66 @@ class Worlds(unittest.TestCase):
             return S.contrasts({"cw": {"self_fork": self_cw, "swap_fork": swap_cw},
                                 "ccw": {"self_fork": self_ccw, "swap_fork": swap_ccw}}, "fork")
         c = at(.5, -.5, -.5, .5)
-        self.assertEqual((c["swap"]["mix_effect"], c["swap"]["body_effect"]), (1, 0))
+        self.assertEqual((c["swap"][EDIT], c["swap"][HOST]), (1, 0))
         self.assertEqual(c["swap"]["fraction_of_native"], {"cw": 1, "ccw": 1})
         c = at(.5, -.5, .5, -.5)
-        self.assertEqual((c["swap"]["mix_effect"], c["swap"]["body_effect"]), (0, 1))
+        self.assertEqual((c["swap"][EDIT], c["swap"][HOST]), (0, 1))
         c = at(.05, -.05, .02, .01)   # a miss still gives numbers, but no unstable ratio
         self.assertEqual(c["swap"]["fraction_of_native"], {"cw": None, "ccw": None})
-        self.assertAlmostEqual(c["swap"]["mix_effect"] + c["swap"]["body_effect"],
+        self.assertAlmostEqual(c["swap"][EDIT] + c["swap"][HOST],
                                c["native_difference"])
 
     def test_panel_counts_worlds(self):
-        worlds = [{"seed": s, "calls": table(1, -1, -1, 1), "primary": judged(
-            table(1, -1, -1, 1) if s == 106 else table(0, 0, 0, 0))} for s in S.SEEDS]
+        worlds = []
+        for s in S.SEEDS:
+            t = table(1, -1, -1, 1) if s == 106 else table(0, 0, 0, 0)
+            if s == 108:
+                t["cw"]["self_plus"] = 0
+            p = judged(t)
+            worlds.append({"seed": s, "calls": t, "primary": p, "status": S.status(p)})
         p = S.panel(worlds)
         self.assertEqual(p["turn_candidate"], [106])
-        self.assertAlmostEqual(p["chance_of_this_many_reciprocal_at_one_in_eight"], 1 - .875 ** 10)
+        self.assertEqual((p["status_candidate"], p["status_unreadable"]), ([106], [108]))
+        self.assertEqual(len(p["status_miss"]), 8)
+        self.assertAlmostEqual(p["illustration_only"]["tail"], 1 - .875 ** 10)
         with self.assertRaises(S.Invalid):
             S.panel(worlds[:9])
+
+
+class Exchange(unittest.TestCase):
+    A = np.array([[2, 1, 1], [1, 2, 3], [0, 0, 0], [1, 1, 2], [1, 0, 0]], float).T[:, None]
+    B = np.array([[0, 1, 1], [0, 0, 0], [1, 2, 3], [1, 1, 2], [0, 0, 1e-20]], float).T[:, None]
+
+    def pair(self, new_a, new_b):
+        arms = lambda a, b: {k: {"A0": v} for k, v in (("self_fork", a), ("swap_fork", b),
+                                                       ("flat_fork", b), ("tiny_self_fork", a))}
+        return S.check_pair({"cw": arms(self.A, new_a), "ccw": arms(self.B, new_b)})
+
+    def test_by_hand(self):
+        a, b = S.exchange(self.A, self.B)[0], S.exchange(self.B, self.A)[0]
+        self.assertEqual(a[:, 0, 0].tolist(), [1, 1.5, 1.5])     # half traded, half kept
+        self.assertEqual(b[:, 0, 0].tolist(), [1, .5, .5])
+        for k in (1, 2, 3):                                      # empty donor, empty host, same mix
+            self.assertEqual(a[:, 0, k].tolist(), self.A[:, 0, k].tolist())
+        self.assertEqual(a[:, 0, 4].tolist(), [1, 0, 1e-20])     # a trace stays a trace
+        got = self.pair(a, b)
+        self.assertEqual(got["cell_residual_abs"], 0)
+        self.assertAlmostEqual(got["reassigned_fraction"]["swap"]["cw"], 1 / 15)
+
+    def test_wrong_exchanges_are_refused(self):
+        def copy_all(a, b):
+            h, d = a.sum(axis=0), b.sum(axis=0)
+            return np.where(d > 0, h * b / np.where(d > 0, d, 1), a)
+        a, b = S.exchange(self.A, self.B)[0], S.exchange(self.B, self.A)[0]
+        with self.assertRaisesRegex(S.Invalid, "each channel in each cell"):
+            self.pair(copy_all(self.A, self.B), copy_all(self.B, self.A))
+        with self.assertRaisesRegex(S.Invalid, "not the shared-mass"):
+            self.pair(self.A, self.B)      # conserves the pair, but nothing was traded
+        a, b = a.copy(), b.copy()
+        a[0, 0, 3] += 1e-13
+        b[0, 0, 3] -= 1e-13
+        with self.assertRaisesRegex(S.Invalid, "nothing to exchange"):
+            self.pair(a, b)
 
 
 # ------------------------------- files -------------------------------
@@ -205,25 +251,29 @@ def make_arms(folder, root):
     folder.mkdir(parents=True)
     source = S.load_source(99, True, root)
     cue = S.cues(source["M"])
+    density = {"cw": HOME, "ccw": S.roll(HOME, (1, 0))}   # unequal cells, so excess mass exists
     shares = {"cw": np.array([.6, .3, .1]), "ccw": np.array([.2, .3, .5])}
     move = {"plus": (12, 12), "minus": (-12, -12)}
+    own = {h: density[h] * shares[h][:, None, None] for h in S.HOSTS}
     for h in S.HOSTS:
+        body0 = own[h].sum(axis=0)
+        swap = S.exchange(own[h], own[S.OTHER[h]])[0]
         noise = np.random.default_rng(0).standard_normal(A106.shape)
         for m, p in S.ARMS:
             who = S.OTHER[h] if m in ("swap", "tiny_swap", "flat") else h
-            A0 = HOME * shares[who][:, None, None]
+            A0 = swap if m in ("swap", "tiny_swap") else own[h]
             if m == "flat":
-                A0 = HOME * (A0.sum(axis=(1, 2)) / HOME.sum())[:, None, None] * (1 + 0.0)
+                A0 = body0 * (swap.sum(axis=(1, 2)) / swap.sum())[:, None, None]
             if m.startswith("tiny"):
                 A0 = A0 * (1 + 1e-9 * noise)
                 t = A0.sum(axis=0)
-                A0 = A0 * np.divide(HOME, t, out=np.ones_like(t), where=t > 0)
+                A0 = A0 * np.divide(body0, t, out=np.ones_like(t), where=t > 0)
             sign = 1 if who == "cw" else -1
             by = move.get(p) or {"fork": (12 * sign,) * 2, "ramp": (12 * sign,) * 2,
                                  "cross": (-12 * sign, 12 * sign)}.get(p, (0, 0))
             if m == "flat":
                 by = (0, 0)
-            body = np.stack([HOME] + [S.roll(HOME, by)] * 24)
+            body = np.stack([body0] + [S.roll(body0, by)] * 24)
             name = f"{h}_{m}_{p}"
             np.savez(folder / f"{name}.npz", t=np.arange(25) * 10, body=body, A0=A0, A1=A0,
                      food=np.full(25, 5.0), low=np.zeros(24))
@@ -233,7 +283,7 @@ def make_arms(folder, root):
                     "host_sha256": source["npz"][h], "donor_sha256": source["npz"][S.OTHER[h]],
                     "start_sha256": source["start"], "state_sha256": S.SC.digest(A0),
                     "map_sha256": source["map"], "cue_sha256": cue[p], "end_sha256": "c" * 64,
-                    "finite": True}
+                    "finite": True, "valid": True, "exchange_rule": "shared-mass-v1"}
             (folder / f"{name}.json").write_text(json.dumps(side))
 
 
@@ -268,7 +318,8 @@ class Files(unittest.TestCase):
         self.assertIsNone(got["panel"])
         w = got["worlds"][0]
         self.assertTrue(w["primary"]["turn_candidate"])
-        self.assertEqual(w["primary"]["flat"], "arrangement needed")
+        self.assertEqual((w["status"], w["primary"]["flat"]), ("candidate", "flat falls short"))
+        self.assertIn("99 candidate", text)
         self.assertTrue(w["separate"]["cross"]["reciprocal"] and w["separate"]["ramp"]["reciprocal"])
         self.assertEqual(self.cli("--out", out, "--practice", "--check")[0], 0)
         self.assertEqual(self.cli("--out", out, "--practice")[0], 1)   # never overwrites
@@ -289,7 +340,7 @@ class Files(unittest.TestCase):
                 np.savez(paths[1], **rec)
                 meta["npz_sha256"] = S.file_sha(paths[1])
             meta.update(side or {})
-            paths[0].write_text(json.dumps(meta))
+            paths[0].write_text(json.dumps(meta).replace("Infinity", "1e999"))
             with self.assertRaisesRegex(S.Invalid, what):
                 S.load_world(self.runs / "99", 99, True, self.root)
         finally:
@@ -310,10 +361,43 @@ class Files(unittest.TestCase):
         self.refuse(n, "clock", arrays=lambda r: r["t"].__setitem__(1, 11))
         self.refuse(n, "negative", arrays=lambda r: r["low"].__setitem__(1, -1e-9))
 
+        self.refuse(n, "exchange_rule", {"exchange_rule": "copy"})
+        self.refuse(n, "exchange_rule", {"exchange_rule": None})
+        self.refuse("cw_self_hold", "valid is missing", {"valid": False})
+        self.refuse("cw_self_hold", "valid is missing", {"valid": 1})
+        self.refuse(n, "positive and finite", {"seconds": float("inf")})   # written as 1e999
+        self.refuse(n, "negative starting",
+                    arrays=lambda r: r["A0"].__setitem__((2, 0, 0), -1e-30))
+        # Far inside 1e-12, yet the shown float32 picture changes.
+        faint = np.unravel_index(HOME.argmin(), HOME.shape)
+        self.refuse("cw_flat_hold", "float32", arrays=lambda r: r["body"].__setitem__(
+            (0, *faint), r["body"][0][faint] + 1e-13))
+        self.refuse("cw_tiny_self_fork", "float32", arrays=lambda r: r["A0"].__setitem__(
+            (0, *faint), r["A0"][0][faint] + 1e-13))
+
         def one_cell(r):   # move a little mass between two cells of the start
             r["body"][0, 5, 5] += 1e-6
             r["body"][0, 6, 6] -= 1e-6
         self.refuse("ccw_flat_hold", "density differs", arrays=one_cell)
+
+    def test_2b_unhealthy_probe_is_not_called_a_miss(self):
+        """The cw body never reaches plus; the rest of the made-up cohort still trades exits."""
+        paths = [self.runs / "99" / f"cw_self_plus{e}" for e in (".json", ".npz")]
+        saved = [p.read_bytes() for p in paths]
+        try:
+            with np.load(paths[1]) as z:
+                rec = {k: np.array(z[k]) for k in z.files}
+            rec["body"][:] = rec["body"][0]
+            np.savez(paths[1], **rec)
+            meta = {**json.loads(saved[0]), "npz_sha256": S.file_sha(paths[1])}
+            paths[0].write_text(json.dumps(meta))
+            code, text = self.cli("--out", self.root / "unhealthy.json", "--practice")
+            self.assertEqual(code, 0, text)
+            self.assertIn("99 unreadable (unhealthy probe)", text)
+            self.assertNotIn("miss", text)
+        finally:
+            for p, b in zip(paths, saved):
+                p.write_bytes(b)
 
     def test_3_incomplete_cohort(self):
         p = self.runs / "99" / "cw_self_plus.npz"
