@@ -82,7 +82,9 @@ Only **3 of 31** simulated species stayed intact on both dark starts. We gave 40
 
 ### Can a lamp push a body away?
 
-We lit matched copies of 12 starts from opposite sides, then switched the lamp off or moved it across. Each start had nine matched paths, including one kept in darkness, for 108 in all. **None of the four claims was established.** Only 5 of 12 unlit controls stayed healthy. When a fixed 40% of the mass could sense the lamp, that material's response still differed from the rest. We compared how differently the two groups responded when the lamp changed sides, in both travel and position. At step 1,000, both measures showed more separation than when everyone sensed a dimmer light in the same 9 of 12 starts, but in only 2 of the 3 where every relevant path stayed healthy. This is a descriptive contrast, not steering. The earlier negative result for steering toward a lamp is unchanged.
+Each of 12 starts had nine matched paths, including one kept in darkness. Only 5 of 12 dark controls stayed healthy. **None of the four claims was established.** Switching the lamp to the other side was tested only when all the material could sense it. No start passed the coordinated turn rule.
+
+A different comparison used **separate north-lamp and south-lamp runs**, before the light went out at step 1,000. We measured the signed difference in response between a fixed 40% of the mass and the other 60%. When only the 40% could sense light, that difference was larger in both travel and position than when everyone sensed a dimmer light in the same 9 of 12 starts. Only 3 starts stayed healthy across all the paths needed for this comparison, and 2 of those 3 showed the effect. This is a lead about motion inside the body, not steering. The earlier negative result for steering toward a lamp is unchanged.
 
 <img src="study/light/results/retreat/full/figures/switch.gif" width="760" alt="Saved frames and travel charts for seed 3103 of Tendril, Nodulus and Bifida. The north lamp is on for 1,000 steps, then goes off in one column and moves south in the other. All three examples failed a dark-control body check.">
 
