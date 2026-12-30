@@ -119,7 +119,8 @@ The count assumes proportional mixing and only checks the patch at the stops. Se
 
 ## Light studies (separate from the OSCILLIS series)
 
-Two studies ask where light sensitivity sits in a simulated pattern. [Guide, recordings and figures](light/README.md).
+Three studies ask what happens when only some of a simulated pattern, or all of it, senses a lamp. [Guide, recordings and figures](light/README.md).
 
 - **Placement.** A one-start screen led to a held-out test on 12 matched starts. Edge sensing beat core sensing on whole-pattern approach in 11 of 12 (median +5.38 percentage points). Scattered sensing missed the rule for moving initially blind material (5 of 12, 10 required). No intact swimmer was demonstrated. [Held-out report](light/results/fable/FINDINGS.md), [offline replay](light/REPLAY.md).
 - **Intact hosts.** Only 3 of 31 candidate types stayed intact on both dark starts. With 40% of the mass sensing light, 30 of 36 trials stayed intact and none met the steering rule. Full-body sensing also missed. [Follow-up findings](light/results/intact/FINDINGS.md), [recorded observations](light/visuals/intact/hosts.gif), [offline replay](light/REPLAY_INTACT.md).
+- **Mirrored lamps.** 108 matched paths from 12 starts established none of four claims about moving away from a lamp or countersteering; 5 of 12 dark controls stayed healthy. A sensing minority moved differently from the rest, as a descriptive contrast. [Findings](light/results/retreat/FINDINGS.md), [material check](light/results/retreat/MATERIAL.md), [offline replay](light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation).

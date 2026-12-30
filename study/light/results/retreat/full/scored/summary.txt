@@ -1,0 +1,23 @@
+Flux Lenia mirrored retreat (retreat-v1, screen)
+Archive integrity: pass
+Healthy dark controls: 5 of 12
+bias: 2 of 12 starts (need 10): not_established_insufficient_intact_controls
+sustained: 0 of 12 starts (need 10): not_established_insufficient_intact_controls
+transfer: 0 of 12 starts (need 10): not_established_insufficient_intact_controls
+countersteer: 0 of 12 starts (need 10): not_established_insufficient_intact_controls
+
+Per start: full R at 1000 and 2000 in cells; first failed component of each level.
+SPECIES_008_TENDRIL__3103: R1000=-0.665 R2000=-1.207; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_008_TENDRIL__3104: R1000=-0.139 R2000=-1.212; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_008_TENDRIL__3105: R1000=+0.714 R2000=+0.250; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_008_TENDRIL__3106: R1000=+0.603 R2000=+0.678; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_016_NODULUS__3103: R1000=+0.572 R2000=+0.884; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_016_NODULUS__3104: R1000=+0.557 R2000=+0.771; bias=full_pS_healthy; sustained=full_pS_healthy; transfer=full_sustained; countersteer=full_pS_healthy
+SPECIES_016_NODULUS__3105: R1000=+0.402 R2000=+0.314; bias=pass; sustained=full_pN_world_travel_away_t1000; transfer=full_sustained; countersteer=first_pN_reverse_moves_new_away
+SPECIES_016_NODULUS__3106: R1000=+0.008 R2000=-0.284; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_029_BIFIDA__3103: R1000=+0.495 R2000=+0.509; bias=dark_healthy; sustained=dark_healthy; transfer=full_sustained; countersteer=dark_healthy
+SPECIES_029_BIFIDA__3104: R1000=+0.197 R2000=+0.117; bias=pass; sustained=full_R1000_at_least_1; transfer=full_sustained; countersteer=first_pN_band_north_relative_to_twin
+SPECIES_029_BIFIDA__3105: R1000=+0.318 R2000=+0.356; bias=full_pN_healthy; sustained=full_pN_healthy; transfer=full_sustained; countersteer=full_pN_healthy
+SPECIES_029_BIFIDA__3106: R1000=+0.250 R2000=+0.258; bias=full_pS_healthy; sustained=full_pS_healthy; transfer=full_sustained; countersteer=full_pS_healthy
+
+Local exploratory engineering criteria. Not significance tests, not evidence of intent or navigation.

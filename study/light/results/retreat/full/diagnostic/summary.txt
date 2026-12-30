@@ -1,0 +1,17 @@
+Mirrored-light screen: descriptive check, not a new verdict
+Healthy dark controls: 5/12
+First half (all): both lamps world-frame away 8/12; both away relative to dark 7/12.
+First half (matched_healthy): both lamps world-frame away 1/2; both away relative to dark 2/2.
+Switch (all): literal reversal for both lamps 6/12; released twins 2/12; published countersteer 0/12 (without both reversals 0/12).
+Switch (matched_healthy): literal reversal for both lamps 2/2; released twins 1/2; published countersteer 0/2 (without both reversals 0/2).
+Sector check (38, 90), absolute center positions:
+  whole: 60.8356 to 66.3814; 0/10908 outside, 0 low moments (0 undefined), min moment 0.20284.
+  unmarked: 60.6515 to 66.2459; 0/10908 outside, 4 low moments (0 undefined), min moment 0.19752.
+Median whole R and marked-minus-unmarked R gap (cells) on the same healthy starts:
+  Each triplet is t=400 / 1000 / 2000.
+  full (2/12): +0.2252 / +0.2994 / +0.2156; gap -0.0068 / -0.0266 / -0.0684
+  dim (2/12): +0.1942 / +0.4627 / +0.1153; gap -0.0036 / -0.0217 / -0.0441
+  immutable (2/12): +0.1004 / +0.1015 / +0.1976; gap +0.3639 / +0.6950 / +0.6873
+Checked 9900 numeric score values.
+Archive payload SHA-256: 2279f24a9a2046caae9f2638c8ed893b4f81ab7e651319b979c8dd46daa4525d
+Per-start motion, health, sector, and class gaps: readout.json.

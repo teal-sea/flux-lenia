@@ -1,0 +1,63 @@
+{
+ "schema": "retreat-v1",
+ "mode": "screen",
+ "seeds": [
+  3103,
+  3104,
+  3105,
+  3106
+ ],
+ "species": [
+  "SPECIES_008_TENDRIL",
+  "SPECIES_016_NODULUS",
+  "SPECIES_029_BIFIDA"
+ ],
+ "settle": 360,
+ "half": 1000,
+ "every": 20,
+ "frames": [
+  0,
+  100,
+  200,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+  1000,
+  1100,
+  1200,
+  1300,
+  1400,
+  1500,
+  1600,
+  1700,
+  1800,
+  1900,
+  2000
+ ],
+ "versions": {
+  "jax": "0.11.1",
+  "numpy": "2.5.2"
+ },
+ "sources": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1",
+  "study/light/fable/common.py": "cae740dc69a3e2e2d3b995a40f14a767df65306b2a3cff4906a509eb5f8bd727",
+  "study/light/graft/helpers.py": "a16048a9d08bc8e438c5882e23606a3afe9f742cb40ca7f73669ca3a5f47299c",
+  "study/light/graft/run.py": "86e7d60f0f2ef9757bed1142c88ed598ba6880b66aad723c5d77d4a544005007",
+  "study/light/results/graft/guest-lamps.npz": "f827422c76bd43d20789d0ffadbe8970e014d0dda9e1e6407cfe91bbdac3a2ed",
+  "study/light/intact/common.py": "826028f91cc542f060b394552faa4c00d6677750832dc1a7b93824c6ea908c15",
+  "study/light/intact/run.py": "a4c16cc928136dc36b67e1cc0a63444f0101086c3a6d090a2a57af921956b7eb",
+  "study/light/retreat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "study/light/retreat/common.py": "21d47b74285e18eef1029f10cf6a972d1eeea7250e1e9e9394d4c90033765234",
+  "study/light/retreat/run.py": "1035a4b0e85e229e112193383621a6e86d611c24580200d2c643a4e4fb874422",
+  "study/light/retreat/score.py": "163df57cd0453f5e37a242d0be19a108a30939ca274bddb467dbdc7f9edbadde",
+  "study/light/retreat/PROTOCOL.md": "8a656e522f2cf9de6d726ef5ae3e7d11509fe6a8d5928080e126df1537cfdba6",
+  "outputs/species/SPECIES_008_TENDRIL_genome.json": "ece1c21950a49fe5e556e9080ea6974db3b251859a11e064b85311eefce6d057",
+  "outputs/species/SPECIES_016_NODULUS_genome.json": "d21145f0623fa45bb40b1ce62482e7fe07d8ca411e1de05a8db11f5478a55ce4",
+  "outputs/species/SPECIES_029_BIFIDA_genome.json": "ba752f54a2aee34630d9e48ebac7a200c8bf11d7125f7a1eb39f85f75f1de040"
+ }
+}

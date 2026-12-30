@@ -1,0 +1,7274 @@
+{
+ "id": "SPECIES_008_TENDRIL__3103__dim__pN",
+ "mode": "screen",
+ "species": "SPECIES_008_TENDRIL",
+ "seed": 3103,
+ "arm": "dim",
+ "first": "pN",
+ "initial_sha256": "25a0102e4ab26294e6058da08f9338ce38fffdea52586899497f8b6413af20bb",
+ "frame_sha256": "85e1eb79aec7a2c09d01dadd3ed95b7586d71aac217b5b37ff526eba11bcd8f3",
+ "tag_mass": [
+  [
+   501.7577012229571,
+   517.4356501206248,
+   511.2592929210657
+  ],
+  [
+   773.6195023309149,
+   757.9415534332472,
+   764.1179106328052
+  ]
+ ],
+ "mass_lo": [
+  [
+   479.82936959478815,
+   442.35619006304694,
+   608.2670846068124
+  ],
+  [
+   736.3949417622459,
+   656.7057554821492,
+   902.5782691525717
+  ]
+ ],
+ "mass_hi": [
+  [
+   479.8293695947883,
+   442.35619006304705,
+   608.2670846068127
+  ],
+  [
+   736.3949417622463,
+   656.7057554821497,
+   902.5782691525719
+  ]
+ ],
+ "min_mass": 0.0,
+ "tag_error": 7.105427357601002e-15,
+ "tag_mass_error": 3.3306690738754696e-16,
+ "tag_min": 0.0,
+ "travel_error": 1.5543122344752192e-15,
+ "y_center": 63.752668811603286,
+ "segments": [
+  {
+   "t": 0,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "fa954cfe8004eb39b81cecaced91fac88b2d524e2496b42ceb0b4fd630bcd2c2",
+   "input_error": 0.0,
+   "step_error": 0.0
+  },
+  {
+   "t": 20,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "54234298a22d869b3ec2ec2652d96e3a2483978f23d1aa60f5da1758075f8a98",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 40,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "a9c0db989c3306e8d9226fcc93119f2141ca7622694226f655319b28603594d6",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 60,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "b6077224ea8dd5cf68f3fcf0c3b8a1d2e4347d13a7cb9631c5b906bb96c3ace5",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 80,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "aa97849176703849144a45f8653820cbee5d3310368a2e6ca1fdc4e65298d027",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 100,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "2553b3da227f98a8ac10093cb695eb53036d38fbddb678a23c2d009b934410d7",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 120,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "e6e40970d837d6b1fe151d5bac7857d756e2096e86641304bc13c7bf2b9972a9",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 140,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "b9b8b7909e907cff2526c83b29acf841696e93c4d53a2e14d86fef6319948cd9",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 160,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "390e86f7a1efa8881a314e174dd32a05562692eb042e6bbea988fe741d01bb42",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 180,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "64eb6095ca7e3ce3063bf275ed5f2d15a6684dd206f7cad630a6e17f3e0a6772",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 200,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "c126842098f05afb99da52a4401e478caad97eb72ee7609af6654788b5750bd0",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 220,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "fc13a5146471fe0d000cdc8bb18c8b20719bd26e83fcf450c3b1c883739ef9ee",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 240,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "c4e78563ba22d3d1d1c112fdee27fbb575c88dd3fc0479a4e17ca6e9a3b6ac73",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 260,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "383c8ee0c886bf8f5187d1802cdb574af3a7b7824222d0cd4744d7694be7c40a",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 280,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "8f51b0a596ec7c8f359b097eb8d3bebc20c573aaf2d9606735b88e811204b073",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 300,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "258a04a9794193405d3608a171aa25aa6a76656ca4234c07f9d287db681b132f",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 320,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "c416aec739fd410eceb71e31fd3a1cee9ec615cd7f965b6d39260764f48344bf",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 340,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "3cc7697c8dbb768db8c3bf140a1898825b3a418a4c0cb1798c46d821865474b9",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 360,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "fcb54e1a1c48caa1441839d4638b58d55e796af658238b66e694e6c3aaa63a2a",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 380,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "ce1ea7cb9b14fea3af59704a91747413468efc858d3ffb47bfdd96921eaf9f0b",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 400,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "ba4a6ef43b166c74f9c5c4e04641218741911792f569adcc879680d7576bb9f3",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 420,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "abf81bf186873f37c6b0caf45c92a44f7be8c8eb788fa47a30b733d4cf0cecda",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 440,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "a5ddb37b31ac997c5c3f547c421aa1e090649ad9d65552154c1cb1fe55a6ba36",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 460,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "14eaaa5b20ec3da24dec0141f6d33f72c2b179b5b04fad96579d38bf69125d2e",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 480,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "72bb4f6a281f5cca0494864c09ff0491e145fc0abb2fb60bf14f7e39936997e9",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 500,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "315289a2cee6fc58d690b7fc40ed767796347b9e1c7630f3ffa9465160861922",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 520,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "2575ccb3030327ffad461963cbba7922930d3fe121f824f48a6691b4dfefe938",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 540,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "bdfc89d8c4ff527a5c7b524f748c250e11af9475b68d93656ce4328dcb1ae2d9",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 560,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "897d0e4ed23646b25f6cb257d3511ba1fd031ea3dfdf597d451b4731befeeb43",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 580,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "d1ff6a7828536b32934c39d6f32ae2a64198048a4e5641d8f75af54b4273911c",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 600,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "4e95cb1301c8bf91a03c724e6610b7e54baf82a1ab48bbfd8e4757ced1366f72",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 620,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "1d1295ec9b3da4a80fed731d414d31f69d2b6a6708fca75b4b59337e0c6e2bf2",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 640,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "e3b9ed7f644181711b0021e7e25d245c8ed92df91b55953c5109bab5f094178c",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 660,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "957251affd4b49d9c3caaeaad8f1a8ea5e6612c01efc7612ee334924e4a83eae",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 680,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "f4ce0258b5e35f40dc8d19a5025cc8a9976405c9258b1b0fcbfcfd62573cd254",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 700,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "60dbaff914be0d225630b9d8fdf790520b9991bd33e6ac3c85adb25c7b2f9521",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 720,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "0e6758c26f520eec77dbde20cb1860c5e6c58fd9323387bfcdb38f856adee5b7",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 740,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "24176181eb2880d4afdd31ad86a4f7d4833432422516a5f1671fa8bd3ba16a48",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 760,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "5fd0efcd00130e65cfc4f18aea3970dbeb75a2eb62f9012730c2897485f222a7",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 780,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "c94b27522706fbe219c27201f99589971ec7098627b3e6b44a027a87a494bdc4",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 800,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "4bc19c838a98d7be0f1f5185c8058b7a39e39ea387bb07cc400a22d0724f2673",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 820,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "1c4f3f5706fa23b9c009abc18b1cbede421da1092516631931225571962e8aaf",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 840,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "deaf7df4e0c74952e74a0c17a5e072681706297a6ab66eb51491f9364fd5e34e",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 860,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "559226026ab3483fe97617e11177de1ac328b4276b591abb0814c1dce5013cab",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 880,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "9c81c1e92692e921efbf5b533c226d2c5e30922432cb17813acc9f08257b5efa",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 900,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "41a44f19149965535afcbec1056b6cd72c46d9de639e0e0443d376e771643d10",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 920,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "d7fb74c0826a57740a6d563de72062fb4fb6a98c958adf74b29c69506253903b",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 940,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "e64dd0b65128752f8cc222f512575d6bd50fb144d088887020c7c1d0ae91283b",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 960,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "3d78143025e64fa91b5c5bc1a0d9bac7015d41c9759d89ed1c51cd2addea39fd",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 980,
+   "lamp": "pN",
+   "effective_sha256": "7be34c71dc767ae2d662ab229e85fac84f44ee045ed092b02ba265df50be44a2",
+   "state_sha256": "ab4b91390e37ddb32b99b31d48af88b6614ffcf34111897f0aea768968c89bc8",
+   "input_error": 0.0,
+   "step_error": 0.0
+  },
+  {
+   "t": 1000,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "4af3f2a1c24da957536114b9d28582c2e3ad33ff590c726461a397a0ad52260c",
+   "input_error": 0.0,
+   "step_error": 0.0
+  },
+  {
+   "t": 1020,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "bbc73a318f26599628b6b2b8f4b71be6e8c24a9a1adf07b5efeee44319e05929",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1040,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "1ac089e8ed638b07172d1414ef914a758e11474762f698ce1453dd12ce1aa02f",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1060,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "e92b02c526cbf0c683820bbb835e90e3da2cf6caafb3cd6f548b45c914ba41a2",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1080,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "a07b48ec15838758bcd92735efa1e623f11f26d2d65990a600895c91b0b08086",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1100,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "9d68172416029917d6a5cb3b43f20d9b84a141378fe78706438bc7ccece9c569",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1120,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "8c5eea1f0c7a1ced46536003b3fc00dc8f8c6838e0cfbbbc71e52c5067b87ad2",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1140,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "831adf766a5b4a5ecafedaa18ed0d8b6bd218cd3a8ac17ddc7b22a15fb7d14e1",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1160,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "969a97d8441307819bce39bceea4750e131b124ece2e1ef1b23cafe7aa4ca2e7",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1180,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "05d80623446aafb8c7192ee9a10bed7bd40fb8b089927e2d868d87d04d8d81b4",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1200,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "d7eca33eaac44dbbdc3a0b6823a0ba3f1ab810ad71e63b39bd5beb298a112a3d",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1220,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "cc177b4cc5a5842e859c2c251fff5b15a6748d31b331ee6d40a7dcea8a8edf3e",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1240,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "861c0f483676bf3a86f01dcfd46f9cda72ced124aae394c88c70f18d8ea65f45",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1260,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "aa06f6062e73e0a56ce7f47f5c5af15f4f76d7b31c5fb18e292596559d9fb8ac",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1280,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "440f3ef58ef81431e288f8e5333c7ba2305572915db20fb546c0a7e23a7919ba",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1300,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "11f67a7958bc35c46e41230076c519cebbca808dfd57d1b7ad5366efd45d8f72",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1320,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "5ad3106a8f25088c7ad065a0b0281fff72c2876db2cc868ba577b8c56f4618d8",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1340,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "d460129c1ea75cf3d39ae00b863b7951c6386b29e5d3850ca4a7d1d019325abb",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1360,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "c2d3f5da1b3ba87109f6394117fc8061e53e3fb319f4f8ec0d6c7c4cd9964e46",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1380,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "121c22f2314463b50f8c38e3eed0148f8d53ffd8c69d03caf7d2464114327611",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1400,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "af654b986169444a8939c60c1fb62bff8c9be3f3e5445a1213c768913012a479",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1420,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "e269fc554432950cbdc465e40ac967dcd95fe60cb2df3ba903200c1d1947e4a7",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1440,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "e2f86460bcbd5efdaf0674161d7908d16fb60c98253d84a69fe817583bf84904",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1460,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "6a40648d6729a24861a9fde887c5cdeb260f45a3101d77148a1e3673febfee11",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1480,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "2105572fea36bc6eade5ffdbf015f1866f9cd8db45d73d7e8d018b5ad1bdd088",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1500,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "c3c37faa681f056204529a2aa173dae99a8ecf86b3d4424aeac31332292165fe",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1520,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "4cd8f8a6e72d755a1681f0df30e50b94885469cf0d47edae62f4f030de5cbe6a",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1540,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "5789864645294e2a6c3334f2faefe5afca71a39aee4d6b93619fde7ab4336622",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1560,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "d138e4522049956aa1e9fab02667f16e35d27f7d6741f1d615d5f3ad39501899",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1580,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "3a39496489f24ad41c85ac2efd1c058ed47e7088e31402158ab8555c5ae8b177",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1600,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "2e3281cebf8386ab84fad8fec9bd202f2b3b0ec8a1277c252ccb103ec722e88b",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1620,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "eb77a41063ac77e57a13fbc856aa1963cba49f69916ab24a81765f99506df57c",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1640,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "0cf2ccfd4f3676689c25bbc45df2f0a0c29cbb7869f54738229ed0db41252e2d",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1660,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "64c3f0e7bebdd0da0fe821bc3808c6b58ba03b9d9d967707a477bc90bafb103c",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1680,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "80335b6e9d6881bc685eb62a1a3919479453693cb974c4fa31ddc516921b7f9c",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1700,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "9e5bb67ba29c47536bcbd8b6672bd723ef1296f86c806bbe986514b880fe7f25",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1720,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "f1b791f603b275a02a7a84183681508217ba1fd40a9edcbf4009e346a32a2455",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1740,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "e000a51e348ae61c37df744cf38d81b7fc297c022893b234ef0854b110582262",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1760,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "eb40a11e57b43ad43d2dd6190b2e442c75469d609bf3eee8117ac2336cba36c6",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1780,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "163c8bbb2743058112c9e3753070f3a9084657c003a0e3cdeba3e3b1d7af1249",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1800,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "b9373da160cd001710170dec56a8ba0bece243534493039a1f18fd74c05a95f6",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1820,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "1683ffb729f375cceac290a001e2b4bd8ee580256d1c7b79db5b268d4c7c5faa",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1840,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "baf3459a0e419d99477aa58b26d6ffe3023bde8e42dd9512dd4fa5f8437b61f0",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1860,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "79d1c3a3e82fb82fb2e9451d9db798ce8c339fedf2c29e4a185542ac00d96fbb",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1880,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "d4e7467f5b7493f17bcdcf321144ef5325c108c7ac1b78f1909b164da57e0cd5",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1900,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "9e4adcd92c8dd66d69bee8dba4d97bc629aa4c631624f787fb221ba47a923f39",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1920,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "d419e5e78afcb2308063e444a4898ff643dee925b13eb7ca79cb4a35dd237230",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1940,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "6a7a8c43849729a69ef3ed9c35ccc48228f1c9bf5bbe87205a340ffa0841a16d",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1960,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "ebe40e36a884c3fb10d58b9823c992e951e5c8f0e968df6b270ced6f74a43829",
+   "input_error": null,
+   "step_error": null
+  },
+  {
+   "t": 1980,
+   "lamp": null,
+   "effective_sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+   "state_sha256": "952c781383d00661a8534f97ec7aa370dc6c44d25a5fd6e82cf30b82de3b542c",
+   "input_error": 0.0,
+   "step_error": 0.0
+  }
+ ],
+ "timeseries": [
+  {
+   "t": 0,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     3116,
+     3605.9401896246636,
+     2156.0367559878205
+    ]
+   ],
+   "peak": [
+    5.095905063587711,
+    3.9847726649079873
+   ],
+   "whole": [
+    [
+     -0.7537608365515421,
+     0.009151740369708155
+    ],
+    [
+     -0.7563874314208502,
+     0.0026641980164611423
+    ]
+   ],
+   "blind": [
+    [
+     -0.7510545090717526,
+     0.020757090417718213
+    ],
+    [
+     -0.7538456656076451,
+     0.0033303516381072472
+    ]
+   ],
+   "travel": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "q_y": [
+    43.58428897731373,
+    63.74547591997437,
+    84.2446728624888
+   ]
+  },
+  {
+   "t": 20,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3271,
+     3640.869762643063,
+     2177.5557670078665
+    ]
+   ],
+   "peak": [
+    4.372914977344938,
+    3.685723824903444
+   ],
+   "whole": [
+    [
+     -0.7499914146427281,
+     0.008929318640798602
+    ],
+    [
+     -0.7538451761048959,
+     0.0016691260311515169
+    ]
+   ],
+   "blind": [
+    [
+     -0.7473393687103657,
+     0.02103033154768829
+    ],
+    [
+     -0.7513202156290555,
+     0.001421376692512636
+    ]
+   ],
+   "travel": [
+    [
+     -0.11104037000361743,
+     0.08618222484224505,
+     0.07176676119863017
+    ],
+    [
+     -0.06986262367723747,
+     -0.007753642097232745,
+     0.05751054447981496
+    ]
+   ],
+   "q_y": [
+    43.4125646559114,
+    63.80650098834081,
+    84.39368169899832
+   ]
+  },
+  {
+   "t": 40,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3285,
+     3625.286523743057,
+     2167.9941775546276
+    ]
+   ],
+   "peak": [
+    4.450430627890588,
+    2.6028687856044717
+   ],
+   "whole": [
+    [
+     -0.7463249543922273,
+     0.009345310468157585
+    ],
+    [
+     -0.7510798838378324,
+     0.0007306662449099982
+    ]
+   ],
+   "blind": [
+    [
+     -0.7438554631062936,
+     0.021266248201086736
+    ],
+    [
+     -0.7486823221683371,
+     0.000277518758693551
+    ]
+   ],
+   "travel": [
+    [
+     -0.21226280657322474,
+     0.07889033762682607,
+     0.11561564430550753
+    ],
+    [
+     -0.11025478316863617,
+     -0.02871328500286498,
+     0.1005826148056087
+    ]
+   ],
+   "q_y": [
+    43.214078519552665,
+    63.80047656864175,
+    84.55786793837581
+   ]
+  },
+  {
+   "t": 60,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304694,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     3442,
+     3658.8552222308717,
+     2187.7020499083965
+    ]
+   ],
+   "peak": [
+    3.8476378321453284,
+    2.7922788905171454
+   ],
+   "whole": [
+    [
+     -0.7434398410902426,
+     0.009628455588639161
+    ],
+    [
+     -0.7484389520349795,
+     -0.0003365136991594239
+    ]
+   ],
+   "blind": [
+    [
+     -0.7410661978987868,
+     0.021591251450941342
+    ],
+    [
+     -0.746141398762803,
+     -0.0007545505762962036
+    ]
+   ],
+   "travel": [
+    [
+     -0.23964296035840912,
+     0.06832062320061012,
+     0.13067239038485376
+    ],
+    [
+     -0.11319169170254,
+     -0.04755642586497533,
+     0.10284489775591066
+    ]
+   ],
+   "q_y": [
+    43.08494968847819,
+    63.73982050696641,
+    84.75727147533149
+   ]
+  },
+  {
+   "t": 80,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     3285,
+     3586.88118004191,
+     2144.9444555373493
+    ]
+   ],
+   "peak": [
+    4.641594433356655,
+    2.8194041891791835
+   ],
+   "whole": [
+    [
+     -0.740306969186669,
+     0.009891158156618054
+    ],
+    [
+     -0.74560438331176,
+     -0.0011254118982543784
+    ]
+   ],
+   "blind": [
+    [
+     -0.7380050053094686,
+     0.022265897113050322
+    ],
+    [
+     -0.7433446405736026,
+     -0.0014116851472043006
+    ]
+   ],
+   "travel": [
+    [
+     -0.2714420334262752,
+     0.09351677254912286,
+     0.15162431296393453
+    ],
+    [
+     -0.14522914760049066,
+     -0.056544939133280236,
+     0.08758234013461197
+    ]
+   ],
+   "q_y": [
+    42.952415000615375,
+    63.73499049046736,
+    84.87193801423516
+   ]
+  },
+  {
+   "t": 100,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821494,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3331,
+     3584.9115871035465,
+     2144.3605451348776
+    ]
+   ],
+   "peak": [
+    4.574360853012791,
+    2.6928451060829426
+   ],
+   "whole": [
+    [
+     -0.7374506314485552,
+     0.010943703371978265
+    ],
+    [
+     -0.7427424180677102,
+     -0.0020577773363484285
+    ]
+   ],
+   "blind": [
+    [
+     -0.7352720716753781,
+     0.023731117176350517
+    ],
+    [
+     -0.7405231137820533,
+     -0.002173866254768349
+    ]
+   ],
+   "travel": [
+    [
+     -0.29657800755254754,
+     0.0909467430968027,
+     0.14349429086715396
+    ],
+    [
+     -0.16666007487513423,
+     -0.0931085508329437,
+     0.03688386957564556
+    ]
+   ],
+   "q_y": [
+    42.84603332167742,
+    63.66169525976109,
+    84.95906140269103
+   ]
+  },
+  {
+   "t": 120,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3476,
+     3619.0743628325135,
+     2164.39048306094
+    ]
+   ],
+   "peak": [
+    3.992935783067831,
+    2.4991539729641357
+   ],
+   "whole": [
+    [
+     -0.7351706887939271,
+     0.011910565485350477
+    ],
+    [
+     -0.7396131997917766,
+     -0.0025646244636088173
+    ]
+   ],
+   "blind": [
+    [
+     -0.7329568697440864,
+     0.024793361386341493
+    ],
+    [
+     -0.7373938267779925,
+     -0.0024574735893412294
+    ]
+   ],
+   "travel": [
+    [
+     -0.2754883917436627,
+     0.040532204872653355,
+     0.11471046337970066
+    ],
+    [
+     -0.1578406528089013,
+     -0.1327593731093505,
+     -0.014628609249310705
+    ]
+   ],
+   "q_y": [
+    42.792586591752695,
+    63.61037002711602,
+    84.98367244823689
+   ]
+  },
+  {
+   "t": 140,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.356190063047,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3520,
+     3616.948880007819,
+     2163.1710086769863
+    ]
+   ],
+   "peak": [
+    3.949627176856449,
+    2.5951305690864754
+   ],
+   "whole": [
+    [
+     -0.7327153503521457,
+     0.011865928803324589
+    ],
+    [
+     -0.73597995111427,
+     -0.003535385229559464
+    ]
+   ],
+   "blind": [
+    [
+     -0.7304366440169808,
+     0.024638489074626405
+    ],
+    [
+     -0.7337765723373658,
+     -0.003327171386418473
+    ]
+   ],
+   "travel": [
+    [
+     -0.25391464025579313,
+     0.02210177840727069,
+     0.0997084873653965
+    ],
+    [
+     -0.13751115837065522,
+     -0.13799860677505507,
+     -0.02837641212476537
+    ]
+   ],
+   "q_y": [
+    42.64536448465895,
+    63.618039857215784,
+    85.03384714786802
+   ]
+  },
+  {
+   "t": 160,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821494,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3464,
+     3583.7619100739657,
+     2143.970909441088
+    ]
+   ],
+   "peak": [
+    4.272991318222958,
+    3.0186668476067737
+   ],
+   "whole": [
+    [
+     -0.7301079948308764,
+     0.011118288274731915
+    ],
+    [
+     -0.7329157262659917,
+     -0.005517595178088157
+    ]
+   ],
+   "blind": [
+    [
+     -0.7277589846404381,
+     0.023843718719947237
+    ],
+    [
+     -0.7306915745274754,
+     -0.005330154892132212
+    ]
+   ],
+   "travel": [
+    [
+     -0.23059699205670342,
+     0.04451449941655869,
+     0.09210806221093654
+    ],
+    [
+     -0.11979677128208266,
+     -0.10730032450742547,
+     -0.03765516995508373
+    ]
+   ],
+   "q_y": [
+    42.52532105817577,
+    63.65345036830608,
+    85.10412990061833
+   ]
+  },
+  {
+   "t": 180,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821494,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3509,
+     3584.2039695119593,
+     2144.3370213056323
+    ]
+   ],
+   "peak": [
+    4.155280032991588,
+    2.372822124123044
+   ],
+   "whole": [
+    [
+     -0.7282226175534643,
+     0.01077956928642297
+    ],
+    [
+     -0.7302965584665109,
+     -0.008406290541332321
+    ]
+   ],
+   "blind": [
+    [
+     -0.7258060614651058,
+     0.023428722108104816
+    ],
+    [
+     -0.7280371416843746,
+     -0.008238667529979324
+    ]
+   ],
+   "travel": [
+    [
+     -0.19172790301214906,
+     0.052485871532621006,
+     0.05459328109657456
+    ],
+    [
+     -0.08692291101746899,
+     -0.0817302046813699,
+     -0.08094554333063192
+    ]
+   ],
+   "q_y": [
+    42.48031919103889,
+    63.708108165549945,
+    85.13456817268545
+   ]
+  },
+  {
+   "t": 200,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3486,
+     3562.432060649414,
+     2131.4558842953884
+    ]
+   ],
+   "peak": [
+    4.313920672611393,
+    2.5556404057972215
+   ],
+   "whole": [
+    [
+     -0.7262447426981377,
+     0.009574336999289976
+    ],
+    [
+     -0.7279360821098301,
+     -0.010391923287767307
+    ]
+   ],
+   "blind": [
+    [
+     -0.7238481689860995,
+     0.0222838889198063
+    ],
+    [
+     -0.7256864913971693,
+     -0.010257888304941872
+    ]
+   ],
+   "travel": [
+    [
+     -0.14443549823682897,
+     0.10206690716234705,
+     0.05012595147980944
+    ],
+    [
+     -0.03976750462666495,
+     -0.03293749003926323,
+     -0.099385792211206
+    ]
+   ],
+   "q_y": [
+    42.42302284284718,
+    63.71675409164481,
+    85.27014218568867
+   ]
+  },
+  {
+   "t": 220,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3645,
+     3599.424823898775,
+     2153.492560575791
+    ]
+   ],
+   "peak": [
+    3.88961954558547,
+    2.8659014715149
+   ],
+   "whole": [
+    [
+     -0.7244468195186899,
+     0.008860376621977094
+    ],
+    [
+     -0.7256825219492758,
+     -0.012236150743872019
+    ]
+   ],
+   "blind": [
+    [
+     -0.7220450629752239,
+     0.021538349517621007
+    ],
+    [
+     -0.7234715900757313,
+     -0.012222538656614766
+    ]
+   ],
+   "travel": [
+    [
+     -0.09719546991835248,
+     0.1273366935499124,
+     0.027657560914731486
+    ],
+    [
+     0.012085313265152157,
+     -0.0035041020788416886,
+     -0.12970759276100385
+    ]
+   ],
+   "q_y": [
+    42.380903589960376,
+    63.74586458269448,
+    85.38630614908277
+   ]
+  },
+  {
+   "t": 240,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3476,
+     3528.6888986278836,
+     2111.293933204161
+    ]
+   ],
+   "peak": [
+    4.486526022824805,
+    2.3758251752538744
+   ],
+   "whole": [
+    [
+     -0.7230599468701547,
+     0.008711444318594806
+    ],
+    [
+     -0.7233249866421047,
+     -0.013808135475436419
+    ]
+   ],
+   "blind": [
+    [
+     -0.720631398903698,
+     0.021417178263922348
+    ],
+    [
+     -0.7211358502930952,
+     -0.013835002243148476
+    ]
+   ],
+   "travel": [
+    [
+     -0.05871548790784831,
+     0.16412275924023004,
+     -0.04669285328908657
+    ],
+    [
+     0.05541838551832188,
+     0.019710220121924114,
+     -0.20214601163897378
+    ]
+   ],
+   "q_y": [
+    42.327494925466475,
+    63.83276832412519,
+    85.3986418728699
+   ]
+  },
+  {
+   "t": 260,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3659,
+     3577.8720829378362,
+     2140.7447354608876
+    ]
+   ],
+   "peak": [
+    3.9270443592077253,
+    2.5000592393077143
+   ],
+   "whole": [
+    [
+     -0.7212834045258641,
+     0.0087893051615547
+    ],
+    [
+     -0.7208398784490918,
+     -0.014623708782818448
+    ]
+   ],
+   "blind": [
+    [
+     -0.7187962462358466,
+     0.021404163856054516
+    ],
+    [
+     -0.7186653239292095,
+     -0.014770831925898918
+    ]
+   ],
+   "travel": [
+    [
+     -0.04369406093429641,
+     0.2008875081885177,
+     -0.12660958955237947
+    ],
+    [
+     0.07695097784042651,
+     0.05243225564565929,
+     -0.2717767144552513
+    ]
+   ],
+   "q_y": [
+    42.23377010325862,
+    63.833812444914514,
+    85.46585189504303
+   ]
+  },
+  {
+   "t": 280,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3510,
+     3513.9915261454926,
+     2102.855703181064
+    ]
+   ],
+   "peak": [
+    4.487122900462426,
+    2.6976265319094037
+   ],
+   "whole": [
+    [
+     -0.7195104882427139,
+     0.009174510332616117
+    ],
+    [
+     -0.718466639680959,
+     -0.015169573725018141
+    ]
+   ],
+   "blind": [
+    [
+     -0.7169513924929541,
+     0.021766668192166088
+    ],
+    [
+     -0.7163584759981548,
+     -0.01542398287571495
+    ]
+   ],
+   "travel": [
+    [
+     -0.019642454419662374,
+     0.23152134194833285,
+     -0.215204485767404
+    ],
+    [
+     0.10129389531546103,
+     0.0668471060291333,
+     -0.34461111281786166
+    ]
+   ],
+   "q_y": [
+    42.12461038327313,
+    63.83567207480335,
+    85.51532078368628
+   ]
+  },
+  {
+   "t": 300,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3578,
+     3525.0147078847876,
+     2109.2605832169274
+    ]
+   ],
+   "peak": [
+    4.242237428992787,
+    2.6995729725703512
+   ],
+   "whole": [
+    [
+     -0.7175002856238183,
+     0.009541230429580737
+    ],
+    [
+     -0.7159074303823996,
+     -0.016025841458800497
+    ]
+   ],
+   "blind": [
+    [
+     -0.7149002142075176,
+     0.022146425890333204
+    ],
+    [
+     -0.7138109667808679,
+     -0.016335263393340467
+    ]
+   ],
+   "travel": [
+    [
+     -0.0004824596794146159,
+     0.26634637193913663,
+     -0.2974737703893968
+    ],
+    [
+     0.12568527562837176,
+     0.07799777981088131,
+     -0.4130385330793083
+    ]
+   ],
+   "q_y": [
+    42.043755911830075,
+    63.798909658651304,
+    85.62055851688106
+   ]
+  },
+  {
+   "t": 320,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3642,
+     3534.686842700672,
+     2115.2191147982935
+    ]
+   ],
+   "peak": [
+    4.0925563940667375,
+    2.5768397119857562
+   ],
+   "whole": [
+    [
+     -0.7154879065425539,
+     0.009804092344512277
+    ],
+    [
+     -0.7135516600480263,
+     -0.016721008154042694
+    ]
+   ],
+   "blind": [
+    [
+     -0.7128691181282759,
+     0.022419980819327723
+    ],
+    [
+     -0.7114953410816732,
+     -0.01705919492182091
+    ]
+   ],
+   "travel": [
+    [
+     0.02774935315825671,
+     0.2988329688658701,
+     -0.391252306293137
+    ],
+    [
+     0.15919482818819516,
+     0.0913193781240842,
+     -0.4973297214028995
+    ]
+   ],
+   "q_y": [
+    41.91663406971954,
+    63.77511019923544,
+    85.67991678709747
+   ]
+  },
+  {
+   "t": 340,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3650,
+     3524.485566719938,
+     2108.9280311081448
+    ]
+   ],
+   "peak": [
+    4.16555640747605,
+    2.7693832889707055
+   ],
+   "whole": [
+    [
+     -0.713610726816125,
+     0.009767637570612065
+    ],
+    [
+     -0.7112062800050698,
+     -0.017618103142428593
+    ]
+   ],
+   "blind": [
+    [
+     -0.7110020436128155,
+     0.022404310775586224
+    ],
+    [
+     -0.7092013148884976,
+     -0.01806643629384659
+    ]
+   ],
+   "travel": [
+    [
+     0.06653815381090891,
+     0.3456662831982374,
+     -0.48883166004499107
+    ],
+    [
+     0.20900322453864215,
+     0.11756146109938742,
+     -0.5896514139212463
+    ]
+   ],
+   "q_y": [
+    41.80990582612783,
+    63.71984195662348,
+    85.73351046399823
+   ]
+  },
+  {
+   "t": 360,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3713,
+     3534.613021359169,
+     2115.0458058039653
+    ]
+   ],
+   "peak": [
+    3.94158888868229,
+    2.3567493605440673
+   ],
+   "whole": [
+    [
+     -0.7115493874429867,
+     0.009292528867888184
+    ],
+    [
+     -0.7090390872149628,
+     -0.01852942904442863
+    ]
+   ],
+   "blind": [
+    [
+     -0.7089720215540175,
+     0.021988213878220957
+    ],
+    [
+     -0.7071019902020866,
+     -0.0190831428041228
+    ]
+   ],
+   "travel": [
+    [
+     0.11377828627719161,
+     0.40387194842775354,
+     -0.5667701594319651
+    ],
+    [
+     0.2664510886162564,
+     0.1488889562597212,
+     -0.6618615887585584
+    ]
+   ],
+   "q_y": [
+    41.75293859703949,
+    63.691504193353325,
+    85.786388120049
+   ]
+  },
+  {
+   "t": 380,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     3810,
+     3553.7840665241133,
+     2126.619230570208
+    ]
+   ],
+   "peak": [
+    3.7513382149981798,
+    2.087908747108773
+   ],
+   "whole": [
+    [
+     -0.70947799947427,
+     0.009225000809416056
+    ],
+    [
+     -0.7068063273497892,
+     -0.02044890436991547
+    ]
+   ],
+   "blind": [
+    [
+     -0.7069503709559285,
+     0.021965732337915045
+    ],
+    [
+     -0.7049624865250473,
+     -0.02109161915084544
+    ]
+   ],
+   "travel": [
+    [
+     0.16019565129543756,
+     0.446835050858499,
+     -0.6538653375640942
+    ],
+    [
+     0.322621252564669,
+     0.16535816453479263,
+     -0.742458837239999
+    ]
+   ],
+   "q_y": [
+    41.673938875990196,
+    63.59654586066319,
+    85.84020164898283
+   ]
+  },
+  {
+   "t": 400,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     3672,
+     3497.495856148514,
+     2092.452306308849
+    ]
+   ],
+   "peak": [
+    4.1115457319051085,
+    2.5499953162902522
+   ],
+   "whole": [
+    [
+     -0.7071758834115747,
+     0.009122583213097607
+    ],
+    [
+     -0.7044649489298719,
+     -0.021591198436302982
+    ]
+   ],
+   "blind": [
+    [
+     -0.7047043125617974,
+     0.021856785154964472
+    ],
+    [
+     -0.7026859974687046,
+     -0.022365973154675346
+    ]
+   ],
+   "travel": [
+    [
+     0.2033951162514018,
+     0.4801255929127916,
+     -0.7301474776115098
+    ],
+    [
+     0.37751160362942315,
+     0.17626060345589092,
+     -0.8102712658582032
+    ]
+   ],
+   "q_y": [
+    41.57114972304238,
+    63.46785102921202,
+    85.87713241771247
+   ]
+  },
+  {
+   "t": 420,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3747,
+     3511.3276242636884,
+     2101.0102773249237
+    ]
+   ],
+   "peak": [
+    4.014067417022913,
+    2.549846650558385
+   ],
+   "whole": [
+    [
+     -0.7051542710028298,
+     0.009415371128842782
+    ],
+    [
+     -0.7022959561314279,
+     -0.022555550290681833
+    ]
+   ],
+   "blind": [
+    [
+     -0.7027054308741827,
+     0.02209774686946027
+    ],
+    [
+     -0.7006011120868875,
+     -0.023420317428176102
+    ]
+   ],
+   "travel": [
+    [
+     0.25439997228163524,
+     0.48027170216086856,
+     -0.8091419770940074
+    ],
+    [
+     0.43937641836440355,
+     0.16532829701757396,
+     -0.8842819626900956
+    ]
+   ],
+   "q_y": [
+    41.53146589708112,
+    63.447697822467106,
+    85.96533905069914
+   ]
+  },
+  {
+   "t": 440,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304694,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3502,
+     3414.2936056538656,
+     2042.6037344208012
+    ]
+   ],
+   "peak": [
+    4.67592186621032,
+    2.5660631726974077
+   ],
+   "whole": [
+    [
+     -0.7031514144938018,
+     0.009376544452013268
+    ],
+    [
+     -0.6998418893987263,
+     -0.02364881857929068
+    ]
+   ],
+   "blind": [
+    [
+     -0.7007496664040637,
+     0.022015610742250037
+    ],
+    [
+     -0.6981984889223345,
+     -0.02466273983841116
+    ]
+   ],
+   "travel": [
+    [
+     0.3101329529197057,
+     0.48542480884234074,
+     -0.8769750505671381
+    ],
+    [
+     0.5103836372576843,
+     0.1549366647308544,
+     -0.9470408492807293
+    ]
+   ],
+   "q_y": [
+    41.466595414769834,
+    63.4732076457528,
+    86.05596679600382
+   ]
+  },
+  {
+   "t": 460,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3352,
+     3342.0429463359233,
+     1999.3108668540308
+    ]
+   ],
+   "peak": [
+    5.081862191352791,
+    2.8082039160402448
+   ],
+   "whole": [
+    [
+     -0.7008355888939776,
+     0.00811437025258408
+    ],
+    [
+     -0.6978105742540596,
+     -0.023614755220387293
+    ]
+   ],
+   "blind": [
+    [
+     -0.6984618023294656,
+     0.020632983500712698
+    ],
+    [
+     -0.6962274555935237,
+     -0.024718430681529197
+    ]
+   ],
+   "travel": [
+    [
+     0.3960668538986852,
+     0.5160438679137468,
+     -0.9071134765627036
+    ],
+    [
+     0.6083677213970379,
+     0.18127737487761203,
+     -0.9688435656330383
+    ]
+   ],
+   "q_y": [
+    41.314863028518246,
+    63.488669343945,
+    86.19333986914249
+   ]
+  },
+  {
+   "t": 480,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3831,
+     3507.2845724811878,
+     2098.749292633215
+    ]
+   ],
+   "peak": [
+    3.867699584324796,
+    2.254414700373783
+   ],
+   "whole": [
+    [
+     -0.6989893915705991,
+     0.006794635054590191
+    ],
+    [
+     -0.6956823145541378,
+     -0.02371222668069231
+    ]
+   ],
+   "blind": [
+    [
+     -0.6966544550930469,
+     0.01918197060778861
+    ],
+    [
+     -0.6941689703896142,
+     -0.02491868882944419
+    ]
+   ],
+   "travel": [
+    [
+     0.49886432632415123,
+     0.5505513124317005,
+     -0.956624586051336
+    ],
+    [
+     0.7236050138643683,
+     0.21431430754920044,
+     -1.0117436388981562
+    ]
+   ],
+   "q_y": [
+    41.177087749854316,
+    63.599847181959575,
+    86.31203064555046
+   ]
+  },
+  {
+   "t": 500,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3834,
+     3498.3291001410744,
+     2093.635710011996
+    ]
+   ],
+   "peak": [
+    3.889530575256561,
+    2.4102206296311874
+   ],
+   "whole": [
+    [
+     -0.6974828462763036,
+     0.005782532924979743
+    ],
+    [
+     -0.6932849364560815,
+     -0.024142771152810404
+    ]
+   ],
+   "blind": [
+    [
+     -0.6951695679983805,
+     0.018062005152861244
+    ],
+    [
+     -0.6918182042269707,
+     -0.025467496023026337
+    ]
+   ],
+   "travel": [
+    [
+     0.6009648781277379,
+     0.5799069932163093,
+     -1.0268478953291775
+    ],
+    [
+     0.8332963711649004,
+     0.2422343853206499,
+     -1.0755232631905152
+    ]
+   ],
+   "q_y": [
+    41.08956572949107,
+    63.69673463818755,
+    86.43122280185237
+   ]
+  },
+  {
+   "t": 520,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3852,
+     3494.5166675703467,
+     2091.352914469564
+    ]
+   ],
+   "peak": [
+    3.8464622376475246,
+    2.336493076908677
+   ],
+   "whole": [
+    [
+     -0.6957450895536527,
+     0.005781050409941853
+    ],
+    [
+     -0.6913182702783629,
+     -0.02416283096371949
+    ]
+   ],
+   "blind": [
+    [
+     -0.6934434139454805,
+     0.01794641538745208
+    ],
+    [
+     -0.6899082796222463,
+     -0.0255624148896275
+    ]
+   ],
+   "travel": [
+    [
+     0.6726272964735615,
+     0.5842792044442496,
+     -1.11702052361083
+    ],
+    [
+     0.91555984502598,
+     0.2429612066974051,
+     -1.1577335888698077
+    ]
+   ],
+   "q_y": [
+    41.021477065387955,
+    63.74527917085869,
+    86.52072817002697
+   ]
+  },
+  {
+   "t": 540,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821494,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3752,
+     3451.196508733553,
+     2065.3330156245843
+    ]
+   ],
+   "peak": [
+    4.174545750544108,
+    2.739168705890523
+   ],
+   "whole": [
+    [
+     -0.693861671746311,
+     0.005372788057379568
+    ],
+    [
+     -0.6889643067122514,
+     -0.024881935691703088
+    ]
+   ],
+   "blind": [
+    [
+     -0.6915738514927633,
+     0.017433917411096893
+    ],
+    [
+     -0.6876341783699502,
+     -0.026362803364923502
+    ]
+   ],
+   "travel": [
+    [
+     0.7436418765736481,
+     0.5973171349497789,
+     -1.1829760732418253
+    ],
+    [
+     0.9956327623679595,
+     0.2513227030290514,
+     -1.2146897077799148
+    ]
+   ],
+   "q_y": [
+    40.97617760195788,
+    63.76317732577843,
+    86.60817899913165
+   ]
+  },
+  {
+   "t": 560,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     4133,
+     3557.6558355943707,
+     2128.980346720379
+    ]
+   ],
+   "peak": [
+    3.337174018468939,
+    2.090342354198237
+   ],
+   "whole": [
+    [
+     -0.6925071800010892,
+     0.00490121494943993
+    ],
+    [
+     -0.6865158157987716,
+     -0.02521281210253827
+    ]
+   ],
+   "blind": [
+    [
+     -0.6902301933653994,
+     0.016857226170815358
+    ],
+    [
+     -0.6852511417151018,
+     -0.026784983706844623
+    ]
+   ],
+   "travel": [
+    [
+     0.8321177196882562,
+     0.6216609866001707,
+     -1.2714229227358649
+    ],
+    [
+     1.0912160840590754,
+     0.2716763710479607,
+     -1.2927164910072786
+    ]
+   ],
+   "q_y": [
+    40.92389210266035,
+    63.80923337977024,
+    86.69972348241006
+   ]
+  },
+  {
+   "t": 580,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3771,
+     3437.7301826861117,
+     2057.474572269713
+    ]
+   ],
+   "peak": [
+    4.117352408670119,
+    2.338139445619058
+   ],
+   "whole": [
+    [
+     -0.6906747166189113,
+     0.0037969790284643787
+    ],
+    [
+     -0.6847358938339899,
+     -0.025102638857776898
+    ]
+   ],
+   "blind": [
+    [
+     -0.6884109371284604,
+     0.015621838379317033
+    ],
+    [
+     -0.6835104241992884,
+     -0.026793962829745638
+    ]
+   ],
+   "travel": [
+    [
+     0.9216858582792564,
+     0.666354844766408,
+     -1.3352206092292174
+    ],
+    [
+     1.190232716685722,
+     0.3113531287237473,
+     -1.3420342754980967
+    ]
+   ],
+   "q_y": [
+    40.85507182192665,
+    63.81790135198642,
+    86.7727892059778
+   ]
+  },
+  {
+   "t": 600,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     4300,
+     3584.645604418034,
+     2145.2750407176018
+    ]
+   ],
+   "peak": [
+    3.1704529541237756,
+    2.0019344197641686
+   ],
+   "whole": [
+    [
+     -0.688879668552589,
+     0.0029515868301130442
+    ],
+    [
+     -0.682724988720115,
+     -0.025115851388569737
+    ]
+   ],
+   "blind": [
+    [
+     -0.6866586836455979,
+     0.014705315781852767
+    ],
+    [
+     -0.681550954990814,
+     -0.026896741664272847
+    ]
+   ],
+   "travel": [
+    [
+     1.0065271598581258,
+     0.6986496099641119,
+     -1.3904681045772804
+    ],
+    [
+     1.2839094658254881,
+     0.33163454123716185,
+     -1.3859157953598327
+    ]
+   ],
+   "q_y": [
+    40.758171801762664,
+    63.7911532399374,
+    86.8664644712749
+   ]
+  },
+  {
+   "t": 620,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3796,
+     3427.6027381166386,
+     2051.442607751346
+    ]
+   ],
+   "peak": [
+    4.156939538853826,
+    2.55357128157666
+   ],
+   "whole": [
+    [
+     -0.6872421949735718,
+     0.002841845788259235
+    ],
+    [
+     -0.6807178322789985,
+     -0.024842883833874303
+    ]
+   ],
+   "blind": [
+    [
+     -0.6850435863077369,
+     0.014476985457788232
+    ],
+    [
+     -0.6796040386247019,
+     -0.026714498887448195
+    ]
+   ],
+   "travel": [
+    [
+     1.0824179475148545,
+     0.720113272930904,
+     -1.4877600404478162
+    ],
+    [
+     1.3681053628274482,
+     0.34470205902170975,
+     -1.4680239578641574
+    ]
+   ],
+   "q_y": [
+    40.67038077999793,
+    63.74715283840593,
+    86.93829013194718
+   ]
+  },
+  {
+   "t": 640,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3561,
+     3331.4200873809714,
+     1993.5330753256578
+    ]
+   ],
+   "peak": [
+    4.77325828581558,
+    2.860501010544184
+   ],
+   "whole": [
+    [
+     -0.6856490314447478,
+     0.0035454061821365234
+    ],
+    [
+     -0.6790555841724756,
+     -0.02441529354713839
+    ]
+   ],
+   "blind": [
+    [
+     -0.6834857158173266,
+     0.015079855868586876
+    ],
+    [
+     -0.677982296205985,
+     -0.026358464178561178
+    ]
+   ],
+   "travel": [
+    [
+     1.1544382690613584,
+     0.7085627784854426,
+     -1.5952375791119582
+    ],
+    [
+     1.449248814062676,
+     0.32593272387699807,
+     -1.565823980806229
+    ]
+   ],
+   "q_y": [
+    40.59911363880948,
+    63.5761937713125,
+    87.0140724169764
+   ]
+  },
+  {
+   "t": 660,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3802,
+     3411.4183910751626,
+     2041.8939761944273
+    ]
+   ],
+   "peak": [
+    4.185879140770321,
+    2.411986441221313
+   ],
+   "whole": [
+    [
+     -0.6839627782870025,
+     0.003999460601415492
+    ],
+    [
+     -0.6778154433539031,
+     -0.0243530059426245
+    ]
+   ],
+   "blind": [
+    [
+     -0.6818222959900597,
+     0.015415492031183324
+    ],
+    [
+     -0.6767646548434441,
+     -0.026366301772222076
+    ]
+   ],
+   "travel": [
+    [
+     1.2364168663838977,
+     0.7004353980150445,
+     -1.698401808288291
+    ],
+    [
+     1.5381701850411242,
+     0.3128124721400891,
+     -1.6572845915040872
+    ]
+   ],
+   "q_y": [
+    40.54526772253958,
+    63.5683703341346,
+    87.08962844806706
+   ]
+  },
+  {
+   "t": 680,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3739,
+     3379.7572177320258,
+     2022.9241312340876
+    ]
+   ],
+   "peak": [
+    4.347727498049961,
+    2.804451283532744
+   ],
+   "whole": [
+    [
+     -0.6821566009434659,
+     0.004009095911350693
+    ],
+    [
+     -0.6762937019527369,
+     -0.024355566047155882
+    ]
+   ],
+   "blind": [
+    [
+     -0.6800322826814855,
+     0.015286153382985126
+    ],
+    [
+     -0.6752595341331902,
+     -0.026468178024178092
+    ]
+   ],
+   "travel": [
+    [
+     1.3194533901294512,
+     0.7176099834457251,
+     -1.8014762619019882
+    ],
+    [
+     1.6289880654819804,
+     0.3248494365596225,
+     -1.7451718072023443
+    ]
+   ],
+   "q_y": [
+    40.47881793446985,
+    63.59261608374156,
+    87.19048427085265
+   ]
+  },
+  {
+   "t": 700,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3852,
+     3410.213985619882,
+     2041.2599787930678
+    ]
+   ],
+   "peak": [
+    4.079607230274325,
+    2.5665603369275516
+   ],
+   "whole": [
+    [
+     -0.6804122512674429,
+     0.004478871119342498
+    ],
+    [
+     -0.6744992500885495,
+     -0.02519363299034932
+    ]
+   ],
+   "blind": [
+    [
+     -0.6783052083586326,
+     0.01560662010766505
+    ],
+    [
+     -0.673447332111808,
+     -0.027407070029568104
+    ]
+   ],
+   "travel": [
+    [
+     1.3988232920500518,
+     0.7197589531000754,
+     -1.9150042429017056
+    ],
+    [
+     1.7159602734986152,
+     0.3222356182482533,
+     -1.8427233256726387
+    ]
+   ],
+   "q_y": [
+    40.406916151382575,
+    63.54966252866064,
+    87.27493684048622
+   ]
+  },
+  {
+   "t": 720,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     3861,
+     3404.6225759370586,
+     2038.14855109978
+    ]
+   ],
+   "peak": [
+    4.110208391954028,
+    2.506885582540752
+   ],
+   "whole": [
+    [
+     -0.6786254381112543,
+     0.004726938444317926
+    ],
+    [
+     -0.6732964002609441,
+     -0.025945800023699214
+    ]
+   ],
+   "blind": [
+    [
+     -0.6765456756462676,
+     0.01572275955168082
+    ],
+    [
+     -0.6722106698310494,
+     -0.028262533631671458
+    ]
+   ],
+   "travel": [
+    [
+     1.4744304390676506,
+     0.7357908486948647,
+     -2.029142519781201
+    ],
+    [
+     1.8003458408971407,
+     0.32960725999537754,
+     -1.9410161141732005
+    ]
+   ],
+   "q_y": [
+    40.34945637381618,
+    63.50254215963614,
+    87.34967846654474
+   ]
+  },
+  {
+   "t": 740,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3977,
+     3433.3721581603986,
+     2055.2973320834667
+    ]
+   ],
+   "peak": [
+    3.926655613085013,
+    2.3867821657962187
+   ],
+   "whole": [
+    [
+     -0.6770838983011225,
+     0.005080927002951128
+    ],
+    [
+     -0.6719463624354867,
+     -0.026125303248856764
+    ]
+   ],
+   "blind": [
+    [
+     -0.6750315517401175,
+     0.01594818398921858
+    ],
+    [
+     -0.6708425409172087,
+     -0.028553732408433986
+    ]
+   ],
+   "travel": [
+    [
+     1.548764635046692,
+     0.7464459478395518,
+     -2.143966510747489
+    ],
+    [
+     1.8842078672951796,
+     0.33218874778355023,
+     -2.0416117461649934
+    ]
+   ],
+   "q_y": [
+    40.29129949416123,
+    63.47658812813629,
+    87.4396090690615
+   ]
+  },
+  {
+   "t": 760,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3731,
+     3339.462198516561,
+     1999.1799306761332
+    ]
+   ],
+   "peak": [
+    4.414326055919649,
+    2.6783699011215814
+   ],
+   "whole": [
+    [
+     -0.675597310002067,
+     0.005716916717146241
+    ],
+    [
+     -0.6706642201796498,
+     -0.02597785601575462
+    ]
+   ],
+   "blind": [
+    [
+     -0.6735726617070105,
+     0.016459012990536103
+    ],
+    [
+     -0.6695442152953769,
+     -0.02846993133672468
+    ]
+   ],
+   "travel": [
+    [
+     1.6151585762840772,
+     0.7433495967659781,
+     -2.2596687330863205
+    ],
+    [
+     1.9600316585213529,
+     0.3225753992791379,
+     -2.145004014588807
+    ]
+   ],
+   "q_y": [
+    40.224661235230826,
+    63.47356123666378,
+    87.53197203781441
+   ]
+  },
+  {
+   "t": 780,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     4011,
+     3425.3058790897894,
+     2050.611430843295
+    ]
+   ],
+   "peak": [
+    3.8746771753729474,
+    2.459633156393785
+   ],
+   "whole": [
+    [
+     -0.6735987888366388,
+     0.005129716857808327
+    ],
+    [
+     -0.669577652799165,
+     -0.025320935298250833
+    ]
+   ],
+   "blind": [
+    [
+     -0.6716271122671458,
+     0.015786894637122236
+    ],
+    [
+     -0.6684399193478284,
+     -0.0278658550228094
+    ]
+   ],
+   "travel": [
+    [
+     1.7023274445518652,
+     0.7815811383094248,
+     -2.3429954095441747
+    ],
+    [
+     2.0578322997936773,
+     0.34780047889872295,
+     -2.2176051039163585
+    ]
+   ],
+   "q_y": [
+    40.16257656659886,
+    63.457345393955606,
+    87.60771778131287
+   ]
+  },
+  {
+   "t": 800,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3913,
+     3384.2913954434753,
+     2025.7976836525777
+    ]
+   ],
+   "peak": [
+    4.102172588729861,
+    2.501328824640044
+   ],
+   "whole": [
+    [
+     -0.6715617366569872,
+     0.004840305421620927
+    ],
+    [
+     -0.6688655544853823,
+     -0.02514012031757481
+    ]
+   ],
+   "blind": [
+    [
+     -0.6696446195850824,
+     0.015423136789493393
+    ],
+    [
+     -0.6676949993607381,
+     -0.027747362339027627
+    ]
+   ],
+   "travel": [
+    [
+     1.7836348032155276,
+     0.8107094517289002,
+     -2.4223602347401085
+    ],
+    [
+     2.149064174595042,
+     0.36423036880240234,
+     -2.2872624055853055
+    ]
+   ],
+   "q_y": [
+    40.11408109401642,
+    63.432590233152254,
+    87.69055031419674
+   ]
+  },
+  {
+   "t": 820,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3978,
+     3397.3876328600713,
+     2033.5204562781082
+    ]
+   ],
+   "peak": [
+    3.9790592659880573,
+    2.4334011770054986
+   ],
+   "whole": [
+    [
+     -0.6696942280096027,
+     0.004929026956444029
+    ],
+    [
+     -0.6679340190560217,
+     -0.025131712966150934
+    ]
+   ],
+   "blind": [
+    [
+     -0.6678179901667333,
+     0.0154134272609759
+    ],
+    [
+     -0.6667309680511888,
+     -0.02780390440741246
+    ]
+   ],
+   "travel": [
+    [
+     1.8574845655423196,
+     0.8196374563307851,
+     -2.5114827437238536
+    ],
+    [
+     2.2321808550916207,
+     0.3657149717344521,
+     -2.3670008350137777
+    ]
+   ],
+   "q_y": [
+    40.066819353568825,
+    63.41203656797383,
+    87.82449500165339
+   ]
+  },
+  {
+   "t": 840,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3644,
+     3272.451719368679,
+     1958.9600919989716
+    ]
+   ],
+   "peak": [
+    4.630028856166394,
+    2.810413758507297
+   ],
+   "whole": [
+    [
+     -0.6681701579576955,
+     0.00470500840874825
+    ],
+    [
+     -0.6667474828798279,
+     -0.02549901799867037
+    ]
+   ],
+   "blind": [
+    [
+     -0.6663374065941139,
+     0.015104551904253638
+    ],
+    [
+     -0.6655201281361296,
+     -0.02822048379753205
+    ]
+   ],
+   "travel": [
+    [
+     1.9511725698965765,
+     0.8356333237802122,
+     -2.6086748862606948
+    ],
+    [
+     2.3333866237243277,
+     0.37384235741423394,
+     -2.4557135372065546
+    ]
+   ],
+   "q_y": [
+    40.01500347432624,
+    63.437300327106705,
+    87.93232027580137
+   ]
+  },
+  {
+   "t": 860,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3435,
+     3179.315058647516,
+     1903.6888353479233
+    ]
+   ],
+   "peak": [
+    5.193968056127,
+    3.153547651290184
+   ],
+   "whole": [
+    [
+     -0.6666010638643408,
+     0.003686167100801203
+    ],
+    [
+     -0.6658064079181278,
+     -0.02601809846273928
+    ]
+   ],
+   "blind": [
+    [
+     -0.6648164369426592,
+     0.013989332239879344
+    ],
+    [
+     -0.6645545468919413,
+     -0.028796401995735087
+    ]
+   ],
+   "travel": [
+    [
+     2.0576883425416606,
+     0.8864135256469388,
+     -2.6945684835751327
+    ],
+    [
+     2.4481891771762148,
+     0.41383075713393025,
+     -2.528423513600523
+    ]
+   ],
+   "q_y": [
+    39.95970667462568,
+    63.44779186408306,
+    88.02121511096576
+   ]
+  },
+  {
+   "t": 880,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3352,
+     3135.5062945994396,
+     1877.1438051879015
+    ]
+   ],
+   "peak": [
+    5.388403638875044,
+    3.3035350437636586
+   ],
+   "whole": [
+    [
+     -0.6647133921103292,
+     0.0030064249950622975
+    ],
+    [
+     -0.6645721385595132,
+     -0.02641122297101823
+    ]
+   ],
+   "blind": [
+    [
+     -0.6629656809639882,
+     0.013199024803872528
+    ],
+    [
+     -0.6632924960909343,
+     -0.029261168792860028
+    ]
+   ],
+   "travel": [
+    [
+     2.1523663143203557,
+     0.9195461167508778,
+     -2.774784534069081
+    ],
+    [
+     2.552141315051525,
+     0.437697908027311,
+     -2.5953823784732886
+    ]
+   ],
+   "q_y": [
+    39.90418806520782,
+    63.42658928831195,
+    88.1066983820699
+   ]
+  },
+  {
+   "t": 900,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3744,
+     3285.30068254685,
+     1966.6989412312614
+    ]
+   ],
+   "peak": [
+    4.3900962243711295,
+    2.721819742290539
+   ],
+   "whole": [
+    [
+     -0.6626181784681494,
+     0.001547439205700194
+    ],
+    [
+     -0.6633132052233417,
+     -0.025548740261834527
+    ]
+   ],
+   "blind": [
+    [
+     -0.6609172227129788,
+     0.011657979866391527
+    ],
+    [
+     -0.6620079926692795,
+     -0.02844060049656268
+    ]
+   ],
+   "travel": [
+    [
+     2.2528552154993537,
+     0.9763569931142504,
+     -2.8314258190523955
+    ],
+    [
+     2.6618574932098102,
+     0.48142194877638506,
+     -2.6394607488527546
+    ]
+   ],
+   "q_y": [
+    39.845062464778415,
+    63.419533909376874,
+    88.22147585283913
+   ]
+  },
+  {
+   "t": 920,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3481,
+     3174.597307489696,
+     1900.7332545776214
+    ]
+   ],
+   "peak": [
+    5.156847635786611,
+    3.1304970242880876
+   ],
+   "whole": [
+    [
+     -0.6606629404112231,
+     0.0005674840313305242
+    ],
+    [
+     -0.6622124821924038,
+     -0.024246065944612115
+    ]
+   ],
+   "blind": [
+    [
+     -0.6590023201419842,
+     0.010581984057660913
+    ],
+    [
+     -0.6609034436538849,
+     -0.027175200233791396
+    ]
+   ],
+   "travel": [
+    [
+     2.35674055233515,
+     1.0060287458773265,
+     -2.903088819667532
+    ],
+    [
+     2.775124157262399,
+     0.5018037870273376,
+     -2.701873358285372
+    ]
+   ],
+   "q_y": [
+    39.77521335673516,
+    63.46546357426674,
+    88.3102639193158
+   ]
+  },
+  {
+   "t": 940,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3917,
+     3328.4173055652855,
+     1992.8360707879147
+    ]
+   ],
+   "peak": [
+    4.078147448492169,
+    2.442607249204326
+   ],
+   "whole": [
+    [
+     -0.6592964822014127,
+     0.0008376096062957143
+    ],
+    [
+     -0.6606932272491287,
+     -0.02286393185647826
+    ]
+   ],
+   "blind": [
+    [
+     -0.6576638806595216,
+     0.010739896235516057
+    ],
+    [
+     -0.6593976838028193,
+     -0.025841350513459732
+    ]
+   ],
+   "travel": [
+    [
+     2.4503116766646538,
+     0.995692104357211,
+     -3.0109301150895473
+    ],
+    [
+     2.8774723243038833,
+     0.4877076218258044,
+     -2.803917433512566
+    ]
+   ],
+   "q_y": [
+    39.69783699176198,
+    63.51796418668646,
+    88.40923964417816
+   ]
+  },
+  {
+   "t": 960,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3589,
+     3202.1960263203046,
+     1917.4348603855015
+    ]
+   ],
+   "peak": [
+    4.8644429442797446,
+    2.9853646118649024
+   ],
+   "whole": [
+    [
+     -0.6574885179610908,
+     0.0012552568806648906
+    ],
+    [
+     -0.6592705113755094,
+     -0.021977289698608765
+    ]
+   ],
+   "blind": [
+    [
+     -0.6558712753462324,
+     0.011029983003905978
+    ],
+    [
+     -0.6579790935905546,
+     -0.024986283686142686
+    ]
+   ],
+   "travel": [
+    [
+     2.5289672839967,
+     0.9764254754129306,
+     -3.1094161067622754
+    ],
+    [
+     2.965927653467129,
+     0.46559805900744944,
+     -2.895019448918522
+    ]
+   ],
+   "q_y": [
+    39.62282830121628,
+    63.589791626552426,
+    88.52107312184528
+   ]
+  },
+  {
+   "t": 980,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3903,
+     3306.817284081975,
+     1979.7783428102011
+    ]
+   ],
+   "peak": [
+    4.140974257456886,
+    2.510899078015897
+   ],
+   "whole": [
+    [
+     -0.6554859143998918,
+     0.0015798664201299598
+    ],
+    [
+     -0.657925450664968,
+     -0.02085737297884833
+    ]
+   ],
+   "blind": [
+    [
+     -0.6538839588288922,
+     0.011228462574322884
+    ],
+    [
+     -0.6566328778898156,
+     -0.02389569110726566
+    ]
+   ],
+   "travel": [
+    [
+     2.612615140866222,
+     0.9590914333956165,
+     -3.1995275223587702
+    ],
+    [
+     3.0590934719987675,
+     0.4448993766768731,
+     -2.976938885446813
+    ]
+   ],
+   "q_y": [
+    39.536090889766,
+    63.56174635626172,
+    88.61993416711124
+   ]
+  },
+  {
+   "t": 1000,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3654,
+     3211.393464791883,
+     1922.8706528469706
+    ]
+   ],
+   "peak": [
+    4.705987459591164,
+    2.7423917637257107
+   ],
+   "whole": [
+    [
+     -0.6532759868261764,
+     0.0028118585139497512
+    ],
+    [
+     -0.6564333279951466,
+     -0.019374312236545524
+    ]
+   ],
+   "blind": [
+    [
+     -0.6516891832295436,
+     0.012339196274761481
+    ],
+    [
+     -0.655144379493492,
+     -0.02244688882519728
+    ]
+   ],
+   "travel": [
+    [
+     2.672073686418134,
+     0.9074449997837197,
+     -3.2923411157783957
+    ],
+    [
+     3.1295431886505503,
+     0.3892899894151834,
+     -3.063405047732075
+    ]
+   ],
+   "q_y": [
+    39.4476375298514,
+    63.43678326251704,
+    88.70566322386856
+   ]
+  },
+  {
+   "t": 1020,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3588,
+     3181.380414344398,
+     1905.052029199227
+    ]
+   ],
+   "peak": [
+    4.860919884690241,
+    2.85957304491387
+   ],
+   "whole": [
+    [
+     -0.6509953292076218,
+     0.0033509745558627443
+    ],
+    [
+     -0.6552101244079489,
+     -0.01752905175674281
+    ]
+   ],
+   "blind": [
+    [
+     -0.6494171508040092,
+     0.01277773523561002
+    ],
+    [
+     -0.6539376506576671,
+     -0.02060638387911492
+    ]
+   ],
+   "travel": [
+    [
+     2.7267076527370326,
+     0.8843221918973465,
+     -3.366918883547301
+    ],
+    [
+     3.194768980386957,
+     0.3600390458290047,
+     -3.131572655488374
+    ]
+   ],
+   "q_y": [
+    39.35037180537071,
+    63.38272232879976,
+    88.79398631845412
+   ]
+  },
+  {
+   "t": 1040,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3487,
+     3129.801845723455,
+     1874.328252730344
+    ]
+   ],
+   "peak": [
+    5.191500032404152,
+    3.2029029173177683
+   ],
+   "whole": [
+    [
+     -0.6489047696178377,
+     0.0036909284201654124
+    ],
+    [
+     -0.6542138983096393,
+     -0.01609698204528039
+    ]
+   ],
+   "blind": [
+    [
+     -0.6473278524894189,
+     0.013015444053175852
+    ],
+    [
+     -0.6529579828158427,
+     -0.01915888746308113
+    ]
+   ],
+   "travel": [
+    [
+     2.7960644696831474,
+     0.864066787476999,
+     -3.4522623730949835
+    ],
+    [
+     3.2742642193413136,
+     0.3353779747583897,
+     -3.2120107228915376
+    ]
+   ],
+   "q_y": [
+    39.23550328688126,
+    63.389925832924924,
+    88.86726445222604
+   ]
+  },
+  {
+   "t": 1060,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3244,
+     3015.3795737634914,
+     1806.1646458844757
+    ]
+   ],
+   "peak": [
+    5.831629057398551,
+    3.5815641732429593
+   ],
+   "whole": [
+    [
+     -0.6471684276439922,
+     0.00411416083396482
+    ],
+    [
+     -0.6532252377814189,
+     -0.015561622996896108
+    ]
+   ],
+   "blind": [
+    [
+     -0.6455956982945608,
+     0.013339830902182931
+    ],
+    [
+     -0.6519801076330168,
+     -0.01862867281302632
+    ]
+   ],
+   "travel": [
+    [
+     2.8679314584807685,
+     0.8442794598701957,
+     -3.543228822339962
+    ],
+    [
+     3.356175182814767,
+     0.31176090523207767,
+     -3.298360439169057
+    ]
+   ],
+   "q_y": [
+    39.14399178870911,
+    63.41876198720697,
+    88.93557014790035
+   ]
+  },
+  {
+   "t": 1080,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3637,
+     3181.4494082934925,
+     1905.3400085492049
+    ]
+   ],
+   "peak": [
+    4.789616762692809,
+    2.9205724424509776
+   ],
+   "whole": [
+    [
+     -0.6456066403638862,
+     0.00489964574407965
+    ],
+    [
+     -0.6518784283787075,
+     -0.015474676004509988
+    ]
+   ],
+   "blind": [
+    [
+     -0.6440405567311291,
+     0.014019730538149212
+    ],
+    [
+     -0.6506422323545953,
+     -0.018555402747517217
+    ]
+   ],
+   "travel": [
+    [
+     2.9412359382331235,
+     0.81355872970696,
+     -3.644918055838042
+    ],
+    [
+     3.4383292731219233,
+     0.27882851714218604,
+     -3.3947647881799896
+    ]
+   ],
+   "q_y": [
+    39.061184271207274,
+    63.4295864342322,
+    89.02288019115188
+   ]
+  },
+  {
+   "t": 1100,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3384,
+     3068.4518072904793,
+     1837.9424200123867
+    ]
+   ],
+   "peak": [
+    5.437284442787028,
+    3.355511826043057
+   ],
+   "whole": [
+    [
+     -0.6438544798308586,
+     0.005100320451043759
+    ],
+    [
+     -0.650366001337672,
+     -0.015236726141419908
+    ]
+   ],
+   "blind": [
+    [
+     -0.6422926054827786,
+     0.014115793841560545
+    ],
+    [
+     -0.6491324246599606,
+     -0.018356084500638477
+    ]
+   ],
+   "travel": [
+    [
+     3.0141453641716875,
+     0.8118521008031969,
+     -3.735433572864053
+    ],
+    [
+     3.520261308385549,
+     0.2742312552353942,
+     -3.4787950411989943
+    ]
+   ],
+   "q_y": [
+    38.98697502878675,
+    63.44923514672258,
+    89.09792453699635
+   ]
+  },
+  {
+   "t": 1120,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3227,
+     2988.356819764542,
+     1790.3907650093026
+    ]
+   ],
+   "peak": [
+    5.848623011658284,
+    3.5064464267638624
+   ],
+   "whole": [
+    [
+     -0.6424565939280836,
+     0.005043087908775416
+    ],
+    [
+     -0.6489998875858153,
+     -0.014935402668940874
+    ]
+   ],
+   "blind": [
+    [
+     -0.6408925201204314,
+     0.013966115591525965
+    ],
+    [
+     -0.6477710888950787,
+     -0.018082273097138064
+    ]
+   ],
+   "travel": [
+    [
+     3.0899766149582804,
+     0.8199930482527586,
+     -3.8191698046859024
+    ],
+    [
+     3.603576438838973,
+     0.27961305024177213,
+     -3.555795540027642
+    ]
+   ],
+   "q_y": [
+    38.91422459674334,
+    63.492057054522256,
+    89.1708959121442
+   ]
+  },
+  {
+   "t": 1140,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3322,
+     3029.113680483341,
+     1814.546027483778
+    ]
+   ],
+   "peak": [
+    5.625228747046284,
+    3.388598111809663
+   ],
+   "whole": [
+    [
+     -0.6412915561011924,
+     0.004485850591426921
+    ],
+    [
+     -0.6476647466471673,
+     -0.014416474408559888
+    ]
+   ],
+   "blind": [
+    [
+     -0.6397335452838774,
+     0.013331190405814526
+    ],
+    [
+     -0.6464400349842159,
+     -0.01758966282536762
+    ]
+   ],
+   "travel": [
+    [
+     3.176576399850536,
+     0.8452105894879663,
+     -3.893967257408516
+    ],
+    [
+     3.6966697544150424,
+     0.3007507939802056,
+     -3.6239588365440234
+    ]
+   ],
+   "q_y": [
+    38.848305788318285,
+    63.565821715399515,
+    89.24840680643159
+   ]
+  },
+  {
+   "t": 1160,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3407,
+     3058.045423445541,
+     1831.6730980361965
+    ]
+   ],
+   "peak": [
+    5.441764582593365,
+    3.256259552729519
+   ],
+   "whole": [
+    [
+     -0.6402318184300905,
+     0.004597040298254302
+    ],
+    [
+     -0.6461202785515747,
+     -0.0132681181242075
+    ]
+   ],
+   "blind": [
+    [
+     -0.6386742894244684,
+     0.013369870913359666
+    ],
+    [
+     -0.6448909103140238,
+     -0.01649608680235987
+    ]
+   ],
+   "travel": [
+    [
+     3.247596839760647,
+     0.8458204814889663,
+     -3.9702018791423517
+    ],
+    [
+     3.7715603465894274,
+     0.30068386239628436,
+     -3.6951859938476805
+    ]
+   ],
+   "q_y": [
+    38.77964624644633,
+    63.5053217685415,
+    89.3066427412928
+   ]
+  },
+  {
+   "t": 1180,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3490,
+     3085.489143469095,
+     1848.0789880692832
+    ]
+   ],
+   "peak": [
+    5.208843330397606,
+    3.109300182876051
+   ],
+   "whole": [
+    [
+     -0.6392349922307993,
+     0.004373947323178517
+    ],
+    [
+     -0.6447635649757639,
+     -0.012091711675446995
+    ]
+   ],
+   "blind": [
+    [
+     -0.6376811535770196,
+     0.013081729051705177
+    ],
+    [
+     -0.6435297921093746,
+     -0.015346566922357715
+    ]
+   ],
+   "travel": [
+    [
+     3.321910287222597,
+     0.8618184816792928,
+     -4.039773441999984
+    ],
+    [
+     3.8477627243663446,
+     0.31533145369711546,
+     -3.7582230465404876
+    ]
+   ],
+   "q_y": [
+    38.71658638505878,
+    63.50267901333343,
+    89.36648555028671
+   ]
+  },
+  {
+   "t": 1200,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3632,
+     3140.2026456864096,
+     1881.0728204595948
+    ]
+   ],
+   "peak": [
+    4.830174542502804,
+    2.974193616866941
+   ],
+   "whole": [
+    [
+     -0.6381828843005856,
+     0.0036822250536414835
+    ],
+    [
+     -0.6432425790271766,
+     -0.010616153345046847
+    ]
+   ],
+   "blind": [
+    [
+     -0.6366300583077282,
+     0.012325619027348413
+    ],
+    [
+     -0.642011100265557,
+     -0.01390449467110995
+    ]
+   ],
+   "travel": [
+    [
+     3.4019428625159955,
+     0.8877914804862442,
+     -4.086545144912688
+    ],
+    [
+     3.9297512053731154,
+     0.3404666376112885,
+     -3.7985792773849
+    ]
+   ],
+   "q_y": [
+    38.66054075882002,
+    63.48380151097729,
+    89.43988542772495
+   ]
+  },
+  {
+   "t": 1220,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3549,
+     3100.875086229843,
+     1857.4300395429325
+    ]
+   ],
+   "peak": [
+    5.04679137128111,
+    2.9495202328868295
+   ],
+   "whole": [
+    [
+     -0.6374992194830553,
+     0.0033798601473859448
+    ],
+    [
+     -0.6419624776959891,
+     -0.009144490421821106
+    ]
+   ],
+   "blind": [
+    [
+     -0.6359470495362831,
+     0.01194487977781423
+    ],
+    [
+     -0.6407243895120774,
+     -0.012470713191094442
+    ]
+   ],
+   "travel": [
+    [
+     3.481141412992717,
+     0.8980204918142112,
+     -4.153331047083919
+    ],
+    [
+     4.0133459369596975,
+     0.3509524351749191,
+     -3.8604166576615517
+    ]
+   ],
+   "q_y": [
+    38.61840624782221,
+    63.45512898050866,
+    89.50982053215164
+   ]
+  },
+  {
+   "t": 1240,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3140,
+     2912.573934042427,
+     1744.8964514167715
+    ]
+   ],
+   "peak": [
+    5.832158027375211,
+    3.4382414809478474
+   ],
+   "whole": [
+    [
+     -0.6366943053452653,
+     0.0035967288720260993
+    ],
+    [
+     -0.6405204191447829,
+     -0.008053321225729925
+    ]
+   ],
+   "blind": [
+    [
+     -0.6351454942919009,
+     0.012070882262018386
+    ],
+    [
+     -0.6392781420260755,
+     -0.011404148279341629
+    ]
+   ],
+   "travel": [
+    [
+     3.562678444088685,
+     0.892961253349187,
+     -4.236229841990467
+    ],
+    [
+     4.099855728381974,
+     0.34591506867284105,
+     -3.9369972331219976
+    ]
+   ],
+   "q_y": [
+    38.58287427555326,
+    63.38539768434565,
+    89.59246809198758
+   ]
+  },
+  {
+   "t": 1260,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3220,
+     2939.877357506323,
+     1761.0317010663575
+    ],
+    [
+     15,
+     8.412208386024755,
+     5.201554932669639
+    ]
+   ],
+   "peak": [
+    5.647034371021983,
+    3.3897929546932613
+   ],
+   "whole": [
+    [
+     -0.6359195311174133,
+     0.003688671956510169
+    ],
+    [
+     -0.6391898477279577,
+     -0.006922817863643097
+    ]
+   ],
+   "blind": [
+    [
+     -0.6343720113706084,
+     0.012090088580674943
+    ],
+    [
+     -0.6379461289687596,
+     -0.010303264839064468
+    ]
+   ],
+   "travel": [
+    [
+     3.647281205564587,
+     0.8890636061414964,
+     -4.312175281665387
+    ],
+    [
+     4.187950454273267,
+     0.341370276951557,
+     -4.007402416752562
+    ]
+   ],
+   "q_y": [
+    38.55131007627371,
+    63.31383358317825,
+    89.66844696783663
+   ]
+  },
+  {
+   "t": 1280,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     2908,
+     2785.645025158419,
+     1668.8225057281234
+    ]
+   ],
+   "peak": [
+    6.270186906737539,
+    3.674435571246805
+   ],
+   "whole": [
+    [
+     -0.6351990817681838,
+     0.003953607736612865
+    ],
+    [
+     -0.6378117485895514,
+     -0.005696119191482403
+    ]
+   ],
+   "blind": [
+    [
+     -0.6336568308493155,
+     0.012280701284224765
+    ],
+    [
+     -0.6365701398973682,
+     -0.009098226516517283
+    ]
+   ],
+   "travel": [
+    [
+     3.726618076433594,
+     0.8819708487648341,
+     -4.392209012915155
+    ],
+    [
+     4.271050842350718,
+     0.33417628875084415,
+     -4.082763596513449
+    ]
+   ],
+   "q_y": [
+    38.512278360411194,
+    63.2364240093723,
+    89.74722202856707
+   ]
+  },
+  {
+   "t": 1300,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3037,
+     2839.8834478470935,
+     1701.3250437246884
+    ]
+   ],
+   "peak": [
+    6.062783083445646,
+    3.5555586233200906
+   ],
+   "whole": [
+    [
+     -0.6340880671164817,
+     0.0044138946042521976
+    ],
+    [
+     -0.636485495395923,
+     -0.0042661403025440895
+    ]
+   ],
+   "blind": [
+    [
+     -0.6325541437886509,
+     0.012667068117713141
+    ],
+    [
+     -0.6352477416404015,
+     -0.007691568977544446
+    ]
+   ],
+   "travel": [
+    [
+     3.7901755586665185,
+     0.8748823222505392,
+     -4.468084858115533
+    ],
+    [
+     4.338932036919595,
+     0.3253757827307267,
+     -4.152340687671402
+    ]
+   ],
+   "q_y": [
+    38.4724982811534,
+    63.1173200303589,
+    89.8088103660047
+   ]
+  },
+  {
+   "t": 1320,
+   "channel_mass": [
+    [
+     479.82936959478826,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821497,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3216,
+     2919.104710436779,
+     1748.7007734557426
+    ]
+   ],
+   "peak": [
+    5.713788040763598,
+    3.370616388233788
+   ],
+   "whole": [
+    [
+     -0.6330822416539446,
+     0.004691149642823238
+    ],
+    [
+     -0.6348760148584615,
+     -0.0025938389665036607
+    ]
+   ],
+   "blind": [
+    [
+     -0.6315563444042651,
+     0.01286956159991936
+    ],
+    [
+     -0.6336468107086969,
+     -0.00605147507568347
+    ]
+   ],
+   "travel": [
+    [
+     3.8583425467704506,
+     0.870413440955118,
+     -4.546005110336345
+    ],
+    [
+     4.412494426367352,
+     0.3199675649714727,
+     -4.225936529214785
+    ]
+   ],
+   "q_y": [
+    38.43046639707154,
+    63.08490262042885,
+    89.87249597524298
+   ]
+  },
+  {
+   "t": 1340,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3357,
+     2979.496286086399,
+     1784.811228692613
+    ]
+   ],
+   "peak": [
+    5.385305926960664,
+    3.1871327195776376
+   ],
+   "whole": [
+    [
+     -0.6320240711055418,
+     0.005242711501838237
+    ],
+    [
+     -0.6332535176753645,
+     -0.001020309882475693
+    ]
+   ],
+   "blind": [
+    [
+     -0.6305036684754302,
+     0.013339653075205104
+    ],
+    [
+     -0.6320296986846904,
+     -0.004505455894931128
+    ]
+   ],
+   "travel": [
+    [
+     3.9252543276930947,
+     0.8552361618325974,
+     -4.631851842445976
+    ],
+    [
+     4.484260710069773,
+     0.30511889976905926,
+     -4.3070427695332905
+    ]
+   ],
+   "q_y": [
+    38.38180193050332,
+    63.105847935442654,
+    89.9371275987967
+   ]
+  },
+  {
+   "t": 1360,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3512,
+     3047.2182160088887,
+     1825.061432872288
+    ]
+   ],
+   "peak": [
+    5.058296021288065,
+    2.983103221037879
+   ],
+   "whole": [
+    [
+     -0.6310331592794148,
+     0.005936298125509365
+    ],
+    [
+     -0.6317148190162238,
+     0.00025160438250642047
+    ]
+   ],
+   "blind": [
+    [
+     -0.6295235742489166,
+     0.013960308910858117
+    ],
+    [
+     -0.6304941595118667,
+     -0.003249059568283657
+    ]
+   ],
+   "travel": [
+    [
+     3.9889875332057385,
+     0.8410387389337707,
+     -4.729933325201321
+    ],
+    [
+     4.553272798854605,
+     0.289864197387964,
+     -4.400570377056319
+    ]
+   ],
+   "q_y": [
+    38.33107795911253,
+    63.10214251726843,
+    89.99316011608299
+   ]
+  },
+  {
+   "t": 1380,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3456,
+     3013.1388581860447,
+     1804.7488548665897
+    ]
+   ],
+   "peak": [
+    5.191857115149498,
+    3.060005003389937
+   ],
+   "whole": [
+    [
+     -0.630226711077911,
+     0.006278444787005773
+    ],
+    [
+     -0.6304156711345168,
+     0.00163198081811393
+    ]
+   ],
+   "blind": [
+    [
+     -0.6287238023265326,
+     0.014216698469379504
+    ],
+    [
+     -0.6291993206417489,
+     -0.0018821390389199139
+    ]
+   ],
+   "travel": [
+    [
+     4.059432391954767,
+     0.8325439069847911,
+     -4.824623258951833
+    ],
+    [
+     4.628939631016803,
+     0.28234943570998067,
+     -4.490177627384323
+    ]
+   ],
+   "q_y": [
+    38.27375933497589,
+    63.14675518208345,
+    90.03640056567696
+   ]
+  },
+  {
+   "t": 1400,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622459,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3729,
+     3114.750526438831,
+     1865.7291672431438
+    ]
+   ],
+   "peak": [
+    4.527270857183639,
+    2.8263444854043556
+   ],
+   "whole": [
+    [
+     -0.6291622734641945,
+     0.006994154482422276
+    ],
+    [
+     -0.6289143150211055,
+     0.0032585900988018946
+    ]
+   ],
+   "blind": [
+    [
+     -0.627662639453023,
+     0.014850668098584983
+    ],
+    [
+     -0.6277050695765496,
+     -0.0002721693365527282
+    ]
+   ],
+   "travel": [
+    [
+     4.109540848220772,
+     0.8084044538772277,
+     -4.916999601066189
+    ],
+    [
+     4.684303532968265,
+     0.2592907168596655,
+     -4.578361639438157
+    ]
+   ],
+   "q_y": [
+    38.209253662688376,
+    63.160185832781245,
+    90.07787917210936
+   ]
+  },
+  {
+   "t": 1420,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3591,
+     3055.41984181833,
+     1830.1044797274171
+    ]
+   ],
+   "peak": [
+    4.8914414855777615,
+    2.9161223939168703
+   ],
+   "whole": [
+    [
+     -0.6279925412669548,
+     0.007207627368943616
+    ],
+    [
+     -0.6272061890788598,
+     0.005348538880389609
+    ]
+   ],
+   "blind": [
+    [
+     -0.6264905645692276,
+     0.014987079597698913
+    ],
+    [
+     -0.6260078124937932,
+     0.0017889236148337833
+    ]
+   ],
+   "travel": [
+    [
+     4.169415964460035,
+     0.798408887846738,
+     -4.994522316225121
+    ],
+    [
+     4.748097043316573,
+     0.2501114816520021,
+     -4.651111007485127
+    ]
+   ],
+   "q_y": [
+    38.13818389209679,
+    63.20966587654573,
+    90.10736711707278
+   ]
+  },
+  {
+   "t": 1440,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068124
+    ],
+    [
+     736.3949417622459,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     2796,
+     2654.132058460048,
+     1590.7892371857683
+    ],
+    [
+     12,
+     14.075060162047173,
+     8.129161192847224
+    ]
+   ],
+   "peak": [
+    6.52657540073312,
+    3.8518303137874614
+   ],
+   "whole": [
+    [
+     -0.626648379526909,
+     0.006785746998579119
+    ],
+    [
+     -0.625706224771737,
+     0.0065592032313793085
+    ]
+   ],
+   "blind": [
+    [
+     -0.6251445429804761,
+     0.014496128620220964
+    ],
+    [
+     -0.6245124760630388,
+     0.002975505211064744
+    ]
+   ],
+   "travel": [
+    [
+     4.2365872858737905,
+     0.8119737542382446,
+     -5.058007114564455
+    ],
+    [
+     4.819485020379301,
+     0.26187854024706453,
+     -4.708411403925921
+    ]
+   ],
+   "q_y": [
+    38.06449250165031,
+    63.290961758513916,
+    90.13916633652735
+   ]
+  },
+  {
+   "t": 1460,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821496,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3355,
+     2943.7405431166444,
+     1763.3216693955255
+    ]
+   ],
+   "peak": [
+    5.563317334098626,
+    3.313037713652958
+   ],
+   "whole": [
+    [
+     -0.6252767048781378,
+     0.006080347498655603
+    ],
+    [
+     -0.6241266860998563,
+     0.007974489269908144
+    ]
+   ],
+   "blind": [
+    [
+     -0.6237776096821658,
+     0.013735308626401557
+    ],
+    [
+     -0.6229363206115209,
+     0.00436296760737832
+    ]
+   ],
+   "travel": [
+    [
+     4.308025502624248,
+     0.8350422690730674,
+     -5.110783900533958
+    ],
+    [
+     4.894236890060648,
+     0.2823706649909878,
+     -4.7554817333800505
+    ]
+   ],
+   "q_y": [
+    37.99220642828354,
+    63.36744141381338,
+    90.17701396929287
+   ]
+  },
+  {
+   "t": 1480,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3291,
+     2909.5225687289685,
+     1743.0416467664832
+    ]
+   ],
+   "peak": [
+    5.683448181094203,
+    3.351790862821023
+   ],
+   "whole": [
+    [
+     -0.6238939867834479,
+     0.005411123717750048
+    ],
+    [
+     -0.6224978219337703,
+     0.008955823044691237
+    ]
+   ],
+   "blind": [
+    [
+     -0.6223999775837074,
+     0.0129974194567341
+    ],
+    [
+     -0.6213091150215535,
+     0.005331196034494314
+    ]
+   ],
+   "travel": [
+    [
+     4.385020315286729,
+     0.855331897906211,
+     -5.170512297444326
+    ],
+    [
+     4.975536870080737,
+     0.3006413315225182,
+     -4.809300584912298
+    ]
+   ],
+   "q_y": [
+    37.92053953949637,
+    63.45632250722708,
+    90.21888834880404
+   ]
+  },
+  {
+   "t": 1500,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3392,
+     2944.8186301368055,
+     1764.1534144862053
+    ]
+   ],
+   "peak": [
+    5.474202392826442,
+    3.238765655224434
+   ],
+   "whole": [
+    [
+     -0.6226836437738494,
+     0.005073231883285711
+    ],
+    [
+     -0.6211055721622888,
+     0.010402755675609747
+    ]
+   ],
+   "blind": [
+    [
+     -0.6211901945705477,
+     0.012580501733875643
+    ],
+    [
+     -0.6199188074183707,
+     0.006763901927893083
+    ]
+   ],
+   "travel": [
+    [
+     4.4613103738811315,
+     0.8630674403153736,
+     -5.236174036451828
+    ],
+    [
+     5.0560542590457995,
+     0.30860230964823127,
+     -4.869715688451119
+    ]
+   ],
+   "q_y": [
+    37.85804204992245,
+    63.53150710078432,
+    90.26471111951614
+   ]
+  },
+  {
+   "t": 1520,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     2694,
+     2579.0135410358375,
+     1545.2381814033147
+    ]
+   ],
+   "peak": [
+    6.779822542300076,
+    4.006934719828297
+   ],
+   "whole": [
+    [
+     -0.621687901514905,
+     0.005135704073385178
+    ],
+    [
+     -0.6199027180873705,
+     0.011739103496679426
+    ]
+   ],
+   "blind": [
+    [
+     -0.6201969571990317,
+     0.012553003755359697
+    ],
+    [
+     -0.6187247260902071,
+     0.008084527388197548
+    ]
+   ],
+   "travel": [
+    [
+     4.543563161952636,
+     0.8590643529749539,
+     -5.319446570435536
+    ],
+    [
+     5.142674441274765,
+     0.30595621387694083,
+     -4.947949435422328
+    ]
+   ],
+   "q_y": [
+    37.8025414974739,
+    63.48255200268872,
+    90.31678868362641
+   ]
+  },
+  {
+   "t": 1540,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     1734,
+     1910.792521991135,
+     1146.4503971154295
+    ],
+    [
+     144,
+     124.691070419854,
+     71.50486358306651
+    ],
+    [
+     30,
+     25.645737925261205,
+     16.419916324900086
+    ],
+    [
+     21,
+     20.14172296554061,
+     12.416497049555263
+    ],
+    [
+     18,
+     16.37584443411792,
+     10.133028288317776
+    ],
+    [
+     16,
+     15.186580785898965,
+     9.57510186641559
+    ]
+   ],
+   "peak": [
+    8.010206627612932,
+    4.733440711992962
+   ],
+   "whole": [
+    [
+     -0.6205600532424855,
+     0.005219167194598042
+    ],
+    [
+     -0.6183602952750488,
+     0.013062882325203288
+    ]
+   ],
+   "blind": [
+    [
+     -0.6190765136249731,
+     0.012563687141470124
+    ],
+    [
+     -0.6171905100134183,
+     0.009398049471065036
+    ]
+   ],
+   "travel": [
+    [
+     4.6217260132112195,
+     0.8560656891722329,
+     -5.401847958547448
+    ],
+    [
+     5.224704218264367,
+     0.3022872435296813,
+     -5.025058789575016
+    ]
+   ],
+   "q_y": [
+    37.75978536715465,
+    63.525825301564964,
+    90.368934097007
+   ]
+  },
+  {
+   "t": 1560,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3076,
+     2789.88941800566,
+     1671.4950042381754
+    ]
+   ],
+   "peak": [
+    6.054691441783972,
+    3.631533021123973
+   ],
+   "whole": [
+    [
+     -0.6195618860323641,
+     0.004987546055174765
+    ],
+    [
+     -0.6168030993349723,
+     0.014511678950865758
+    ]
+   ],
+   "blind": [
+    [
+     -0.61808222577704,
+     0.012263089285658283
+    ],
+    [
+     -0.6156390413058874,
+     0.010837072558860706
+    ]
+   ],
+   "travel": [
+    [
+     4.7104375833777805,
+     0.860197969774763,
+     -5.479557998779541
+    ],
+    [
+     5.3168187126478355,
+     0.30613402357621117,
+     -5.097908218624761
+    ]
+   ],
+   "q_y": [
+    37.7225940410719,
+    63.58519328066876,
+    90.42842766976315
+   ]
+  },
+  {
+   "t": 1580,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821497,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3394,
+     2939.7115065296953,
+     1761.1186806298151
+    ],
+    [
+     12,
+     6.153581578677517,
+     3.967945653930321
+    ]
+   ],
+   "peak": [
+    5.351932265288939,
+    3.1670457624968487
+   ],
+   "whole": [
+    [
+     -0.6181835504715414,
+     0.0051167498454440866
+    ],
+    [
+     -0.6153269882421152,
+     0.015651583151335285
+    ]
+   ],
+   "blind": [
+    [
+     -0.6167113733666678,
+     0.012332154109664824
+    ],
+    [
+     -0.6141615797460092,
+     0.01196366089726685
+    ]
+   ],
+   "travel": [
+    [
+     4.785713819238235,
+     0.8559320420541936,
+     -5.558106409134311
+    ],
+    [
+     5.395215851995548,
+     0.2993854591099489,
+     -5.170251842944947
+    ]
+   ],
+   "q_y": [
+    37.68574778609916,
+    63.60448086563823,
+    90.49125599240648
+   ]
+  },
+  {
+   "t": 1600,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.394941762246,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3437,
+     2947.560720502398,
+     1765.8335249663792
+    ],
+    [
+     15,
+     7.497140072879488,
+     4.830563071671152
+    ]
+   ],
+   "peak": [
+    5.232371192688721,
+    3.134750378567359
+   ],
+   "whole": [
+    [
+     -0.6168797672157275,
+     0.005138663488439632
+    ],
+    [
+     -0.6139804798558199,
+     0.016148164265676303
+    ]
+   ],
+   "blind": [
+    [
+     -0.6154074516948648,
+     0.012278399975279235
+    ],
+    [
+     -0.6128099016341354,
+     0.012450147810688414
+    ]
+   ],
+   "travel": [
+    [
+     4.868084321454713,
+     0.855588446496504,
+     -5.6394872743272035
+    ],
+    [
+     5.480984628205039,
+     0.29823276799211607,
+     -5.244791526640592
+    ]
+   ],
+   "q_y": [
+    37.65026557134735,
+    63.60859831396759,
+    90.54638718663816
+   ]
+  },
+  {
+   "t": 1620,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.3949417622459,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3388,
+     2929.716344813923,
+     1755.1325993558244
+    ],
+    [
+     14,
+     6.983782424328704,
+     4.503284374348339
+    ]
+   ],
+   "peak": [
+    5.322609751005333,
+    3.1892020161357055
+   ],
+   "whole": [
+    [
+     -0.6157789968435068,
+     0.004542138795954602
+    ],
+    [
+     -0.6124032696712073,
+     0.01692132856573683
+    ]
+   ],
+   "blind": [
+    [
+     -0.6143061716872797,
+     0.011615494310980053
+    ],
+    [
+     -0.6112340247373378,
+     0.013206539900146735
+    ]
+   ],
+   "travel": [
+    [
+     4.953931795239123,
+     0.8753302966487972,
+     -5.698200685264781
+    ],
+    [
+     5.56970017033024,
+     0.31684744976131385,
+     -5.296739107766146
+    ]
+   ],
+   "q_y": [
+    37.61268120806113,
+    63.547010702881785,
+    90.59674025992878
+   ]
+  },
+  {
+   "t": 1640,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622459,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3253,
+     2857.97906824372,
+     1712.20288689665
+    ]
+   ],
+   "peak": [
+    5.653268007340836,
+    3.3923102291198592
+   ],
+   "whole": [
+    [
+     -0.6149832525965622,
+     0.002858446803406935
+    ],
+    [
+     -0.6111128575838259,
+     0.016553495575188835
+    ]
+   ],
+   "blind": [
+    [
+     -0.6135079329163485,
+     0.009862627851937034
+    ],
+    [
+     -0.6099400001958617,
+     0.012836207107699215
+    ]
+   ],
+   "travel": [
+    [
+     5.059072936483823,
+     0.9253969562514888,
+     -5.7354340200201515
+    ],
+    [
+     5.6780755109605066,
+     0.3672122564141892,
+     -5.328084188922187
+    ]
+   ],
+   "q_y": [
+    37.577014870355725,
+    63.56834159297238,
+    90.65044308167766
+   ]
+  },
+  {
+   "t": 1660,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3274,
+     2854.4187583904986,
+     1710.061774068006
+    ]
+   ],
+   "peak": [
+    5.570212470193653,
+    3.3398939329430855
+   ],
+   "whole": [
+    [
+     -0.6141939271596296,
+     0.0013383049209961307
+    ],
+    [
+     -0.6099194309105189,
+     0.016334763374041363
+    ]
+   ],
+   "blind": [
+    [
+     -0.6127163220255261,
+     0.008278959217296785
+    ],
+    [
+     -0.6087442552075883,
+     0.012620634257653236
+    ]
+   ],
+   "travel": [
+    [
+     5.157309816881664,
+     0.9695469954969583,
+     -5.767066810763859
+    ],
+    [
+     5.780985068533868,
+     0.41113591872592803,
+     -5.355203788829941
+    ]
+   ],
+   "q_y": [
+    37.555059734112916,
+    63.58587111290291,
+    90.70117051135138
+   ]
+  },
+  {
+   "t": 1680,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821497,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     2619,
+     2499.6033740314056,
+     1497.6507633501185
+    ]
+   ],
+   "peak": [
+    6.7774461721650265,
+    4.011980123926951
+   ],
+   "whole": [
+    [
+     -0.6131892405214324,
+     0.000447646651922883
+    ],
+    [
+     -0.6083008130483857,
+     0.017722283653254733
+    ]
+   ],
+   "blind": [
+    [
+     -0.6117097492997305,
+     0.007323402534785729
+    ],
+    [
+     -0.6071337341803243,
+     0.014004212177824897
+    ]
+   ],
+   "travel": [
+    [
+     5.241419594769933,
+     0.9895257292553586,
+     -5.801907445100351
+    ],
+    [
+     5.870078161368519,
+     0.4319686343523346,
+     -5.386915986888639
+    ]
+   ],
+   "q_y": [
+    37.53251721324019,
+    63.63850663950365,
+    90.74096672317225
+   ]
+  },
+  {
+   "t": 1700,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3141,
+     2780.3561035942685,
+     1665.657211648177
+    ]
+   ],
+   "peak": [
+    5.826599302342197,
+    3.450373659570238
+   ],
+   "whole": [
+    [
+     -0.6121892515065019,
+     -0.00018226656168554464
+    ],
+    [
+     -0.6066172112097529,
+     0.018815529845282505
+    ]
+   ],
+   "blind": [
+    [
+     -0.6107071744054678,
+     0.006628894808301926
+    ],
+    [
+     -0.6054606653005846,
+     0.015101040107789562
+    ]
+   ],
+   "travel": [
+    [
+     5.318015312338648,
+     0.9998608380661324,
+     -5.836371949833517
+    ],
+    [
+     5.950606162812905,
+     0.44384241410707803,
+     -5.41818592933062
+    ]
+   ],
+   "q_y": [
+    37.509923593391406,
+    63.67570428673885,
+    90.78270172433787
+   ]
+  },
+  {
+   "t": 1720,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3486,
+     2938.476194502992,
+     1760.5837638457506
+    ]
+   ],
+   "peak": [
+    5.187630095916676,
+    3.0921576228691907
+   ],
+   "whole": [
+    [
+     -0.6111827456785973,
+     -0.0001669506027350835
+    ],
+    [
+     -0.6051572669363185,
+     0.019122810184735384
+    ]
+   ],
+   "blind": [
+    [
+     -0.6097032626673976,
+     0.0065885386381776415
+    ],
+    [
+     -0.6040061601923306,
+     0.015420702334795774
+    ]
+   ],
+   "travel": [
+    [
+     5.382141459699969,
+     0.9970052617475561,
+     -5.888447742202541
+    ],
+    [
+     6.0170889291784935,
+     0.4419619401112531,
+     -5.466704993510704
+    ]
+   ],
+   "q_y": [
+    37.48454896185642,
+    63.67952624227848,
+    90.82181742971399
+   ]
+  },
+  {
+   "t": 1740,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.394941762246,
+     656.7057554821497,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3256,
+     2810.9448862076847,
+     1684.2480679592124
+    ],
+    [
+     25,
+     18.418132993807916,
+     11.162621474846386
+    ]
+   ],
+   "peak": [
+    5.5984551128806554,
+    3.3615232436636964
+   ],
+   "whole": [
+    [
+     -0.6100781817563393,
+     9.77747084355736e-05
+    ],
+    [
+     -0.6033932427057881,
+     0.020048312991863895
+    ]
+   ],
+   "blind": [
+    [
+     -0.608599299949758,
+     0.0068057055533849945
+    ],
+    [
+     -0.6022480799153522,
+     0.016344613997596527
+    ]
+   ],
+   "travel": [
+    [
+     5.437023359406939,
+     0.9879397218703933,
+     -5.937138528278899
+    ],
+    [
+     6.0735681990978,
+     0.4327162457772734,
+     -5.510932047879231
+    ]
+   ],
+   "q_y": [
+    37.46186360455596,
+    63.56708328902331,
+    90.86504490720436
+   ]
+  },
+  {
+   "t": 1760,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622459,
+     656.7057554821497,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3071,
+     2724.9966386729866,
+     1632.9412833393849
+    ]
+   ],
+   "peak": [
+    5.9982513914376945,
+    3.588427786612622
+   ],
+   "whole": [
+    [
+     -0.6089583683287935,
+     0.0006168617805351456
+    ],
+    [
+     -0.6012858680152341,
+     0.02122076010617388
+    ]
+   ],
+   "blind": [
+    [
+     -0.6074800441200766,
+     0.007273795274201032
+    ],
+    [
+     -0.6001491458541028,
+     0.017506795006904434
+    ]
+   ],
+   "travel": [
+    [
+     5.495262229269571,
+     0.9724372166637607,
+     -5.997288826917798
+    ],
+    [
+     6.134291630046478,
+     0.41759762482902807,
+     -5.567657915613985
+    ]
+   ],
+   "q_y": [
+    37.442044159264874,
+    63.48707285865915,
+    90.90714404566356
+   ]
+  },
+  {
+   "t": 1780,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304694,
+     608.2670846068124
+    ],
+    [
+     736.394941762246,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     2936,
+     2645.928848074344,
+     1585.5385789156157
+    ]
+   ],
+   "peak": [
+    6.326736480397992,
+    3.900554310209768
+   ],
+   "whole": [
+    [
+     -0.6076961400219206,
+     0.0014474697324523432
+    ],
+    [
+     -0.5991886919513283,
+     0.022870053284161376
+    ]
+   ],
+   "blind": [
+    [
+     -0.6062191427491856,
+     0.008032706697274669
+    ],
+    [
+     -0.598060321604069,
+     0.01914750405274578
+    ]
+   ],
+   "travel": [
+    [
+     5.55966635541578,
+     0.9456716723357208,
+     -6.078118648093289
+    ],
+    [
+     6.203268798963081,
+     0.39219873394476634,
+     -5.645180778367206
+    ]
+   ],
+   "q_y": [
+    37.42218181281636,
+    63.44307279271363,
+    90.94857626807449
+   ]
+  },
+  {
+   "t": 1800,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3394,
+     2877.3997851054974,
+     1724.0984048057608
+    ]
+   ],
+   "peak": [
+    5.356532736926983,
+    3.3039746420016978
+   ],
+   "whole": [
+    [
+     -0.6064254782417932,
+     0.001888207514008198
+    ],
+    [
+     -0.5974145789502864,
+     0.02378814303473301
+    ]
+   ],
+   "blind": [
+    [
+     -0.6049563877020626,
+     0.008405498172780005
+    ],
+    [
+     -0.5962898952979103,
+     0.020059685994085894
+    ]
+   ],
+   "travel": [
+    [
+     5.624050713215664,
+     0.9301078767023799,
+     -6.148051895421107
+    ],
+    [
+     6.272538787791327,
+     0.3774284795586317,
+     -5.711712553782153
+    ]
+   ],
+   "q_y": [
+    37.40693314616651,
+    63.45051850458733,
+    90.99006979536273
+   ]
+  },
+  {
+   "t": 1820,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622459,
+     656.7057554821496,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3286,
+     2815.48717472355,
+     1687.0140208748749
+    ]
+   ],
+   "peak": [
+    5.620992437759914,
+    3.3654792539340646
+   ],
+   "whole": [
+    [
+     -0.6050959751574339,
+     0.002934443223543354
+    ],
+    [
+     -0.5957427549935135,
+     0.025040067621721014
+    ]
+   ],
+   "blind": [
+    [
+     -0.6036325277457317,
+     0.009384535072803036
+    ],
+    [
+     -0.5946139151093175,
+     0.02129404779513338
+    ]
+   ],
+   "travel": [
+    [
+     5.680231848100136,
+     0.8948217026125957,
+     -6.23178609330082
+    ],
+    [
+     6.333356826790314,
+     0.3425934278756011,
+     -5.79153500005542
+    ]
+   ],
+   "q_y": [
+    37.3962342295924,
+    63.35918633459561,
+    91.0346903110339
+   ]
+  },
+  {
+   "t": 1840,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068124
+    ],
+    [
+     736.3949417622459,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3009,
+     2670.76112873859,
+     1600.2456234234219
+    ]
+   ],
+   "peak": [
+    6.013277405344997,
+    3.6005142304625095
+   ],
+   "whole": [
+    [
+     -0.6038810392502144,
+     0.004168930573410021
+    ],
+    [
+     -0.5941196529370734,
+     0.025909313603946126
+    ]
+   ],
+   "blind": [
+    [
+     -0.6024219351870715,
+     0.010549368815062726
+    ],
+    [
+     -0.5929859968266753,
+     0.022149964881705855
+    ]
+   ],
+   "travel": [
+    [
+     5.737201699236179,
+     0.8549450420723707,
+     -6.3183523107469
+    ],
+    [
+     6.393793981570389,
+     0.30435100262580134,
+     -5.873925372264179
+    ]
+   ],
+   "q_y": [
+    37.388799678505684,
+    63.30714472342473,
+    91.08140656753817
+   ]
+  },
+  {
+   "t": 1860,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622459,
+     656.7057554821496,
+     902.5782691525717
+    ]
+   ],
+   "components": [
+    [
+     2895,
+     2601.002019762636,
+     1558.5477612829918
+    ]
+   ],
+   "peak": [
+    6.124760166808175,
+    3.572317571283918
+   ],
+   "whole": [
+    [
+     -0.6027294415932581,
+     0.004786171216208098
+    ],
+    [
+     -0.592173524395152,
+     0.026542397107492968
+    ]
+   ],
+   "blind": [
+    [
+     -0.6012749724108727,
+     0.011100487806401016
+    ],
+    [
+     -0.591039789829888,
+     0.02277713331835081
+    ]
+   ],
+   "travel": [
+    [
+     5.8006402044662595,
+     0.8338927371396808,
+     -6.392727679438088
+    ],
+    [
+     6.46016103186308,
+     0.28431844134755796,
+     -5.943066491759611
+    ]
+   ],
+   "q_y": [
+    37.379567722741676,
+    63.3145236547535,
+    91.12489435097775
+   ]
+  },
+  {
+   "t": 1880,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.394941762246,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     2972,
+     2641.026901368935,
+     1582.3285034355827
+    ]
+   ],
+   "peak": [
+    6.057249862007362,
+    3.6318080689393475
+   ],
+   "whole": [
+    [
+     -0.6015834415408025,
+     0.004645710448000096
+    ],
+    [
+     -0.5906643128451711,
+     0.02733935446889912
+    ]
+   ],
+   "blind": [
+    [
+     -0.6001344457959054,
+     0.010905665279912742
+    ],
+    [
+     -0.5895235928050836,
+     0.023566368196049348
+    ]
+   ],
+   "travel": [
+    [
+     5.872505973118326,
+     0.8357673725679322,
+     -6.444971658803036
+    ],
+    [
+     6.534445085714747,
+     0.285932421530419,
+     -5.989824328029448
+    ]
+   ],
+   "q_y": [
+    37.36496999456704,
+    63.26604689128465,
+    91.17553476645722
+   ]
+  },
+  {
+   "t": 1900,
+   "channel_mass": [
+    [
+     479.8293695947883,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821497,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3171,
+     2733.052342223488,
+     1637.8146914064532
+    ]
+   ],
+   "peak": [
+    5.671918712817185,
+    3.396504173663173
+   ],
+   "whole": [
+    [
+     -0.6008379119728624,
+     0.003364600182138928
+    ],
+    [
+     -0.5892703945140948,
+     0.02792496523429309
+    ]
+   ],
+   "blind": [
+    [
+     -0.5993964545905918,
+     0.009591611251533141
+    ],
+    [
+     -0.5881223830228175,
+     0.024140651913872033
+    ]
+   ],
+   "travel": [
+    [
+     5.950238675057708,
+     0.8711182844937692,
+     -6.459980440302878
+    ],
+    [
+     6.6136695940872405,
+     0.3202686890292089,
+     -6.000325189413336
+    ]
+   ],
+   "q_y": [
+    37.346201160013045,
+    63.28642630231593,
+    91.22146866588304
+   ]
+  },
+  {
+   "t": 1920,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622459,
+     656.7057554821495,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3160,
+     2733.760888505626,
+     1638.0577519115257
+    ]
+   ],
+   "peak": [
+    5.71691430547258,
+    3.431134343636651
+   ],
+   "whole": [
+    [
+     -0.6004949102703351,
+     0.0013811228262042596
+    ],
+    [
+     -0.5879673761761625,
+     0.027859504163917692
+    ]
+   ],
+   "blind": [
+    [
+     -0.5990585364631706,
+     0.0075752820747159895
+    ],
+    [
+     -0.586811845563149,
+     0.024072009003720286
+    ]
+   ],
+   "travel": [
+    [
+     6.042406367863452,
+     0.9270702432049239,
+     -6.461633774341676
+    ],
+    [
+     6.70598828496222,
+     0.3760474300601428,
+     -5.996899957096308
+    ]
+   ],
+   "q_y": [
+    37.32903679684229,
+    63.35845509205626,
+    91.26238046626138
+   ]
+  },
+  {
+   "t": 1940,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.356190063047,
+     608.2670846068125
+    ],
+    [
+     736.3949417622459,
+     656.7057554821495,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3556,
+     2901.8978845645515,
+     1739.158313940078
+    ]
+   ],
+   "peak": [
+    5.026644551347952,
+    3.0755123162262
+   ],
+   "whole": [
+    [
+     -0.5999774370851443,
+     -0.0005638640208395345
+    ],
+    [
+     -0.5865665449341584,
+     0.02817609433490562
+    ]
+   ],
+   "blind": [
+    [
+     -0.5985410811249608,
+     0.005577865300386255
+    ],
+    [
+     -0.585402922999785,
+     0.02437807759668713
+    ]
+   ],
+   "travel": [
+    [
+     6.142081209223132,
+     0.9801060793661026,
+     -6.468688953001794
+    ],
+    [
+     6.80789987587305,
+     0.42997842101082534,
+     -5.998892673297055
+    ]
+   ],
+   "q_y": [
+    37.32084918208398,
+    63.402846989321716,
+    91.30364058950347
+   ]
+  },
+  {
+   "t": 1960,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068127
+    ],
+    [
+     736.3949417622462,
+     656.7057554821497,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3523,
+     2885.4770664928146,
+     1729.1934192941017
+    ]
+   ],
+   "peak": [
+    5.148465933449385,
+    3.0863620835549206
+   ],
+   "whole": [
+    [
+     -0.5993150282405884,
+     -0.002990554741685582
+    ],
+    [
+     -0.5852905059826555,
+     0.0282646714872188
+    ]
+   ],
+   "blind": [
+    [
+     -0.5978859772263329,
+     0.0031096768314821137
+    ],
+    [
+     -0.5841258513288505,
+     0.024455803246414005
+    ]
+   ],
+   "travel": [
+    [
+     6.245921964660409,
+     1.050276811240089,
+     -6.460940883504926
+    ],
+    [
+     6.91414450186644,
+     0.49919714114583247,
+     -5.986132920774588
+    ]
+   ],
+   "q_y": [
+    37.31856057414497,
+    63.610322865569934,
+    91.34731135953334
+   ]
+  },
+  {
+   "t": 1980,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.394941762246,
+     656.7057554821496,
+     902.5782691525719
+    ]
+   ],
+   "components": [
+    [
+     3490,
+     2865.9946642582663,
+     1717.5751058321534
+    ]
+   ],
+   "peak": [
+    5.093246235211398,
+    3.112225671030107
+   ],
+   "whole": [
+    [
+     -0.5988984868913306,
+     -0.004306890328428457
+    ],
+    [
+     -0.5838171598866319,
+     0.028569777672300026
+    ]
+   ],
+   "blind": [
+    [
+     -0.5974783661097415,
+     0.0017518747350856781
+    ],
+    [
+     -0.582653211942183,
+     0.024750936337020617
+    ]
+   ],
+   "travel": [
+    [
+     6.336603567099514,
+     1.0859078066037837,
+     -6.4789890198828735
+    ],
+    [
+     7.006687667320713,
+     0.5357346984242538,
+     -6.001141633024134
+    ]
+   ],
+   "q_y": [
+    37.32516087105887,
+    63.72354347049782,
+    91.39377663264672
+   ]
+  },
+  {
+   "t": 2000,
+   "channel_mass": [
+    [
+     479.8293695947882,
+     442.35619006304705,
+     608.2670846068125
+    ],
+    [
+     736.3949417622462,
+     656.7057554821496,
+     902.5782691525718
+    ]
+   ],
+   "components": [
+    [
+     3424,
+     2829.743767287063,
+     1695.8883825854077
+    ]
+   ],
+   "peak": [
+    5.230101044566984,
+    3.110560381291996
+   ],
+   "whole": [
+    [
+     -0.5983996633024911,
+     -0.005751951249915321
+    ],
+    [
+     -0.582057888670048,
+     0.029267920288056158
+    ]
+   ],
+   "blind": [
+    [
+     -0.5969882867163558,
+     0.00026842409142315894
+    ],
+    [
+     -0.5809030418499813,
+     0.025432482537209977
+    ]
+   ],
+   "travel": [
+    [
+     6.421910180852813,
+     1.1235589771492818,
+     -6.49038854947206
+    ],
+    [
+     7.093212101984628,
+     0.5738999226146608,
+     -6.008966710057154
+    ]
+   ],
+   "q_y": [
+    37.33103231914428,
+    63.850497278991476,
+    91.44304886620033
+   ]
+  }
+ ]
+}
