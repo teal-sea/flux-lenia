@@ -34,6 +34,16 @@ The best intact whole-body approach closed **0.8914%** of the starting distance;
 
 [Full findings and all dark failures](results/intact/FINDINGS.md) · [Recorded observations](visuals/intact/hosts.gif) · [Offline replay](REPLAY_INTACT.md)
 
+## Mirrored lamps: release or switch
+
+The third study asked whether opposite lamps push a body **away**, and whether moving the lamp turns it around. It used 12 new starts and 108 paired paths. **None of the four claims was established**, with only 5 of 12 dark controls healthy. Six of 12 starts literally reversed their net travel for both lamp directions after a switch (two also did so on release), but 0 passed the coordinated countersteer rule. With only 40% of the mass sensing, the travel and position gaps between that material and the rest both beat a uniformly dimmed twin in the same 9 of 12 starts, and in 2 of the 3 matched healthy ones. That contrast is descriptive. The earlier forward-steering result is unchanged.
+
+<img src="results/retreat/full/figures/overview.png" width="760" alt="All 12 mirrored-lamp starts: decision counts, travel charts, final densities and a per-start table.">
+
+*All 12 starts, including those with failed body checks. The pictured densities and travel charts are only the seed 3103 starts, with all material sensing and the first lamp north.*
+
+[Findings](results/retreat/FINDINGS.md) · [Material check](results/retreat/MATERIAL.md) · [Animation](results/retreat/full/figures/switch.gif) · [Protocol](retreat/PROTOCOL.md) · [Offline replay](results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation)
+
 ## Methods and offline replay
 
 From the repository root, follow the prerequisites in [REPLAY.md](REPLAY.md):

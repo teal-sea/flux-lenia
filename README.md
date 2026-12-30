@@ -60,7 +60,7 @@ The final pattern hit measures how closely the arrangement of denser and thinner
 
 ## Does it matter which part senses light?
 
-Two separate light studies, apart from the 16-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
+Three light studies, separate from the 17-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
 
 Moving the same light sensitivity from the middle of a simulated pattern to its edge changed where the material ended up. In the [held-out light study](study/light/results/fable/FINDINGS.md), edge sensing beat core sensing on whole-pattern approach in **11 of 12 matched starts**, by a median **5.38 percentage points**. Scattered sensing passed the rule for moving initially blind material in **5 of 12 starts** (10 required). No intact swimmer was demonstrated: 11 starts were already unsuitable, and the remaining pattern split even in darkness.
 
@@ -79,6 +79,16 @@ Only **3 of 31** simulated species stayed intact on both dark starts. We gave 40
 *Compare each row across the two columns. Both show total density, not which material can see. These examples use the same start and scattered layout for each species. The 36 trials reuse six starts across two layouts and three lamp directions.*
 
 [Follow-up findings and controls](study/light/results/intact/FINDINGS.md) · [Results overview](study/light/visuals/intact/overview.png) · [Offline replay](study/light/REPLAY_INTACT.md)
+
+### Can a lamp push a body away?
+
+We lit matched copies of 12 starts from opposite sides, then switched the lamp off or moved it across, for 108 paired paths. **None of the four claims was established.** Only 5 of 12 unlit controls stayed healthy. When a fixed 40% of the mass could sense the lamp, that material's response still differed from the rest: at step 1,000, both its travel gap and its position gap beat a uniformly dimmed twin in the same 9 of 12 starts, but in only 2 of the 3 where every relevant path stayed healthy. This is a descriptive contrast, not steering. The earlier negative result for steering toward a lamp is unchanged.
+
+<img src="study/light/results/retreat/full/figures/switch.gif" width="760" alt="Saved frames and travel charts for seed 3103 of Tendril, Nodulus and Bifida. The north lamp is on for 1,000 steps, then goes off in one column and moves south in the other. All three examples failed a dark-control body check.">
+
+*A fixed illustration: seed 3103, first lamp north. All material senses the lamp here. All three examples failed a dark-control check, so this is not successful steering.*
+
+[Findings](study/light/results/retreat/FINDINGS.md) · [Material check](study/light/results/retreat/MATERIAL.md) · [Offline replay](study/light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation)
 
 ## What the experiments show
 
@@ -106,6 +116,7 @@ The sensor and steering studies fixed their decision rules before running their 
 | Ship of Theseus (80k steps) | Does one dyed patch beat all three comparisons by more than one percentage point in both directions? | 10 reused starts, each clockwise, counterclockwise and stationary | **No, as predicted.** `0/10` worlds cleared that bar. The main count ends at step 64,000, before the final hold. | [Guide](study/theseus/README.md), [report](study/theseus/REPORT.md), [counting proof](study/theseus/lean/README.md) |
 | Light-sensitivity placement | Does it matter where the same 40% of mass starts sensing light? | One-start discovery; 12 matched held-out starts | Edge beat core for the whole pattern: **`11/12`, median `+5.38 pp`**. Scattered sensing missed the initially blind-material rule: **`5/12`**, `10` required. No intact swimmer. | [Light study](study/light/README.md), [held-out report](study/light/results/fable/FINDINGS.md) |
 | Intact-host light follow-up | Can a permanently light-sensitive minority steer a blind majority? | 31 candidate types × 2 dark starts; 6 admitted starts reused across 2 layouts and 3 lamps | **`3/31`** passed both dark starts. **`30/36`** minority trials stayed intact; **`0/36`** met the steering rule. Full-body sensing also missed. | [Follow-up findings](study/light/results/intact/FINDINGS.md), [offline replay](study/light/REPLAY_INTACT.md) |
+| Mirrored lamps, release and switch | Can opposite lamps push an intact body away, and redirect it? | 12 starts × 9 paths = 108 | **None of 4 claims established** (`5/12` healthy dark controls; `10/12` needed). Minority-sensing class contrast is descriptive. | [Findings](study/light/results/retreat/FINDINGS.md), [material check](study/light/results/retreat/MATERIAL.md) |
 | Genome turnover at 300k steps | Does localized boundary mutation sustain genome-vector turnover on new worlds? | 96-run search + 5 unseen worlds | **passed (`5/5` worlds with local food, `4/5` map-wide)**; engineered mutation rule, control without chase also turned over in `5/5` | [`dragnet/REPLAY.md`](dragnet/REPLAY.md), [`OSCILLIS-CONFIRM`](docs/OSCILLIS-CONFIRM.md) |
 | Chase reversal | Does changing which side chases change who wins? | 80 OSCILLIS matchups x 3 chase settings x 2 positions, from 5 source histories | **supported**: reversing the rule changed the winner in `51/80`, `49` of them toward the side newly pushed away; its direction, not tracked movement, was tested | [`findings`](chase/results/boat-cpu-92001-92040/README.md), [`OSCILLIS-CHASE`](docs/OSCILLIS-CHASE.md), [`chase/replay.py`](chase/replay.py) |
 
@@ -128,7 +139,7 @@ python3 -B -m dragnet.replay        # rescore the 96-run search and 5-world conf
 python3 -B -m chase.replay          # rescore the chase reversal games (Python 3.13.5, NumPy 2.5.2)
 ```
 
-For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations.
+For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations. The mirrored-lamp study has its own [offline replay commands](study/light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation).
 
 The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. These checks do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
 
@@ -207,7 +218,7 @@ The November 2026 two-lineage selection series ([`docs/GPU-CAMPAIGN-2026-11-18.m
 | --- | --- |
 | `engine/` | `neural_field.py` (perception, FiLM MLP, flow, reintegration), `nutrient.py` (food, neutral tag, mutation), `novelty_oracle.py`, `render.py` |
 | `study/` | 17 mechanistic studies on spatial response, flow forecasts, sensor cues, body-map steering and material tracing ([`study/README.md`](study/README.md)) |
-| `study/light/` | Separate light-sensitivity studies (placement and intact hosts), recordings and offline rescoring ([`study/light/README.md`](study/light/README.md)) |
+| `study/light/` | Separate light-sensitivity studies (placement, intact hosts and mirrored lamps), recordings and offline rescoring ([`study/light/README.md`](study/light/README.md)) |
 | `dragnet/`, `climate/` | 300,000-step genome-turnover search, 5-world confirmation and offline rescoring ([`dragnet/REPLAY.md`](dragnet/REPLAY.md)) |
 | `chase/`, `timeleague/`, `tournament/` | Matched contests, their starting conditions and the [chase reversal study](docs/OSCILLIS-CHASE.md) |
 | `density/`, `locality/`, `fixed/`, `late/`, `reversal/` | 300,000-step OSCILLIS feeding-threshold and sensory-signal follow-ups (saved checkpoints `51` to `65` are reused in `study/`) |

@@ -1,0 +1,109 @@
+{
+  "inputs": {
+    "manifest_sha256": "fc27010242200c09ca81d5a4fc02e6ee9809cf68a605c7e7d888f40d62af3b77",
+    "members_sha256": {
+      "frames/SPECIES_008_TENDRIL__3103__full__pN.npz": "a5528fca03de92c4d2828f0a0b8cfc7468189d69302a72f68ea8332983262cba",
+      "frames/SPECIES_008_TENDRIL__3103__reverse__pN.npz": "d031ec5880fa3c2286b181bde335aeaa16ae9467edfbbcefe35dacef2d7f23e7",
+      "frames/SPECIES_016_NODULUS__3103__full__pN.npz": "9bac91959208985347787a1dca6f35324b6da9c05f5dca468864cebb35c93415",
+      "frames/SPECIES_016_NODULUS__3103__reverse__pN.npz": "1470d763cf5bcc51f251d0bed75cc1ee88654bbb61b707c7d64730cf98381247",
+      "frames/SPECIES_029_BIFIDA__3103__full__pN.npz": "9119020244f2d2aea1d032539481773416577a3f32d9d388d82e727f98843c85",
+      "frames/SPECIES_029_BIFIDA__3103__reverse__pN.npz": "4000173e0f4228424fd556bcf11ca59d06c9c0fb2a141916848e1117c011ca05",
+      "records/SPECIES_008_TENDRIL__3103__dark__off.json": "f52e43dda48e847276c7077b06ba1256ec246ea1520d631fb57466ca2c0eaf79",
+      "records/SPECIES_008_TENDRIL__3103__full__pN.json": "cf66d1f8935a5a664d77048634b4386ba806a1d5d242396b46420402c2fdb3ad",
+      "records/SPECIES_008_TENDRIL__3103__reverse__pN.json": "fa1248afce26d0a338133adc21a2e0221153f43878073c3537535b5206e7ce0c",
+      "records/SPECIES_016_NODULUS__3103__dark__off.json": "f83a966c39cb2eb7d8982b35334081e72d6694bdc649d39c15f1b3670f4c9401",
+      "records/SPECIES_016_NODULUS__3103__full__pN.json": "48ddd1784090cd2ef21de595cea4faa196454c40a8891a944153a32dc871137f",
+      "records/SPECIES_016_NODULUS__3103__reverse__pN.json": "3aab608ac20ee40c4993ddec24496e8085ca7bbe164a1bfef1786ce64fe754f7",
+      "records/SPECIES_029_BIFIDA__3103__dark__off.json": "cb19ad120f5bfd3d621da8b18872b3a03bcfab4c5986d553521ac402d71b18ef",
+      "records/SPECIES_029_BIFIDA__3103__full__pN.json": "6359f93a7068d172667e2e42a3f58b61f8bcbc3df0183bcf0efcf3bef851ba56",
+      "records/SPECIES_029_BIFIDA__3103__reverse__pN.json": "03e0847e05c214e2c20796dc52cacb04920bbda610a3bb4e042bb5d3abd5055b"
+    },
+    "payload_sha256": "2279f24a9a2046caae9f2638c8ed893b4f81ab7e651319b979c8dd46daa4525d",
+    "score_sha256": "9f316c9050e8b2a366ffe91b4aff68444d544a06adccdc9e24623ed04a18de6b"
+  },
+  "outputs_sha256": {
+    "overview.png": "7db2d40fbd68689cff6247be67476843f430717d1d8ff93c899eb7c94fdef304",
+    "switch.gif": "2d23d12c422de8e0100d652b68f4b7836d09c100a028cacd66c605c0796f8a06"
+  },
+  "renderer_sha256": "424bea8b044b06595bb8db7ca214700dd31b49e85db6e1b39ce5cbd416289d0f",
+  "rendering": {
+    "density_scale_max_by_species": {
+      "SPECIES_008_TENDRIL": 5.095905063587711,
+      "SPECIES_016_NODULUS": 1.9674120955327212,
+      "SPECIES_029_BIFIDA": 1.793816398053606
+    },
+    "duration_ms": [
+      1200,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      1600,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      450,
+      2800
+    ],
+    "field": "whole density",
+    "frame_steps": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200,
+      1300,
+      1400,
+      1500,
+      1600,
+      1700,
+      1800,
+      1900,
+      2000
+    ],
+    "restoration": "grids[:, 0] * timeseries peak[0] / 255",
+    "spatial": "full 128x128 grid, nearest neighbor, fixed coordinates, no interpolation in time",
+    "travel": "tag-mass weighted whole travel, positive south",
+    "travel_axis_cells": [
+      -2,
+      2
+    ]
+  },
+  "schema": "retreat-visuals-v1",
+  "selection": {
+    "arms": [
+      "full",
+      "reverse"
+    ],
+    "first_lamp": "pN",
+    "rule": "fixed in renderer code, independent of outcome",
+    "seed": 3103,
+    "species": [
+      "SPECIES_008_TENDRIL",
+      "SPECIES_016_NODULUS",
+      "SPECIES_029_BIFIDA"
+    ]
+  },
+  "software": {
+    "numpy": "2.5.2",
+    "pillow": "13.0.0"
+  }
+}
