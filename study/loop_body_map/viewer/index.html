@@ -329,7 +329,7 @@ function reading(w){
   if(j<0){
     if(at===0)return "Before the move. All three copies start from the same body, with the map exactly on top of it.";
     if(at>16)return `Step <span class="n">${num(s)}</span>. The map is back where it began and held still. The next and last decision is at step <span class="n">80,000</span>.`;
-    if(at===16)return `Step <span class="n">64,000</span>. The map has just arrived home. The return is scored after it has been held for another 16,000 steps.`;
+    if(at===16)return `Step <span class="n">64,000</span>. The fourth leg is over. The map has been home since step 63,501. We score the return after another 16,000 steps.`;
     return `The map is on its way to the ${["first corner","far corner","third corner","start"][Math.floor(at/4)]}. No decision is made here.`;
   }
   const P={cw:w.runs.cw.points[j],ccw:w.runs.ccw.points[j]}, bad=["cw","ccw"].filter(c=>!P[c].hit);

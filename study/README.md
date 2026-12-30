@@ -7,7 +7,7 @@ This directory holds a **16-study OSCILLIS series** (`SPECIES_001_OSCILLIS`, dis
 
 **Start with the square tour.** The picture given to the food sensor slides round a square while real food is left to diffuse and be eaten. After the final hold, all 20 tours met the final pattern criterion, but the study missed its bar: both directions were completed in 7 of 10 worlds, where 8 were needed. [Watch a recorded example](loop_body_map/visuals/tour.gif), see the [checkpoints](loop_body_map/visuals/waypoints.png) and [how they were drawn](loop_body_map/visuals/README.md), or read the [study guide](loop_body_map/README.md).
 
-Offline verification for the OSCILLIS arc, from the repository root (needs only Python 3 and NumPy; runs no simulation):
+Offline verification from the repository root, without a new simulation. For byte-identical steering scores use Python 3.14.10 and NumPy 2.5.5. See the [one-command setup](../README.md#reproduce).
 
 ```sh
 python3 -B study/verify_arc.py     # checksums, rescoring and index numbers for the 9 cue/steering studies

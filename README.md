@@ -18,7 +18,7 @@ We gave OSCILLIS a false food signal: an inverted picture of its own starting sh
 
 ## Round the square
 
-At each corner we asked: does the arrangement of dense and sparse regions look more like the starting pattern placed here than at the other corners? We scored three turns at steps 16,000, 32,000 and 48,000. The map reached home at step 63,501. The fourth leg ended at 64,000, followed by a 16,000-step hold before we scored the return. The [exact thresholds](study/loop_body_map/PROTOCOL.md#quantities) apply at those four moments, not between them.
+At each checkpoint we asked: does the arrangement of dense and sparse regions look more like the starting pattern placed here than at the other corners? It also had to win by a set margin and match at least half as well as the unmoved copy matched its start. We scored three turns at steps 16,000, 32,000 and 48,000. The map reached home at step 63,501. The fourth leg ended at 64,000, followed by a 16,000-step hold before we scored the return. The [exact thresholds](study/loop_body_map/PROTOCOL.md#quantities) apply at those four moments, not between them.
 
 <img src="study/loop_body_map/visuals/waypoints.png" width="760" alt="Static view of the square-loop checkpoints across the ten worlds in both directions, including missed checkpoints.">
 
@@ -100,7 +100,15 @@ The sensor and steering studies fixed their decision rules before running their 
 
 ## Reproduce
 
-Rescore the committed records offline (Python 3 and NumPy; runs no simulation). Agreement means the numbers follow from the saved files, not that a fresh simulation would repeat them.
+Rescoring uses saved records, not a new simulation. For the nine steering studies, use **Python 3.14.10 and NumPy 2.5.5**. The scorer compares files byte for byte. With Python 3.13.5 and NumPy 2.2.4 we saw tiny differences in the last digits of center-of-mass distances. No checkpoint decision changed, but the file check correctly failed.
+
+From the repository root, [uv](https://docs.astral.sh/uv/) can set up the exact versions and run the check in one command:
+
+```bash
+uv run --no-project --python 3.14.10 --with numpy==2.5.5 python -B study/verify_arc.py
+```
+
+Once the dependencies are installed you can run these checks offline:
 
 ```bash
 python3 -B study/verify_arc.py      # checksums, rescoring and index numbers for the 9 cue/steering studies
@@ -111,7 +119,7 @@ python3 -B -m chase.replay          # rescore the chase reversal games (Python 3
 
 For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations.
 
-For the nine steering checks, the reference environment is Python 3.14.10 and NumPy 2.5.5. The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. These checks do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
+The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. These checks do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
 
 Run the JAX engine, full one-step simulator replays, discovery loop and interactive viewport:
 

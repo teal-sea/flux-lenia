@@ -29,7 +29,7 @@ The frozen rule compares rank correlations at steps 16,000, 32,000, 48,000 and 8
 - [figures/](figures/), [figures.py](figures.py): the post-scoring figure (regenerating it needs matplotlib).
 - [verification/README.md](verification/README.md): independent replay and verification; [verification/check_report.py](verification/check_report.py) checks the stated numbers.
 
-From the repository root:
+From the repository root, use Python 3.14.10 and NumPy 2.5.5 for the [byte-for-byte score check](../../README.md#reproduce). Other versions can round the center-of-mass distances differently.
 
     python -B study/loop_body_map/score.py --runs study/loop_body_map/results/runs --out study/loop_body_map/results/score.json --check
     python -B study/loop_body_map/explore.py --runs study/loop_body_map/results/runs
