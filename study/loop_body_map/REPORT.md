@@ -70,7 +70,7 @@ The `twin` stayed within 0.5% of `home` on food in 8 of 10 worlds. **World 108 i
 - **Mass moving within pieces is often the larger part.** Each starting body has several separate pieces. Changing only how much mass each piece's region holds moves the loop copies' COM a median of 3.8 cells. Keeping those shares fixed and changing only the arrangement inside the regions moves it 16.4. This varies by world (the share change is larger in 5 of 20 runs), and the two parts do not add up. These rescalings describe the bodies; they do not show what caused the movement.
 - **A torus COM can be weakly pinned.** It is read from the direction of a circular average, whose length is near 0 when mass is spread round the dish. In world 102 that length is about 0.05 and 0.02, and `home` moves 17.8 cells while its pattern stays put. This is not the whole explanation: 11 of the 18 loop runs that moved more than 10 cells have lengths of at least 0.2 on both axes.
 
-A matching pattern does not mean each part of the body is exactly where it was, or that it is made of the same matter.
+A matching pattern does not mean each part of the body is exactly where it was, or that it is made of the same matter. See [What came back?](WHAT_RETURNED.md) for a thought experiment, or [inspect the saved frames](viewer/README.md) beside the unmoved control.
 
 ## Had it settled?
 
@@ -86,6 +86,10 @@ Not fully.
 - Seeds 101 to 110 had no outcomes before this test. Contrary to the protocol's opening words about a creature never used before, seed 101's initialization alone (no evolution) was inspected before the freeze and again before the long runs. The shortened practice run used seed 99.
 - The path is imposed by sliding the map. Following it does not show that the creature represents its body, navigates or chooses.
 - Nothing here establishes why the shape changed.
+
+## Related work
+
+A moving cue has guided Lenia before. [Hamon et al. (movie S17)](https://arxiv.org/html/2402.10236v1) moved an attractive disk in a separate channel. [Plantec et al. (Chemotaxis)](https://arxiv.org/html/2506.08569v1) optimized Flow-Lenia rules to follow a concentration gradient. Here the controller stays fixed. Its food sensor receives a moving negative of the body's own starting pattern while the real food continues to diffuse and be eaten. We score the route separately from the return.
 
 ## A next test, not run
 

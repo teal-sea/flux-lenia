@@ -16,7 +16,7 @@
 
 **The dish wraps.** Matter or outline leaving one edge returns at the opposite edge.
 
-**The animation** uses all 21 saved frames of each copy, 4,000 steps apart, with nothing drawn in between. Between frames the input moves 8 cells, so the outline jumps. It pauses longer at scored steps and at the end; the step counter is the true clock. A blank frame marks the reset to step 0.
+**The animation** uses all 21 saved frames of each copy, 4,000 steps apart, with nothing drawn in between. During the four legs the input moves 8 cells per frame, so the outline jumps. During the final hold it stays put. The [interactive viewer](../viewer/README.md) draws its outline at density 0.2 instead of 0.1 for legibility. Neither line enters the score. It pauses longer at scored steps and at the end; the step counter is the true clock. A blank frame marks the reset to step 0.
 
 **The scores** come from [score.json](../results/score.json). Corners are scored at steps 16,000, 32,000 and 48,000. The return is scored at step 80,000, after a 16,000-step hold, not when the input gets home. In the grid, the number beside a cross is how far the tour fell short on its worst condition, in units of rank correlation. Groups A and B are `batch_a` and `batch_b`.
 

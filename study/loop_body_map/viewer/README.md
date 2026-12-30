@@ -1,6 +1,6 @@
 # Evidence viewer for the square loop study
 
-Open [index.html](index.html) in a browser. It is one file, works offline and requests nothing.
+On GitHub, open [index.html](index.html), click **Download raw file**, then open the saved file in your browser. The replay works offline. You only need that one file.
 
 It opens on world 103 at step 32,000, where the counterclockwise body misses the far corner by 0.0017. Choose any of the ten worlds, play or scrub the 21 saved pictures, or select any of the 80 checkpoint decisions.
 

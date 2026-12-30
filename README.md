@@ -10,9 +10,9 @@ We gave OSCILLIS a false food signal: an inverted picture of its own starting sh
 
 <img src="study/loop_body_map/visuals/tour.gif" width="760" alt="Recorded clockwise and counterclockwise tours of an OSCILLIS body while the picture given to its food sensor slides round a square.">
 
-*World 103, chosen after scoring. Cyan outlines the moving input. Amber shows the simulated body. Watch the far corner at step 32,000: the counterclockwise copy on the right misses by [0.0017](study/loop_body_map/verification/MARGINS.md). Both copies pass the return check, even though the lower-right ring on the right is almost empty.*
+*World 103, chosen after scoring. Cyan outlines the moving input. Amber shows the simulated body. At the far corner, step 32,000, the counterclockwise copy misses by [0.0017](study/loop_body_map/verification/MARGINS.md). Watch the ring in the lower right of that dish at the end. It is almost empty, yet both copies pass the return check.*
 
-[Report](study/loop_body_map/REPORT.md) · [Protocol](study/loop_body_map/PROTOCOL.md) · [About the visuals](study/loop_body_map/visuals/README.md)
+**[Explore all ten worlds offline](study/loop_body_map/viewer/README.md)** · [Report](study/loop_body_map/REPORT.md) · [Protocol](study/loop_body_map/PROTOCOL.md) · [About the visuals](study/loop_body_map/visuals/README.md)
 
 [16 OSCILLIS studies](study/README.md) · [Light studies](#does-it-matter-which-part-senses-light) · [Reproduce](#reproduce) · [How the simulator works](#how-the-dynamics-work)
 
@@ -33,6 +33,8 @@ At each corner we asked: does the arrangement of dense and sparse regions look m
 | Unmoved map held the body / stood in for real sensing | `10/10` / `7/10` worlds |
 
 The final pattern hit measures how closely the arrangement of denser and thinner regions resembles the starting pattern. It does not mean all the mass returned to its original position. The median circular center-of-mass offset was `17.15` cells, compared with `10.6` even when the map stayed still. [See the pattern and the mass side by side](study/loop_body_map/figures/return_vs_com.png). The two directions share one starting world, so they are not independent trials.
+
+[What came back?](study/loop_body_map/WHAT_RETURNED.md) A thought experiment shows why a shape can persist even as its material changes.
 
 ## Before the square: a straight slide
 

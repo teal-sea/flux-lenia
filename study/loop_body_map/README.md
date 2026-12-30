@@ -18,6 +18,8 @@ The frozen rule compares rank correlations at steps 16,000, 32,000, 48,000 and 8
 
 ## Read and check
 
+- [Explore all ten worlds offline](viewer/README.md): play both directions beside the control and inspect any of the 80 decisions.
+- [What came back?](WHAT_RETURNED.md) A thought experiment about shape, conservation and the history of the matter.
 - [How the figures were drawn](visuals/README.md): recorded frames, scale and build commands.
 - [Was the closest miss a rounding error?](verification/MARGINS.md) Recount the checkpoints with integer ranks and rational bounds.
 - [PROTOCOL.md](PROTOCOL.md): rules fixed before the test.

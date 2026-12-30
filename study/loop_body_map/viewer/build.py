@@ -346,7 +346,7 @@ kbd{font:12.5px var(--mono);color:var(--ink)}
     <div class="scale"><span class="n">0</span><i id="ramp"></i><span class="n">1.2 or more</span></div>
     <p>One density scale for every picture. The outline is the starting body at density 0.2, moved with the map.</p></div>
   <div><h2>What a match means</h2>
-    <p>Rank correlation between the body now and the starting body moved to a given spot. 1 means every cell keeps its place in the order from empty to dense, and 0 means no relation. The same number is taken at all four corners.</p>
+    <p>Rank correlation between the body now and the starting body moved to a given spot. A score of 1 means the cells have the same ordering from empty to dense. A score of 0 means the ranks are uncorrelated. We compare all four corners.</p>
     <p>A match at the return is about the pattern. It does not mean every part, or the center of mass, is back where it began.</p></div>
   <div><h2>What this cannot show</h2>
     <p>Ten worlds of one species, one square and one speed. The path was imposed. A body that goes along does not show that the creature navigates, chooses or represents itself.</p>

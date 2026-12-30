@@ -10,7 +10,7 @@ In exact arithmetic, [transport](../../engine/neural_field.py) shares out each s
 
     coloured(n) = (1-d)^n * body(0)
 
-With nominal [`d = 0.0005`](../../scripts/food_selection.py), after all 80,000 steps, hold included:
+With the [default decay rate `d = 0.0005`](../../engine/nutrient.py#L58) used by [this experiment](../../scripts/food_selection.py#L56), after all 80,000 steps, hold included:
 
     coloured / original body mass = (1999/2000)^80000 ≈ 4.206e-18
 
@@ -30,7 +30,7 @@ No formal proof has been written here. A Lean model over exact numbers could sho
 
 The hypotheses: movement, uptake and genome updates never see colour; transport weights are nonnegative and sum to one; uptake removes from food what it adds to body; diffusion preserves total food; and `0 ≤ d ≤ 1`.
 
-Charon and Aeneas could link a small safe-Rust ledger checker to Lean semantics. That would cover the checker, not Python or JAX, floating-point rounding, these trajectories or other creatures.
+[Charon](https://github.com/AeneasVerif/charon) and [Aeneas](https://github.com/AeneasVerif/aeneas) could translate a small checker written in a supported subset of safe Rust into Lean definitions. Proving those definitions implement the bookkeeping would still be a separate step. That would cover the checker, not Python or JAX, floating-point rounding, these trajectories or other creatures.
 
 ## Check the number
 
