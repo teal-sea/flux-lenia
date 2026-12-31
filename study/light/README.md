@@ -44,6 +44,16 @@ The third study asked whether opposite lamps push a body **away**, and whether m
 
 [Findings](results/retreat/FINDINGS.md) · [Material check](results/retreat/MATERIAL.md) · [Animation](results/retreat/full/figures/switch.gif) · [Protocol](retreat/PROTOCOL.md) · [Offline replay](results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation)
 
+## Vanished-lamp memory (`memory-v1`)
+
+The fourth study wrote with a north or south lamp for 400 updates, waited 100 updates in darkness, then forked into an unchanged copy and a within-channel remixed copy (matching visible total density per cell within `3.3 × 10⁻¹⁶`) under the same uniform flash or darkness. **None of the four prospective screens passed:** `0/8` memory (`4/8` complete, all Bifida), `0/8` recoil (`1/8` healthy), `0/12` sorting (`6/12` eligible dark vs `8` needed), `0/4` delay N (inconclusive), and `1/4` delay B (all healthy, genuine miss). In the four complete Bifida starts, the placement gap persisted and grew in darkness (`+0.8%` to `+62.4%`) with a `2:2` sign split, while the protocol-reported average `H = (J_N - J_S)/2` was positive in `4/4` minority starts and negative in `4/4` dim controls (small, exploratory).
+
+<img src="results/memory/full/figures/outcome.png" width="760" alt="All 8 core starts of the vanished-lamp memory screen, showing signed keep-minus-remix flash contrasts, dim-write bars, center signs, erasure status, secondary screen counts, and exclusion flags.">
+
+*All eight core starts, including excluded Nodulus runs and the missed Bifida runs.*
+
+[Findings](results/memory/FINDINGS.md) · [Independent second opinion](results/memory/SECOND-OPINION.md) · [Recount](results/memory/RECOUNT.txt) · [Protocol](memory/PROTOCOL.md) · [Bifida 3107 example](results/memory/full/figures/example_bifida_3107.png) · [Offline replay](results/memory/FINDINGS.md#reproduce-the-results-offline)
+
 ## Methods and offline replay
 
 From the repository root, follow the prerequisites in [REPLAY.md](REPLAY.md):
@@ -57,5 +67,7 @@ This verifies four canonical raw archives and reproduces all 372 held-out scores
 For the [intact-host follow-up](REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore the 62 dark-screen and 156 assay records offline. The [pre-run protocol](intact/PROTOCOL.md) gives the qualification and steering rules.
 
 For the mirrored-lamp study, follow its [offline replay commands](results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation) to rescore the saved observations and rebuild its figures.
+
+For the vanished-lamp memory study, follow its [offline replay commands](results/memory/FINDINGS.md#reproduce-the-results-offline) to rescore the 328 saved records, reproduce the post-hoc recount, and rebuild its figures.
 
 [Back to the study index](../README.md)
