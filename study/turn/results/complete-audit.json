@@ -1,0 +1,75 @@
+{
+ "raw_commit": "5c665e50b19a58777345c40001c1f7a5466c5000",
+ "unscored": true,
+ "arms_checked": 320,
+ "worlds": {
+  "101": {
+   "count": 32,
+   "max_first_update": 3.4416913763379853e-15,
+   "max_drift": 1.1949698758348375e-15,
+   "min_wrong_map_separation": 0.019820983988813545
+  },
+  "102": {
+   "count": 32,
+   "max_first_update": 5.773159728050814e-15,
+   "max_drift": 1.1709203207728563e-15,
+   "min_wrong_map_separation": 0.06125408481813488
+  },
+  "103": {
+   "count": 32,
+   "max_first_update": 2.220446049250313e-15,
+   "max_drift": 1.681501545226787e-15,
+   "min_wrong_map_separation": 0.012617730811168293
+  },
+  "104": {
+   "count": 32,
+   "max_first_update": 2.220446049250313e-15,
+   "max_drift": 1.1050816855101217e-15,
+   "min_wrong_map_separation": 0.017236721604700134
+  },
+  "105": {
+   "count": 32,
+   "max_first_update": 2.220446049250313e-15,
+   "max_drift": 1.788782489565832e-15,
+   "min_wrong_map_separation": 0.01774802612406648
+  },
+  "106": {
+   "count": 32,
+   "max_first_update": 4.551914400963142e-15,
+   "max_drift": 1.070703800103205e-15,
+   "min_wrong_map_separation": 0.04997180432522297
+  },
+  "107": {
+   "count": 32,
+   "max_first_update": 2.6645352591003757e-15,
+   "max_drift": 1.7269593290018506e-15,
+   "min_wrong_map_separation": 0.012059174623059832
+  },
+  "108": {
+   "count": 32,
+   "max_first_update": 2.9976021664879227e-15,
+   "max_drift": 1.8755268706415266e-15,
+   "min_wrong_map_separation": 0.04718988315823647
+  },
+  "109": {
+   "count": 32,
+   "max_first_update": 4.440892098500626e-15,
+   "max_drift": 1.2492852286231225e-15,
+   "min_wrong_map_separation": 0.024453549319365164
+  },
+  "110": {
+   "count": 32,
+   "max_first_update": 3.6637359812630166e-15,
+   "max_drift": 1.4171520628580555e-15,
+   "min_wrong_map_separation": 0.03195221310831342
+  }
+ },
+ "maxima": {
+  "A0_max_error": 4.440892098500626e-16,
+  "A1_max_error": 5.773159728050814e-15,
+  "drift": 1.8755268706415266e-15
+ },
+ "max_scaled_pair_residual": 2.220446049250313e-16,
+ "min_separation_of_wrong_map": 0.012059174623059832,
+ "scope": "Checked archives, reconstructed initial states, replayed update 1, checked sampled conservation. Not a rerun of 12,000 updates."
+}
