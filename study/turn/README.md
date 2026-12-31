@@ -1,6 +1,8 @@
 # Can the turn change while the picture stays the same?
 
-**What we know so far:** a pair of simulated bodies can exchange some of their internal composition without changing a pixel of either density image at display precision. **What we have not measured:** whether this changes where either body goes. This is the setup for a discovery screen on ten previously studied worlds, not a result about memory.
+**The exchange changed the future pictures. We found no turn to transfer.** In worlds 102 and 110 both bodies followed each target on its own. With both targets together, neither body took a sustained exit, even before the exchange. In the other eight worlds at least one single-target test failed. Those eight are inconclusive, not eight more misses.
+
+[Open the replay](replay/index.html) in a browser. In world 106, compare the bottom row at updates 0 and 6,000. The two versions start with the same visible density. At 6,000, 37.7% of the normalized density no longer overlaps between them. The gap measures how different the pictures became, not a direction. The [results](RESULTS.md) separate the fixed test from this later comparison and give the [500 measurements](results/exploratory/comparisons.csv).
 
 [Open the time-zero comparison](viewer/inside.html) in a browser. Choose **Look inside** in world 106. The two large pictures are the same recipient before and after the edit, not the two different travelers. Brightness represents total density. Color shows the mix of three channels that the movement rule uses. Food and local traits stay with the recipient. Choose the opposite trip to see the other half of the exchange.
 
@@ -10,7 +12,7 @@ In world 108, choose **Copy proportions** and look at the circled site. The dono
 
 Switch back to **Exchange shared mass**. Each site trades only the smaller of the two amounts, with the excess left alone. Neither partner can give more than it has. The reassigned fraction in that same body is 1.36%. In world 106 it remains 12.84% clockwise and 12.79% counterclockwise. These are changes of channel, not distances traveled. The fraction is half the sum of absolute changes in all channel amounts, divided by the original recipient mass.
 
-The [archived returns](../theseus/README.md) are the two directions of the same original start after 80,000 updates. The proposed screen freezes the comparison **before** advancing them. It is not a new held-out sample or a public preregistration.
+The [archived returns](../theseus/README.md) are the two directions of the same original start after 80,000 updates. We fixed the exchange and the exit test **before** advancing them another 12,000 updates. These ten worlds had been studied before. This was a discovery screen, not a held-out test or a public preregistration.
 
 ## What counts as a turn?
 
