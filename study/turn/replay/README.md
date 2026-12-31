@@ -2,6 +2,12 @@
 
 One offline HTML file: for each world, four saved density movies in step (rows: the clockwise and counterclockwise returns; columns: before and after the exchange, fork map), the calls and reasons for all 32 arms, and the world's status. Calls and counts come from the checked score. Nothing is interpolated.
 
+## Picture gap
+
+Above each row the page prints `0.5 * sum(|p - q|)` as a percentage, where `p` and `q` are that body's unchanged and exchanged fork densities at the saved time, each divided by its own total. 0% means identical normalized pictures, 100% no overlap at the same sites. It is computed in `build.py` from the saved float64 bodies, before any float32 or gray conversion, and stored in the page data as `DATA.worlds[].gap.cw` and `.gap.ccw`, 25 fractions each (500 in a study build). It was added after scoring: it is not a turn score or a count of particles that moved.
+
+`verify.py` recomputes every gap from the raw returns (tolerance 1e-12) and writes the printed strings to the expected file; the browser test compares all of them on screen.
+
 ## Build
 
 Run `score.py --check` on the score first. The builder does not score anything again.

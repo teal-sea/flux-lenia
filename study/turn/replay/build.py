@@ -119,17 +119,31 @@ def read_arm(runs, listed, seed, host, mix, probe, practice):
     return body
 
 
+def picture_gap(x, y):
+    """Half the L1 distance between two densities, each scaled to total 1, per saved frame. 0 to 1."""
+    out = []
+    for p, q in zip(x, y):
+        require(float(p.sum()) > 0 and float(q.sum()) > 0, "an empty picture has no gap")
+        out.append(float(0.5 * np.abs(p / p.sum() - q / q.sum()).sum()))
+    return out
+
+
 def build(a):
     seeds = (99,) if a.practice else tuple(range(101, 111))
     score = load_score(a.score, a.score_sha, a.practice, seeds)
     listed, manifest_sha = load_manifest(a.manifest, a.manifest_sha, a.runs, seeds)
-    movies = {}
+    movies, gaps = {}, {}
     for seed in seeds:                       # one pair in memory at a time
         for h in HOSTS:
+            own = None                       # this body's unchanged fork movie, still float64
             for m, p in ARMS:
                 body = read_arm(a.runs, listed, seed, h, m, p, a.practice)
                 if p == "fork" and (h, m) in MOVIES:
                     movies[seed, h, m] = body.astype("<f4")
+                    if m == "self":
+                        own = body
+                    else:
+                        gaps[seed, h] = picture_gap(own, body)
     top = float(max(v.max() for v in movies.values()))
     require(top > 0, "every picture is empty")
 
@@ -142,6 +156,7 @@ def build(a):
         part = w["checks"]["pair"]["reassigned_fraction"]["swap"]
         worlds.append({"seed": seed, "status": w["status"], "primary": w["primary"], "moved": part,
                        "native": w["fork"]["native_difference"],
+                       "gap": {h: gaps[seed, h] for h in HOSTS},
                        "arms": {h: {n: {k: x[k] for k in ("call", "leans", "failed", "late", "beyond_hold",
                                                            "sustained_from_sample")}
                                     for n, x in w["arms"][h].items()} for h in HOSTS},

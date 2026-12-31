@@ -25,7 +25,9 @@ select{background:var(--bg);padding:0 8px}button:hover{background:#1d1a16}button
 .worlds button[aria-pressed=true]{background:var(--ink);color:#15130f}.worlds button[aria-pressed=true] small{color:#3a352c}
 .stage{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"movies head" "movies side";grid-template-rows:auto 1fr;gap:22px 32px;align-items:start}
 .head{grid-area:head;min-width:0}.movies{grid-area:movies}.side{grid-area:side}
-.grid{display:grid;grid-template-columns:var(--px) var(--px);gap:12px 14px}
+.grid{display:grid;grid-template-columns:var(--px) var(--px);gap:6px 14px}
+.gap{grid-column:1/-1;border-top:1px solid var(--line2);padding-top:2px;margin-bottom:-4px;font-size:13px;line-height:1.35;color:var(--soft)}.gap b{color:var(--hot);font-size:15px}
+#result{margin-top:4px;max-width:92ch}#result:empty{display:none}#jump{padding:0 12px;margin:8px 0}
 .movie h3{margin-bottom:2px;font-size:13.5px}.movie canvas{display:block;width:var(--px);height:var(--px);image-rendering:pixelated;background:#000}
 .movie .call{font-size:12.5px;line-height:1.35;margin-top:3px;min-height:2.7em;width:var(--px)}.movie .call b{display:block}
 .movie svg{display:block;width:100%;height:24px}.movie .lean{color:var(--quiet);font-size:12px;line-height:1.3}
@@ -58,11 +60,14 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;t
 <h1>Does the turn follow the channel mix?</h1>
 <p class="lead">Two copies of one simulated creature came home from opposite trips, one clockwise and one counterclockwise. Each now faces the same still sensor map with two exits. Then the two trade some of their internal channel mixture and face it again. If the untouched bodies leave by opposite exits, do the traded bodies leave by each other's exit?</p>
 <p id="panel"></p>
+<p id="result"></p>
 <div class="worlds" id="worlds" role="group" aria-label="Choose a world, in numerical order"></div>
 <p class="quiet" id="named"></p>
 </header>
 <div class="movies">
  <div class="grid" id="grid">
+  <p class="gap num" data-h="cw"></p>
+  <p class="gap num" data-h="ccw"></p>
  </div>
  <div class="transport">
   <p id="clock" class="num" aria-live="off">Loading pictures</p>
@@ -81,8 +86,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;t
 <div class="side">
  <div><h2 id="verdict"></h2><div id="why"></div></div>
  <div><h2>Reading the comparison</h2>
-  <p><b>Rows</b> are the two original returns. <b>Across a row</b> the recipient is the same: only its channel mixture was edited. Comparing the two rows compares the two journeys. Comparing the two columns compares the two edits.</p>
-  <p>In each cell the two bodies trade mixture on the mass they share. At update 0 the total density is the same left and right, so each pair of pictures starts identical. Also fixed across all four: the sensor map, the movement rule, the clock, and each body's own starting food.</p>
+  <p><b>Each row is one body</b> from one trip: unchanged on the left, the same body after the channel exchange on the right. The top row went clockwise, the bottom row counterclockwise.</p>
+  <p><b>Picture gap</b> compares the left and right pictures of a row at the saved time on screen, after scaling each to the same total density. 0% means identical normalized pictures. 100% means no overlap at the same sites. This measure was added after scoring. It is not a turn score or a count of particles that moved.</p>
+  <button id="jump"></button>
+  <p>In each cell the two bodies trade mixture on the mass they share. At update 0 the total density is the same left and right, so each pair of pictures starts identical. All four share the sensor map, the movement rule and the clock. The two versions of one body start with the same food; the two bodies need not have the same food as each other.</p>
   <p id="moved" class="num"></p>
   <div class="map">
    <svg viewBox="0 0 170 170" role="img" aria-label="Plus is down and right of home, minus is up and left"><rect x="1" y="1" width="168" height="168" fill="none" stroke="#6a6256"/><rect x="60" y="60" width="50" height="50" fill="none" stroke="#9c9283" stroke-dasharray="4 4"/><rect x="92" y="92" width="50" height="50" fill="none" stroke="#f5eee0" stroke-width="2"/><rect x="28" y="28" width="50" height="50" fill="none" stroke="#f5eee0" stroke-width="2"/><g fill="#f5eee0" font-size="13" font-family="sans-serif"><text x="100" y="157">plus</text><text x="30" y="21">minus</text><text x="68" y="89" fill="#9c9283">home</text></g></svg>
@@ -113,7 +120,7 @@ const DATA=/*DATA*/;
 const $=s=>document.querySelector(s),N=128,F=25,L=N*N,T=DATA.t;
 const MOVIES=[["cw","self"],["cw","swap"],["ccw","self"],["ccw","swap"]],WAY={cw:"Clockwise",ccw:"Counterclockwise"},EXIT={1:"plus","-1":"minus"};
 const NEED={match:"match",lead:"lead",clean:"clean",whole:"whole",beyond_hold:"beyond hold"};
-const STATUS={candidate:"Turn candidate",miss:"Healthy miss",unreadable:"Unreadable probe"};
+const STATUS={candidate:"Turn candidate",miss:"Readable miss",unreadable:"Inconclusive"};
 const S={w:null,i:0,px:null,timer:0,ask:0};
 const n=v=>v.toLocaleString("en-US"),f=v=>(v<0?"":"+")+v.toFixed(3),pct=v=>(v<.001?+(100*v).toPrecision(2):(100*v).toFixed(2))+"%";
 const world=()=>DATA.worlds.find(w=>w.seed===S.w);
@@ -122,7 +129,7 @@ const lateText=()=>`updates ${n(T[20])} to ${n(T[24])}`;
 function reason(a,name){
   const hold=name.endsWith("_hold");
   if(a.call){const s=a.sustained_from_sample;return{head:"Exit "+EXIT[a.call],why:`Every limit held at all five last pictures, and without a break from update ${n(T[s])}.`}}
-  return{head:"No exit",why:`Leans ${EXIT[a.leans]}; missed ${a.failed.map(k=>NEED[k]).join(", ")}.${hold?" (A hold has no drift test.)":""}`}}
+  return{head:"Neither exit",why:`Leans ${EXIT[a.leans]}; missed ${a.failed.map(k=>NEED[k]).join(", ")}.${hold?" (A hold has no drift test.)":""}`}}
 function averages(a,name){
   const l=a.late,side=a.leans>0?"plus":"minus";
   let s=`Averages: match ${l[side].toFixed(2)}, lead ${l.lead.toFixed(2)}, clean ${l.clean.toFixed(2)}, whole ${l.whole.toFixed(2)}`;
@@ -130,22 +137,23 @@ function averages(a,name){
   return s+"."}
 
 function verdict(w){
-  const p=w.primary,c=(h,a)=>w.arms[h][a].call,word=v=>v?`exit ${EXIT[v]}`:"no exit",items=[];
+  const p=w.primary,c=(h,a)=>w.arms[h][a].call,took=v=>v?`took exit ${EXIT[v]}`:"took neither exit",need=v=>v?`exit ${EXIT[v]}`:"neither exit",items=[];
+  const a=c("cw","self_fork"),b=c("ccw","self_fork"),opposite=a*b===-1;
   if(!p.healthy_probe){
-    for(const h of["cw","ccw"])for(const[a,want,label]of[["self_plus",1,"the single plus target"],["self_minus",-1,"the single minus target"],["self_hold",0,"the centered map"]])
-      if(c(h,a)!==want)items.push(`${WAY[h]} body, ${label}: ${word(c(h,a))}, needed ${word(want)}.`);
+    for(const h of["cw","ccw"])for(const[arm,want,label]of[["self_plus",1,"the single plus target"],["self_minus",-1,"the single minus target"],["self_hold",0,"the centered map"]])
+      if(c(h,arm)!==want)items.push(`${WAY[h]} body, ${label}: ${took(c(h,arm))}, needed ${need(want)}.`);
   }else{
-    items.push("Healthy probe: yes. Both untouched bodies follow each single target and stay put with the centered map.");
-    items.push(`Native split (untouched bodies take opposite exits): ${p.native_split?"yes":"no"}. Clockwise ${word(c("cw","self_fork"))}, counterclockwise ${word(c("ccw","self_fork"))}.`);
-    for(const[h,o]of[["cw","ccw"],["ccw","cw"]])items.push(`${WAY[h]} body takes the other body's exit after the exchange: ${p.takes_donor_exit[h]?"yes":"no"}. It shows ${word(c(h,"swap_fork"))}; the other untouched body shows ${word(c(o,"self_fork"))}.`);
+    items.push("Single target check passed: both unchanged bodies follow each single target and take neither exit with the centered map.");
+    items.push(`With both targets present, the clockwise body ${took(a)} and the counterclockwise body ${took(b)}.${opposite?"":" There was no opposite turn to swap."}`);
+    if(opposite)for(const[h,o]of[["cw","ccw"],["ccw","cw"]])items.push(`${WAY[h]} body takes the other body's exit after the exchange: ${p.takes_donor_exit[h]?"yes":"no"}. It ${took(c(h,"swap_fork"))}; the other unchanged body ${took(c(o,"self_fork"))}.`);
     items.push(`Same calls after a tiny nudge: ${p.stable_to_tiny?"yes":"no"}.`);
     if(p.turn_candidate)items.push(`Flat mixture, described only: ${p.flat}.`);
   }
-  const head=!p.healthy_probe?"The probe did not work here, so this world cannot count as a hit or a miss.":
+  const head=!p.healthy_probe?"The single target check did not work here, so this world cannot count as a hit or a miss.":
     p.turn_candidate?"All four conditions hold. This is a candidate, not a confirmed effect.":
-    p.one_way?"The probe worked. The exit transferred one way only, which is not a candidate.":"The probe worked and at least one of the conditions for a turn failed.";
+    p.one_way?"The check worked. The exit transferred one way only, which is not a candidate.":"The check worked and at least one of the conditions for a turn failed.";
   return{title:DATA.practice?`Practice readout: ${STATUS[w.status].toLowerCase()}`:`World ${w.seed}: ${STATUS[w.status].toLowerCase()}`,
-    head:(DATA.practice?"Dry run of 240 updates. These lines test the page and say nothing about the study. ":"")+head,items}}
+    head:(DATA.practice?"Dry run of 240 updates. These lines test the page and say nothing about the study. ":`Exit calls describe the late window (${lateText()}), not the picture on screen. `)+head,items}}
 
 const MAIN=[["Fork, the two exit map",[["self_fork","Untouched"],["swap_fork","After the exchange"]]],
  ["Hold, the home map not moved (should not exit)",[["self_hold","Untouched"],["swap_hold","After the exchange"]]],
@@ -165,7 +173,7 @@ function spark(path){return`<svg viewBox="0 0 200 34" preserveAspectRatio="none"
 const cells=MOVIES.map(([h,m])=>{
   const d=document.createElement("div");d.className="movie";d.dataset.v=h+"_"+m;
   d.innerHTML=`<h3>${WAY[h]} return, ${m==="self"?"untouched":"exchanged"}</h3><canvas width="128" height="128" role="img"></canvas><p class="call"></p><div class="spark"></div><p class="lean num"></p>`;
-  $("#grid").append(d);return d});
+  $(m==="self"?`.gap[data-h="${h}"]`:`.movie[data-v="${h}_self"]`).after(d);return d});
 
 function paint(){
   const w=world(),i=S.i;
@@ -176,6 +184,7 @@ function paint(){
     const v=w.side[d.dataset.v][i],x=xy(v,i)[0],line=d.querySelector(".at");line.setAttribute("x1",x);line.setAttribute("x2",x);
     d.querySelector(".lean").textContent=`side now ${f(v)}`;
     d.querySelector("canvas").setAttribute("aria-label",`World ${w.seed}, ${WAY[MOVIES[k][0]].toLowerCase()} return, ${MOVIES[k][1]==="self"?"untouched":"exchanged"}, density at update ${n(T[i])}`)});
+  document.querySelectorAll(".gap").forEach(e=>{const h=e.dataset.h;e.innerHTML=`Same ${WAY[h].toLowerCase()} body in both: picture gap <b>${(100*w.gap[h][i]).toFixed(1)}%</b>`});
   $("#clock").textContent=`Update ${n(T[i])} of ${n(T[24])}  (saved picture ${i+1} of ${F})`;
   $("#scrub").value=i;$("#scrub").setAttribute("aria-valuetext",`update ${n(T[i])}`);
   $("#back").disabled=$("#rewind").disabled=i===0;$("#next").disabled=i===24;
@@ -196,7 +205,7 @@ function words(){
   $("#moved").textContent=`Size of this world's edit: the exchange changed the channel of ${pct(w.moved.cw)} of the clockwise body's mass and ${pct(w.moved.ccw)} of the counterclockwise body's. A miss after a weak exchange does not show that mixture never matters.`;
   $("#main").innerHTML=table(w,MAIN);$("#rest").innerHTML=table(w,REST);
   cells.forEach(d=>{const[h,m]=d.dataset.v.split("_"),a=w.arms[h][m+"_fork"],r=reason(a,m+"_fork");
-    d.querySelector(".call").innerHTML=`<b>${r.head}${a.call?"":", leans "+EXIT[a.leans]}</b><span class="why">${a.call?"held through the last five":"missed: "+a.failed.map(k=>NEED[k]).join(", ")}</span>`;
+    d.querySelector(".call").innerHTML=`<b>Late: ${a.call?"exit "+EXIT[a.call]:"neither, leans "+EXIT[a.leans]}</b><span class="why">${a.call?"held through the last five":"missed: "+a.failed.map(k=>NEED[k]).join(", ")}</span>`;
     d.querySelector(".spark").innerHTML=spark(w.side[d.dataset.v])});
   document.querySelectorAll("#worlds button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.w===w.seed))}
 
@@ -219,12 +228,15 @@ function size(){
 
 $("#practice").hidden=!DATA.practice;size();
 $("#worlds").innerHTML=DATA.worlds.map(w=>`<button class="num" data-w="${w.seed}"><b>World ${w.seed}</b><small>${DATA.practice?"practice":STATUS[w.status].toLowerCase()}</small></button>`).join("");
-$("#panel").textContent=DATA.panel?`Of ${DATA.worlds.length} worlds: ${DATA.panel.candidate.length} turn candidate, ${DATA.panel.miss.length} healthy miss, ${DATA.panel.unreadable.length} unreadable probe.`:"Practice has no panel and no count.";
+const count=(k,one,many)=>`${k||"no"} ${k===1?one:many}`;
+$("#panel").textContent=DATA.panel?`Of ${count(DATA.worlds.length,"world","worlds")}: ${count(DATA.panel.miss.length,"readable miss","readable misses")}, ${count(DATA.panel.unreadable.length,"inconclusive world","inconclusive worlds")}, ${count(DATA.panel.candidate.length,"candidate","candidates")}.`:"Practice has no panel and no count.";
+$("#result").textContent=DATA.panel&&DATA.worlds.every(w=>!w.arms.cw.self_fork.call&&!w.arms.ccw.self_fork.call)?`None of the ${2*DATA.worlds.length} unedited returns sustained an exit with both targets present, so there was no opposite turn to swap. Exit calls judge ${lateText()}, not the picture on screen.`:"";
 $("#named").textContent=DATA.practice?"":"Chosen before any outcome was seen: the page opens on 106, the first prediction; 105 and 102 are the other two named examples. All ten are here, misses included.";
 $("#rule").textContent=`An exit counts only if every limit holds at all five last saved pictures (${lateText()}): match at least ${DATA.limits.match.toFixed(2)} (rank correlation with the body placed at that exit), lead at least ${DATA.limits.lead.toFixed(2)} (over the other exit and home), clean at least ${DATA.limits.clean.toFixed(2)} (that exit's share of a fit, low for split or blended bodies), whole at least ${DATA.limits.whole.toFixed(2)} (share of mass in neighbourhoods that look like that exit, low for torn bodies), and beyond hold at least ${DATA.limits.beyond_hold.toFixed(2)} (movement toward the exit past what the same body does under the centered map). Hold arms use the first four. "Missed" below means missed at one or more of those five pictures, toward the side the body leans; the averages shown can pass while a single picture fails.`;
 $("#scale").textContent=`One gray scale for every picture, saved time and world on this page: black is density 0 and white is ${DATA.top.toFixed(4)}, the largest density in any movie here. Gray is linear in density, rounded to 256 steps of ${(DATA.top/255).toFixed(5)}, so anything under half a step draws black.`;
 $("#hashes").textContent=`${DATA.practice?"Practice build":"Study build"}. Score sha256 ${DATA.score_sha}. Capture list sha256 ${DATA.manifest_sha}.`;
 document.querySelectorAll("#worlds button").forEach(b=>b.onclick=()=>choose(+b.dataset.w));
+$("#jump").textContent=`Show update ${n(T[12])}`;$("#jump").onclick=()=>{stop();go(12);$("#grid").scrollIntoView({block:"nearest"})};
 $("#play").onclick=play;$("#rewind").onclick=()=>{stop();go(0)};$("#back").onclick=()=>{stop();go(S.i-1)};$("#next").onclick=()=>{stop();go(S.i+1)};
 $("#scrub").oninput=e=>{stop();go(+e.target.value)};
 $("#speed").onchange=()=>{if(S.timer){stop();play()}};
