@@ -1,0 +1,34 @@
+{
+ "schema": "memory-v1",
+ "mode": "screen",
+ "every": 20,
+ "settle": 360,
+ "versions": {
+  "jax": "0.11.1",
+  "numpy": "2.5.2"
+ },
+ "sources": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/neural_field.py": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1",
+  "study/light/fable/common.py": "cae740dc69a3e2e2d3b995a40f14a767df65306b2a3cff4906a509eb5f8bd727",
+  "study/light/graft/helpers.py": "a16048a9d08bc8e438c5882e23606a3afe9f742cb40ca7f73669ca3a5f47299c",
+  "study/light/graft/run.py": "86e7d60f0f2ef9757bed1142c88ed598ba6880b66aad723c5d77d4a544005007",
+  "study/light/results/graft/guest-lamps.npz": "f827422c76bd43d20789d0ffadbe8970e014d0dda9e1e6407cfe91bbdac3a2ed",
+  "study/light/intact/common.py": "826028f91cc542f060b394552faa4c00d6677750832dc1a7b93824c6ea908c15",
+  "study/light/intact/run.py": "a4c16cc928136dc36b67e1cc0a63444f0101086c3a6d090a2a57af921956b7eb",
+  "study/light/retreat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "study/light/retreat/common.py": "21d47b74285e18eef1029f10cf6a972d1eeea7250e1e9e9394d4c90033765234",
+  "study/light/retreat/run.py": "1035a4b0e85e229e112193383621a6e86d611c24580200d2c643a4e4fb874422",
+  "outputs/species/SPECIES_008_TENDRIL_genome.json": "ece1c21950a49fe5e556e9080ea6974db3b251859a11e064b85311eefce6d057",
+  "outputs/species/SPECIES_016_NODULUS_genome.json": "d21145f0623fa45bb40b1ce62482e7fe07d8ca411e1de05a8db11f5478a55ce4",
+  "outputs/species/SPECIES_029_BIFIDA_genome.json": "ba752f54a2aee34630d9e48ebac7a200c8bf11d7125f7a1eb39f85f75f1de040",
+  "study/light/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "study/light/memory/common.py": "403d47c3fef8934ff8ca473407923aaa7486c64eac2d2aff05a56497bfe39217",
+  "study/light/memory/run.py": "2c08f70b352f74323855b5e52971531761dfea790ea10a6104128b72c728394a",
+  "study/light/memory/validate.py": "b24edd553775cb3a1a9be4cc1e198749f5c3c6b04d0512332b9152139f5775a3",
+  "study/light/memory/score.py": "75ed8cc78404d47366372568af353851674289c5803d918b457af1dc9c361e5f",
+  "study/light/memory/PROTOCOL.md": "fc15e7763e3daa38925587594939c8ef8dc4c7ce100114859bffc27b073b246a"
+ },
+ "records": 328,
+ "updates": 258160
+}

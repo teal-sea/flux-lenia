@@ -60,7 +60,7 @@ The final pattern hit measures how closely the arrangement of denser and thinner
 
 ## Does it matter which part senses light?
 
-Three light studies, separate from the 17-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
+Four light studies, separate from the 17-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
 
 Moving the same light sensitivity from the middle of a simulated pattern to its edge changed where the material ended up. In the [held-out light study](study/light/results/fable/FINDINGS.md), edge sensing beat core sensing on whole-pattern approach in **11 of 12 matched starts**, by a median **5.38 percentage points**. Scattered sensing passed the rule for moving initially blind material in **5 of 12 starts** (10 required). No intact swimmer was demonstrated: 11 starts were already unsuitable, and the remaining pattern split even in darkness.
 
@@ -92,6 +92,18 @@ A different comparison used **separate north-lamp and south-lamp runs**, before 
 
 [Findings](study/light/results/retreat/FINDINGS.md) · [Material check](study/light/results/retreat/MATERIAL.md) · [Offline replay](study/light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation)
 
+### Can a body remember where a lamp was?
+
+After a north or south lamp shone on 40% of the mass for 400 updates and went out for 100, we compared each saved state against a copy with that sensing material remixed within each channel (same visible total per cell to within `3.3 × 10⁻¹⁶`). Both copies then received the same uniform flash or darkness. **None of the four preregistered screens passed.** In the primary memory test, `0 of 8` starts passed (`6` needed; only `4` complete, all Bifida, after three Nodulus health failures and one dark-twin tolerance miss).
+
+In all four complete Bifida starts, the separation between sensing and blind material still depended on the old lamp after darkness and grew in magnitude between updates 400 and 500 (`+0.8%` to `+62.4%`), though the sign split `2` to `2` across starts and the flash never reached `0.05` cells in either direction (`Bifida 3110` weakest side `+0.009920`). An independent three-model review also noticed the protocol-reported average `H = (J_N - J_S)/2` was positive in `4/4` minority starts and negative in `4/4` dim controls; it is small, exploratory, and does not rescue the two-sided prediction.
+
+<img src="study/light/results/memory/full/figures/outcome.png" width="760" alt="All 8 core starts of the vanished-lamp memory screen, showing signed keep-minus-remix flash contrasts, dim-write bars, center signs, erasure status, secondary screen counts, and exclusion flags.">
+
+*All eight core starts, including excluded Nodulus runs and the missed Bifida runs. Keep-minus-remix contrasts compare two copies after darkness, not raw retreat away from the lamp.*
+
+[Findings](study/light/results/memory/FINDINGS.md) · [Independent second opinion](study/light/results/memory/SECOND-OPINION.md) · [Protocol](study/light/memory/PROTOCOL.md) · [Offline replay](study/light/results/memory/FINDINGS.md#reproduce-the-results-offline)
+
 ## What the experiments show
 
 - **Mass stays in the dish.** Each cell distributes its mass among neighboring cells. What one cell gains, another cell or the food supply loses. In the 50,000-step steering studies, the largest relative change in total mass was `1.1e-14`.
@@ -119,6 +131,7 @@ The sensor and steering studies fixed their decision rules before running their 
 | Light-sensitivity placement | Does it matter where the same 40% of mass starts sensing light? | One-start discovery; 12 matched held-out starts | Edge beat core for the whole pattern: **`11/12`, median `+5.38 pp`**. Scattered sensing missed the initially blind-material rule: **`5/12`**, `10` required. No intact swimmer. | [Light study](study/light/README.md), [held-out report](study/light/results/fable/FINDINGS.md) |
 | Intact-host light follow-up | Can a permanently light-sensitive minority steer a blind majority? | 31 candidate types × 2 dark starts; 6 admitted starts reused across 2 layouts and 3 lamps | **`3/31`** passed both dark starts. **`30/36`** minority trials stayed intact; **`0/36`** met the steering rule. Full-body sensing also missed. | [Follow-up findings](study/light/results/intact/FINDINGS.md), [offline replay](study/light/REPLAY_INTACT.md) |
 | Mirrored lamps, release and switch | Can opposite lamps push an intact body away, and redirect it? | 12 starts × 9 paths = 108 | **None of 4 claims established** (`5/12` healthy dark controls; `10/12` needed). Minority-sensing class contrast is descriptive. | [Findings](study/light/results/retreat/FINDINGS.md), [material check](study/light/results/retreat/MATERIAL.md) |
+| Vanished-lamp memory (`memory-v1`) | Can a uniform flash read direction from a lamp that went out? | 16 starts, 328 records | **None of 4 screens passed** (`0/8` memory, `4/8` complete; `0/8` recoil; `0/12` sorting; `0/4` delay N; `1/4` delay B miss). Exploratory trace and `H` sign split noted. | [Findings](study/light/results/memory/FINDINGS.md), [second opinion](study/light/results/memory/SECOND-OPINION.md) |
 | Genome turnover at 300k steps | Does localized boundary mutation sustain genome-vector turnover on new worlds? | 96-run search + 5 unseen worlds | **passed (`5/5` worlds with local food, `4/5` map-wide)**; engineered mutation rule, control without chase also turned over in `5/5` | [`dragnet/REPLAY.md`](dragnet/REPLAY.md), [`OSCILLIS-CONFIRM`](docs/OSCILLIS-CONFIRM.md) |
 | Chase reversal | Does changing which side chases change who wins? | 80 OSCILLIS matchups x 3 chase settings x 2 positions, from 5 source histories | **supported**: reversing the rule changed the winner in `51/80`, `49` of them toward the side newly pushed away; its direction, not tracked movement, was tested | [`findings`](chase/results/boat-cpu-92001-92040/README.md), [`OSCILLIS-CHASE`](docs/OSCILLIS-CHASE.md), [`chase/replay.py`](chase/replay.py) |
 
@@ -141,7 +154,7 @@ python3 -B -m dragnet.replay        # rescore the 96-run search and 5-world conf
 python3 -B -m chase.replay          # rescore the chase reversal games (Python 3.13.5, NumPy 2.5.2)
 ```
 
-For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations. The mirrored-lamp study has its own [offline replay commands](study/light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation).
+For the [light study](study/light/REPLAY.md), run `python -B -m study.light.replay` to verify four archives and reproduce the 372 held-out scores offline. For the [intact-host follow-up](study/light/REPLAY_INTACT.md), run `python -B -m study.light.replay_intact` to verify and rescore its saved observations. The mirrored-lamp study has its own [offline replay commands](study/light/results/retreat/FINDINGS.md#reproduce-the-results-without-running-a-simulation), and the vanished-lamp memory screen has its own [offline replay commands](study/light/results/memory/FINDINGS.md#reproduce-the-results-offline).
 
 The light-study replay also uses SciPy and Pillow. See the linked guides for exact versions. The mirrored-lamp replay linked above also rebuilds its figures. The other checks described here do not regenerate the illustrations. Regenerating the loop study's post-scoring figure with [`figures.py`](study/loop_body_map/figures.py) also needs matplotlib. The tour animation and checkpoint image have a separate build, described in their [build notes](study/loop_body_map/visuals/README.md).
 
@@ -220,7 +233,7 @@ The November 2026 two-lineage selection series ([`docs/GPU-CAMPAIGN-2026-11-18.m
 | --- | --- |
 | `engine/` | `neural_field.py` (perception, FiLM MLP, flow, reintegration), `nutrient.py` (food, neutral tag, mutation), `novelty_oracle.py`, `render.py` |
 | `study/` | 17 mechanistic studies on spatial response, flow forecasts, sensor cues, body-map steering and material tracing ([`study/README.md`](study/README.md)) |
-| `study/light/` | Separate light-sensitivity studies (placement, intact hosts and mirrored lamps), recordings and offline rescoring ([`study/light/README.md`](study/light/README.md)) |
+| `study/light/` | Separate light-sensitivity studies (placement, intact hosts, mirrored lamps and vanished-lamp memory), recordings and offline rescoring ([`study/light/README.md`](study/light/README.md)) |
 | `dragnet/`, `climate/` | 300,000-step genome-turnover search, 5-world confirmation and offline rescoring ([`dragnet/REPLAY.md`](dragnet/REPLAY.md)) |
 | `chase/`, `timeleague/`, `tournament/` | Matched contests, their starting conditions and the [chase reversal study](docs/OSCILLIS-CHASE.md) |
 | `density/`, `locality/`, `fixed/`, `late/`, `reversal/` | 300,000-step OSCILLIS feeding-threshold and sensory-signal follow-ups (saved checkpoints `51` to `65` are reused in `study/`) |
