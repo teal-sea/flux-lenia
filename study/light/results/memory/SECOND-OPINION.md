@@ -19,7 +19,7 @@ The **flash contrast** compares the flash effect with the layout kept versus rem
 | 3109 | +0.297046 | +0.001812 | +0.001938 | +0.003771 | +0.002855 | -0.002054 |
 | 3110 | -0.109210 | -0.002561 | +0.014827 | +0.009920 | +0.012373 | -0.000327 |
 
-**What I missed:** Fable and Opus both drew attention to the last two columns. The signed average, called H in the protocol, was positive for every complete start and negative for every dim counterpart. The protocol specified reporting this average, not using the pattern as a pass rule. Noticing the pattern after reviewing many measures makes it exploratory. In 3107 the effects nearly cancel; in 3108 the north side dominates. Each side needed at least 0.05, independently, plus the other controls. No side reached it.
+**What I missed:** Fable and Opus both drew attention to the last two columns. The signed average, called H in the protocol, was positive for every complete start and negative for every dim counterpart. The protocol specified reporting this average, not using the pattern as a pass rule. Noticing the pattern after reviewing many measures makes it exploratory. In 3107 the effects nearly cancel; in 3108 the north side dominates. Each side needed at least 0.05, independently, plus the other controls. Neither side reached it in any complete start.
 
 The magnitude of the placement gap was larger at the end of darkness than at its start for all four. That was not monotonic in every case. The gap was larger in magnitude than its matched dim control at all six dark-boundary samples. That is four paired starts, not 24 independent replications. A shift in the marked material that continues to be carried along in darkness could explain this without a functional direction sensor. Remixing flattens the marked fraction within each channel by design, including any earlier unrelated arrangement. A small residual can remain because channels have different marked fractions.
 
@@ -30,7 +30,7 @@ The magnitude of the placement gap was larger at the end of darkness than at its
 | North | -0.045541 | +0.024661 | +0.014827 |
 | South | -0.007344 | +0.002190 | +0.009920 |
 
-The last column is the tested comparison. It had the predicted sign at all ten nonzero samples for each lamp. Its weaker endpoint reached 19.84% of the required 0.05. Mean material travel under the flash was northward after both lamp histories. This is not a statement that every part of the deforming body or its geometric center moved north. The time series follow the same two histories, not repeated independent successes.
+The last column is the tested comparison. It had the predicted sign at all ten nonzero samples for each lamp. Its weaker endpoint reached 19.84% of the required 0.05. Net material travel at the end of the flash was northward after both lamp histories. After the south lamp it was initially southward (`+0.005476` at read update 20). This is not a statement that every part of the deforming body or its geometric center moved north. The time series follow the same two histories, not repeated independent successes.
 
 ## How visible was the difference?
 
