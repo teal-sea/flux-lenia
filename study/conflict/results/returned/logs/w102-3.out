@@ -1,0 +1,17 @@
+READY world=102 stage=conflict lane=3 condition=food_one seconds=4.4
+START world=102 stage=conflict lane=3 condition=food_one host=cw arm=self
+DONE world=102 stage=conflict lane=3 condition=food_one host=cw arm=self seconds=389.5 total=389.7
+START world=102 stage=conflict lane=3 condition=food_one host=cw arm=one
+DONE world=102 stage=conflict lane=3 condition=food_one host=cw arm=one seconds=403.8 total=404.0
+START world=102 stage=conflict lane=3 condition=food_one host=cw arm=two
+DONE world=102 stage=conflict lane=3 condition=food_one host=cw arm=two seconds=433.8 total=433.9
+START world=102 stage=conflict lane=3 condition=food_one host=cw arm=both
+DONE world=102 stage=conflict lane=3 condition=food_one host=cw arm=both seconds=396.4 total=396.5
+START world=102 stage=conflict lane=3 condition=food_one host=ccw arm=self
+DONE world=102 stage=conflict lane=3 condition=food_one host=ccw arm=self seconds=396.2 total=396.3
+START world=102 stage=conflict lane=3 condition=food_one host=ccw arm=one
+DONE world=102 stage=conflict lane=3 condition=food_one host=ccw arm=one seconds=406.9 total=407.0
+START world=102 stage=conflict lane=3 condition=food_one host=ccw arm=two
+DONE world=102 stage=conflict lane=3 condition=food_one host=ccw arm=two seconds=413.2 total=413.3
+START world=102 stage=conflict lane=3 condition=food_one host=ccw arm=both
+DONE world=102 stage=conflict lane=3 condition=food_one host=ccw arm=both seconds=360.6 total=360.7

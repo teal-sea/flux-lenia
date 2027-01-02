@@ -1,0 +1,5 @@
+READY stage=2 lane=4 arm=shuffle seconds=3.6
+START stage=2 lane=4 arm=shuffle host=cw
+DONE stage=2 lane=4 arm=shuffle host=cw seconds=156.1 total=156.4
+START stage=2 lane=4 arm=shuffle host=ccw
+DONE stage=2 lane=4 arm=shuffle host=ccw seconds=164.8 total=165.0

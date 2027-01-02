@@ -1,10 +1,11 @@
 # Spatial response, sensor cues and body-map steering
 
-This directory holds a **17-study OSCILLIS series** (`SPECIES_001_OSCILLIS`, discovered in world 442; total body plus food conserved up to rounding), plus separate [light-sensitivity studies](#light-studies-separate-from-the-oscillis-series). The OSCILLIS series splits into three parts:
+This directory holds a **20-study OSCILLIS series** (`SPECIES_001_OSCILLIS`, discovered in world 442; total body plus food conserved up to rounding), plus separate [light-sensitivity studies](#light-studies-separate-from-the-oscillis-series). The OSCILLIS series splits into four parts:
 
 1. **One-step spatial patterns and flow forecasts (7 studies):** what geometric features or pre-transport flow fields of a starting layout predict how switching on food sensing changes one step of feeding (`triple_response`, `marked_l`, `triple_law`, `pair_response`, `threshold_flow`, `reached_flow`, `response_law`).
 2. **Sensor cues and body-map steering (9 studies):** what the food sensor actually responds to on 300,000-step reached checkpoints, whether an inverted map of the creature's own body replaces food coordinates, and whether shifting or sliding that frozen body map steers the creature, including round a square on worlds new to steering (`cue_accuracy`, `body_mirror`, `donor_mirror`, `scaled_donor`, `donor_total`, `live_body_map`, `moved_body_map`, `gradual_body_map`, `loop_body_map`).
 3. **Material tracing (1 study):** whether the marked material that is in place at the end of the square tour was in place at every stop (`theseus`).
+4. **A written setting (3 studies):** whether the hidden difference left by going around the square clockwise or counterclockwise can be traded between two bodies, rebuilt from the regions around it, or overwritten through the food record (`turn`, `echo`, `conflict`).
 
 **Start with the square tour.** The picture given to the food sensor slides round a square while real food is left to diffuse and be eaten. After the final hold, all 20 tours met the final pattern criterion, but the study missed its bar: both directions were completed in 7 of 10 worlds, where 8 were needed. [Watch a recorded example](loop_body_map/visuals/tour.gif), see the [checkpoints](loop_body_map/visuals/waypoints.png) and [how they were drawn](loop_body_map/visuals/README.md), or read the [study guide](loop_body_map/README.md).
 
@@ -89,13 +90,13 @@ What it does not show: on binary constructed tiles the marginal-feeding weight t
 
 | Study | Code and evidence | Result commits |
 | --- | --- | --- |
-| [OSCILLIS: every triple matched](triple_response/REPORT.md) | [Protocol](triple_response/PROTOCOL.md), [runner](triple_response/run_fixture.py), [raw measurements](triple_response/results/raw.json) | `35e0f398` |
-| [OSCILLIS: marked-L prediction (negative)](marked_l/REPORT.md) | [Protocol](marked_l/PROTOCOL.md), [frozen inputs](marked_l/frozen/selection.json), [runner](marked_l/run_fixture.py), [tests](marked_l/test_marked_l.py), [raw measurements](marked_l/results/raw.json) | `9547b0d2` (precommit), `4859bde3` (results) |
-| [Exact model: all offsets](triple_law/WRITEUP.md) | [Protocol](triple_law/PROTOCOL.md), [checker](triple_law/verify_tiles.py), [search](triple_law/search.py), [results](triple_law/evidence_search.json), [tests](triple_law/test_triple_law.py), [tie-break replay](verification/tie_break_replay.json) | `8270ea0b`, `9d6742ff` |
-| [OSCILLIS: every pair matched](pair_response/REPORT.md) | [Protocol](pair_response/PROTOCOL.md), [runner](pair_response/run_fixture.py), [raw measurements](pair_response/results/raw.json) | `9c8b758e` |
-| [OSCILLIS: threshold-flow forecast, 12 pairs](threshold_flow/REPORT.md) | [Protocol](threshold_flow/PROTOCOL.md), [runner](threshold_flow/run_fixture.py), [tests](threshold_flow/test_threshold_flow.py), [frozen predictions](threshold_flow/frozen/predictions.json), [raw](threshold_flow/results/raw.json), [independent](threshold_flow/independent/README.md), [notes](threshold_flow/NOTES.md) | `6ce81f71`, `44ee794b`, `986ab4da` |
-| [OSCILLIS: reached-state transfer, 15 pairs](reached_flow/REPORT.md) | [Protocol](reached_flow/PROTOCOL.md), [runner](reached_flow/run_reached.py), [tests](reached_flow/test_reached_flow.py), [frozen predictions](reached_flow/frozen/predictions.json), [raw](reached_flow/results/raw.json), [independent](reached_flow/independent/README.md), [notes](reached_flow/NOTES.md) | `6a5ab401`, `d986667c`, `23237f8f` |
-| [Simplified ring: consecutive windows](response_law/WRITEUP.md) | [Protocol](response_law/PROTOCOL.md), [enumeration](response_law/pair_response_law.py), [tests](response_law/test_pair_response_law.py), [counts](response_law/evidence.json) | `04dcd7a2` |
+| [OSCILLIS: every triple matched](triple_response/REPORT.md) | [Protocol](triple_response/PROTOCOL.md), [runner](triple_response/run_fixture.py), [raw measurements](triple_response/results/raw.json) | `290ea9dc` |
+| [OSCILLIS: marked-L prediction (negative)](marked_l/REPORT.md) | [Protocol](marked_l/PROTOCOL.md), [frozen inputs](marked_l/frozen/selection.json), [runner](marked_l/run_fixture.py), [tests](marked_l/test_marked_l.py), [raw measurements](marked_l/results/raw.json) | `ca4b3e3c` (precommit), `87ba4484` (results) |
+| [Exact model: all offsets](triple_law/WRITEUP.md) | [Protocol](triple_law/PROTOCOL.md), [checker](triple_law/verify_tiles.py), [search](triple_law/search.py), [results](triple_law/evidence_search.json), [tests](triple_law/test_triple_law.py), [tie-break replay](verification/tie_break_replay.json) | `290ea9dc`, `1f521bfe` |
+| [OSCILLIS: every pair matched](pair_response/REPORT.md) | [Protocol](pair_response/PROTOCOL.md), [runner](pair_response/run_fixture.py), [raw measurements](pair_response/results/raw.json) | `290ea9dc` |
+| [OSCILLIS: threshold-flow forecast, 12 pairs](threshold_flow/REPORT.md) | [Protocol](threshold_flow/PROTOCOL.md), [runner](threshold_flow/run_fixture.py), [tests](threshold_flow/test_threshold_flow.py), [frozen predictions](threshold_flow/frozen/predictions.json), [raw](threshold_flow/results/raw.json), [independent](threshold_flow/independent/README.md), [notes](threshold_flow/NOTES.md) | `e9ce758c`, `83aa29ac`, `5bf6bfad` |
+| [OSCILLIS: reached-state transfer, 15 pairs](reached_flow/REPORT.md) | [Protocol](reached_flow/PROTOCOL.md), [runner](reached_flow/run_reached.py), [tests](reached_flow/test_reached_flow.py), [frozen predictions](reached_flow/frozen/predictions.json), [raw](reached_flow/results/raw.json), [independent](reached_flow/independent/README.md), [notes](reached_flow/NOTES.md) | `09c611b6`, `ce335009`, `00a213e2` |
+| [Simplified ring: consecutive windows](response_law/WRITEUP.md) | [Protocol](response_law/PROTOCOL.md), [enumeration](response_law/pair_response_law.py), [tests](response_law/test_pair_response_law.py), [counts](response_law/evidence.json) | `290ea9dc` |
 
 ### Replay for Part I
 
@@ -112,6 +113,34 @@ python3 study/replay_flow.py       # regenerate threshold_flow and reached_flow 
 The [Ship of Theseus study](theseus/README.md) repeated the square tour from the same ten starts, this time with virtual dye on one dense patch of each body. A pattern can match home even if most of the marked material missed a corner. We predicted that most worlds would not show a large advantage for the patch in both directions. None of the ten cleared the bar: more than one percentage point above each of three comparisons in both directions. The original square tour still missed its separate target.
 
 The count assumes proportional mixing and only checks the patch at the stops. See [every result](theseus/REPORT.md), [the run record](theseus/verification/RUN.md), [the Lean proof](theseus/lean/README.md) and [the offline replay instructions](theseus/README.md#check-it-offline).
+
+---
+
+## Part IV: Can a written setting be traded, rebuilt or overwritten? (3 studies)
+
+The clockwise and counterclockwise copies of the [square tour](loop_body_map/README.md) come home with matching patterns and different internal channel mixes. These three studies ask what that hidden difference can do. All three draw on the ten worlds of the square tour, so they are discovery screens on known worlds, not held-out tests. Each fixed its rules in a local commit before its runs, which is not a public preregistration.
+
+| Study | Horizon & states | Question | Result by its written rule | Reading guide & check |
+| --- | --- | --- | --- | --- |
+| [`turn`](turn/README.md) | 12,000 updates, 10 worlds x 32 arms | If the two returns trade their hidden channel mix, do they trade the exit each takes at a fork? | **no turn to trade**: `0/20` unedited returns took a sustained exit at the fork; `2/10` worlds passed every control and are misses, `8/10` are inconclusive | [`RESULTS.md`](turn/RESULTS.md), [`PROTOCOL.md`](turn/PROTOCOL.md), [replay](turn/replay/README.md) |
+| [`echo`](echo/README.md) | 12,000 updates, world 102, 24 runs | An edit inside two rings changes five neighboring regions. Does putting the neighbors' shape back restore the rings? | **does not restore (`0/20` checks)**; first, the ring-only edit reproduced the neighbor change in `50/50` checks | [`RESULTS.md`](echo/RESULTS.md), [`PROTOCOL.md`](echo/PROTOCOL.md) |
+| [`conflict`](conflict/README.md) | 24,000 updates, world 102, 48 runs; 12,000 updates, world 106, 8 runs | A formed body is given the food of a body with the opposite setting. Which side wins? | **no verdict**: on its own live food `0/16` settings were still readable at the decision window, so the rule does not decide; world 106 stopped at its gate (`0/16` readable after forming) | [`RESULTS.md`](conflict/RESULTS.md), [`PROTOCOL.md`](conflict/PROTOCOL.md) |
+
+### What these three studies show and where they stop
+
+- **No turn was found to trade.** With one target at a time, `9/20` unedited returns followed one target and `10/20` followed the other. With both targets together none took a sustained exit, before or after the exchange, so the fork could not show whether the exchange reverses a turn.
+- **In world 102, exchanging channel mass in two rings changed the later shape of all five neighboring regions under the fixed map.** The exchange reassigned 1.084% of clockwise body mass and 1.085% of counterclockwise body mass without changing the visible starting picture, and all 50 late neighbor checks passed.
+- **The neighbor graft did not restore the rings, and the food swap gave no verdict.** Copying the neighbors' shape into an untouched copy restored the rings in `0/20` checks. Food taken from a body with the opposite setting read as the recipient's own again after 500 updates in `32/32` targeted regions.
+- **The fixed map preserved the clearest separation in world 102.** With the original map the hidden mix stayed readable in at least `15/16` region settings for 24,000 further updates. On live food, none of the four within-trip groups met strict separation at 16,000 updates, though one did at 24,000. The conflict study returned no verdict because none of the 16 live-reference cells satisfied the fixed late-window rule for retaining the formed setting.
+- **Limits.** World 102 was chosen after inspecting earlier runs. Two separately settable regions were documented only in world 102, and world 106 failed its forming gate. Nothing here estimates how often such settings occur. None of it shows memory, learning or choice.
+
+### Evidence index for Part IV
+
+| Study | Protocol | Raw data & score | Independent check | Local commit sequence |
+| --- | --- | --- | --- | --- |
+| [`turn`](turn/README.md) | [Protocol](turn/PROTOCOL.md) | [Captures](turn/results/runs/), [checksums](turn/results/reader-manifest.sha256), [score](turn/results/score.json) | [Independent reader](turn/independent/check.py), [combined audit](turn/results/complete-audit.json) | `cbbf31d3` fixed the screen; `c9ddcc51` kept the captures and audits; `76ace9a2` recorded the score; `13e299c6` reported it. |
+| [`echo`](echo/README.md) | [Protocol](echo/PROTOCOL.md) | [Captures](echo/results/returned/), [checksums](echo/results/returned/SHA256SUMS), [gate](echo/results/gate.json), [score](echo/results/score.json) | [Host gate replay](echo/results/host-gate-replay.json), [host score replay](echo/results/host-score-replay.json), [arithmetic recount](echo/results/recount.json) | `ba6fc6ac` recorded the frozen rule and scorer; `284ee93e` recorded the checked results; `561bb839` added the return, which had been committed privately before rescoring. |
+| [`conflict`](conflict/README.md) | [Protocol](conflict/PROTOCOL.md) | [Captures](conflict/results/returned/), [checksums](conflict/results/returned/SHA256SUMS), [world 102 score](conflict/results/host-score-102-replay.json), [world 106 gate](conflict/results/host-gate-106.json) | [Host replay scorer](conflict/score.py), [separate within-trip check](conflict/results/within.txt) | `2cbb5126` fixed the protocol and code; `c3fac11c` and `38c38ba0` added the return; `7d701a5d` added the checked results and scripts. The raw archive was committed privately before rescoring. |
 
 ---
 

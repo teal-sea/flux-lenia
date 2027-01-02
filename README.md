@@ -24,7 +24,7 @@ The [Ship of Theseus study](study/theseus/REPORT.md) follows one patch under a p
 
 [Open the replay file](study/theseus/viewer/index.html) · [Try the four-cell counterexample](study/theseus/lean/same-film.html). For either page, use **Download raw file** and open the saved HTML in a browser.
 
-[17 OSCILLIS studies](study/README.md) · [Light studies](#does-it-matter-which-part-senses-light) · [Reproduce](#reproduce) · [How the simulator works](#how-the-dynamics-work)
+[20 OSCILLIS studies](study/README.md) · [Light studies](#does-it-matter-which-part-senses-light) · [Reproduce](#reproduce) · [How the simulator works](#how-the-dynamics-work)
 
 ## Round the square
 
@@ -60,7 +60,7 @@ The final pattern hit measures how closely the arrangement of denser and thinner
 
 ## Does it matter which part senses light?
 
-Four light studies, separate from the 17-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
+Four light studies, separate from the 20-study OSCILLIS series. The map is not involved here: a lamp acts on light-sensitive material.
 
 Moving the same light sensitivity from the middle of a simulated pattern to its edge changed where the material ended up. In the [held-out light study](study/light/results/fable/FINDINGS.md), edge sensing beat core sensing on whole-pattern approach in **11 of 12 matched starts**, by a median **5.38 percentage points**. Scattered sensing passed the rule for moving initially blind material in **5 of 12 starts** (10 required). No intact swimmer was demonstrated: 11 starts were already unsuitable, and the remaining pattern split even in darkness.
 
@@ -107,7 +107,7 @@ The four complete Bifida starts showed an exploratory pattern. The paired placem
 ## What the experiments show
 
 - **Mass stays in the dish.** Each cell distributes its mass among neighboring cells. What one cell gains, another cell or the food supply loses. In the 50,000-step steering studies, the largest relative change in total mass was `1.1e-14`.
-- **A map of the creature's own body, fed to its food sensor, can hold and move it ([`study/`](study/README.md), 17 studies: 7 spatial, 9 on sensor cues and steering, 1 tracing material).** Frozen at the start, it can be jumped or slid 32 cells and the body mostly follows. This was shown on reused worlds `56` to `65`.
+- **A map of the creature's own body, fed to its food sensor, can hold and move it ([`study/`](study/README.md), 20 studies: 7 spatial, 9 on sensor cues and steering, 1 tracing material, 3 on a written setting).** Frozen at the start, it can be jumped or slid 32 cells and the body mostly follows. This was shown on reused worlds `56` to `65`.
 - **Two-lineage selection and genome turnover ([`docs/`](docs/GPU-CAMPAIGN-2026-11-18.md), [`dragnet/`](dragnet/REPLAY.md)).** Replacing mean genome advection with exact per-channel transport removed an earlier `10`-point neutral drift artifact (`<= 3.4e-15`). Across a 7,173-run 30-species scan and 300,000-step horizons, OSCILLIS met the takeover rule with food sensing both on and off (opposite winners), and sensing did not significantly raise the 30-species selection count (`p = 0.1185`). A setup with localized boundary mutation and a chase term sustained genome-vector turnover in `5/5` unseen worlds.
 - **Misses stay listed beside passes.** Sensor and steering protocols were committed locally before their test runs (not a public preregistration). See each study for what its independent check covers.
 
@@ -128,6 +128,9 @@ The sensor and steering studies fixed their decision rules before running their 
 | Gradual 32-cell map slide (50k steps) | Does sliding the frozen map 1 cell per 500 steps eliminate the feeding cost? | 10 lifelong worlds x 6 copies | **follows (`10/10` worlds, `39/40` runs)**; joint follow-and-feed rule (within `5%`) **missed (`7/10`, `8` needed)**; median extra food left `+1.6%` | [`gradual_body_map`](study/gradual_body_map/README.md) |
 | Square loop on worlds new to steering (80k steps) | Does the body follow the map round a 32-cell square, both ways, and return? | 10 new worlds x 5 copies | **missed (`7/10` worlds; `8` needed, 3 per group)**; independent replay agrees | [`loop_body_map`](study/loop_body_map/README.md) |
 | Ship of Theseus (80k steps) | Does one dyed patch beat all three comparisons by more than one percentage point in both directions? | 10 reused starts, each clockwise, counterclockwise and stationary | **No, as predicted.** `0/10` worlds cleared that bar. The main count ends at step 64,000, before the final hold. | [Guide](study/theseus/README.md), [report](study/theseus/REPORT.md), [counting proof](study/theseus/lean/README.md) |
+| Fork after the square tour (12k updates) | If the two returns trade their hidden channel mix, do they trade exits at a fork? | 10 reused worlds x 32 arms | **No turn to trade.** `0/20` unedited returns took a sustained exit; `2/10` worlds readable (both misses), `8/10` inconclusive | [`turn`](study/turn/README.md) |
+| Echo in world 102 (12k updates) | Does putting back the shape of five neighboring regions restore an edit made inside two rings? | 1 world chosen after inspection, 24 runs | **Does not restore (`0/20`)**, after the ring-only edit reproduced the neighbor change (`50/50`) | [`echo`](study/echo/README.md) |
+| Body against food (24k updates) | Given the food of a body with the opposite setting, does the body or the food win? | World 102 (48 runs), world 106 (8 forming runs) | **No verdict.** `0/16` settings still readable on live food at the decision window; world 106 stopped at its gate | [`conflict`](study/conflict/README.md) |
 | Light-sensitivity placement | Does it matter where the same 40% of mass starts sensing light? | One-start discovery; 12 matched held-out starts | Edge beat core for the whole pattern: **`11/12`, median `+5.38 pp`**. Scattered sensing missed the initially blind-material rule: **`5/12`**, `10` required. No intact swimmer. | [Light study](study/light/README.md), [held-out report](study/light/results/fable/FINDINGS.md) |
 | Intact-host light follow-up | Can a permanently light-sensitive minority steer a blind majority? | 31 candidate types × 2 dark starts; 6 admitted starts reused across 2 layouts and 3 lamps | **`3/31`** passed both dark starts. **`30/36`** minority trials stayed intact; **`0/36`** met the steering rule. Full-body sensing also missed. | [Follow-up findings](study/light/results/intact/FINDINGS.md), [offline replay](study/light/REPLAY_INTACT.md) |
 | Mirrored lamps, release and switch | Can opposite lamps push an intact body away, and redirect it? | 12 starts × 9 paths = 108 | **None of 4 claims established** (`5/12` healthy dark controls; `10/12` needed). Minority-sensing class contrast is descriptive. | [Findings](study/light/results/retreat/FINDINGS.md), [material check](study/light/results/retreat/MATERIAL.md) |

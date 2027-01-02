@@ -1,0 +1,63 @@
+{
+ "raw_evidence_commit": "5c665e50b19a58777345c40001c1f7a5466c5000",
+ "package": "0ffc315a4691aac25db1f2e7af7dbf55b63fda4d0f36fb0e5613a4e5c2b56348",
+ "per_wave_controller": [
+  "61d4f82df1a73eb6b8ef26f44860f91dad8e07b3b48430da40bc5a513e96869f",
+  "9c6ca1eeff6a67b1d674a0b80d2c544f9d70f1dd3129341b5e368957ed75dd55"
+ ],
+ "manifest": "bc3224d28f2f24dddce6715e43412188b08090f7b717540b121c09e4eceb2486",
+ "sources": [
+  {
+   "wave": 2,
+   "seeds": [
+    101,
+    102
+   ],
+   "archive_sha256": "071e712e7054fb9683a146609f3f86a2f7f52baa9473d8268d8512a50045a38b",
+   "producer_list_sha256": "734146b05038df3d6710c3d6b3498bc2c79bac0c34d8e242d7b91e384712ff33",
+   "paths": 128
+  },
+  {
+   "wave": 1,
+   "seeds": [
+    103,
+    104
+   ],
+   "archive_sha256": "8d15d87de55108450c5dcea1a57ad9e075f5e09a538a0fce54a7bd47297be3d7",
+   "producer_list_sha256": "884a24c7c84874d19ba60bc997e30eabfbc169abbeffab1d073ede12270f8f48",
+   "paths": 128
+  },
+  {
+   "wave": 1,
+   "seeds": [
+    105,
+    106
+   ],
+   "archive_sha256": "21890acecc2df31445c5cfbfc0935284ff013336654c971051c60a93c65849fa",
+   "producer_list_sha256": "69c6d3657931fa42055200d06018fb672738a4fa6ede98d6da84ee886ee4ab64",
+   "paths": 128
+  },
+  {
+   "wave": 1,
+   "seeds": [
+    107,
+    108
+   ],
+   "archive_sha256": "05ed1b8a0117722a9d3baaddb4bca42339e1c321ec0b1ad989630cda3c678fd5",
+   "producer_list_sha256": "2e3c08e298435646a71f0e3e17cb13a7e2c438f19b676a86a39a69f4642cf7d6",
+   "paths": 128
+  },
+  {
+   "wave": 2,
+   "seeds": [
+    109,
+    110
+   ],
+   "archive_sha256": "e66428f7fa55695c293d3ded6e96fc984b9e8a4372d5c0beb10d0377422f8ac2",
+   "producer_list_sha256": "12b5f5e2145e29f750400ee83fb705b0922f1e18cee0976011c684cf3d87275c",
+   "paths": 128
+  }
+ ],
+ "arms_per_world": 32,
+ "file_count": 640
+}

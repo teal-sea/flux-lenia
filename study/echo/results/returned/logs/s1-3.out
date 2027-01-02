@@ -1,0 +1,5 @@
+READY stage=1 lane=3 arm=lower seconds=3.5
+START stage=1 lane=3 arm=lower host=cw
+DONE stage=1 lane=3 arm=lower host=cw seconds=168.3 total=168.8
+START stage=1 lane=3 arm=lower host=ccw
+DONE stage=1 lane=3 arm=lower host=ccw seconds=169.1 total=169.3

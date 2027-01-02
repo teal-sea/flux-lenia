@@ -1,0 +1,5 @@
+READY stage=2 lane=2 arm=echo seconds=3.9
+START stage=2 lane=2 arm=echo host=cw
+DONE stage=2 lane=2 arm=echo host=cw seconds=155.3 total=155.6
+START stage=2 lane=2 arm=echo host=ccw
+DONE stage=2 lane=2 arm=echo host=ccw seconds=165.5 total=165.7

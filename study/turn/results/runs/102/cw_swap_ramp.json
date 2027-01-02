@@ -1,0 +1,120 @@
+{
+ "cpu": "AMD EPYC",
+ "cue_sha256": [
+  "c930f9e5d8af28135f5086a2c3c123c8ae258d19566bd749c7051d1497828230",
+  "0fc3af820b477275312e2eea9076f119327e23b61cfcd457b4c53d9b270d2163",
+  "ecfb988ef75827beb8072cc686dd5a06630f6b17dcea0711facadb2aa3cba464",
+  "fee37719f362c2c32880d93fc78827f2e6800f57828b3dd48753deb52475f089",
+  "a281865637a42e0441b8105a6b61b3ab49909cdd3c92a8f1ccb3fb8584d8547a",
+  "b9560bb0c61d8e973a4dcf9a9a2303d95127b907415cd8d2a6aa631269dabb1a",
+  "50841bec654ed408003e4aea7677a9bdeb2b5fe1b48f29801cb2906dbb8d2691",
+  "87036b6bca50db6e1d304c0651f93f449332c6e4337e00f2fd9aac8631bd2fcd",
+  "b8dc64e3bda35ec8890bdf5d499c4e8046f77b4f410446ed32f102e542bacd4f",
+  "88a0fb6e27dcb9491486cc20db05ef2aa0c23e276f270e05585651f2cd71e606",
+  "8bdd213b9d8e7ba9ec0da8ec3470992687bd4b44150b6c45f995fb96b9a1104a",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31",
+  "c0a2ff41644a78df9ab3f08bdcfc4db54ce3678f718a4a377df1e4822b7c8a31"
+ ],
+ "donor_sha256": "005992afcb1d6b0da9005d33f0060029200cd0f7d8bee1dc80caecf9577f7528",
+ "end_sha256": "02c93fad9c5c121b95ac820d9164255d4bc94c0ba915f0d4e2f74978a0b5c383",
+ "exchange_rule": "shared-mass-v1",
+ "finite": true,
+ "host": "cw",
+ "host_sha256": "73f9d56bda1344f71d5d35bc37566c47aa42c31bfceec5723e596cea9ba37ea6",
+ "interval": 500,
+ "jax": "0.12.1",
+ "lane": 7,
+ "map_sha256": "7797a775fd970439f3f0c6ae8150f1bebd1f27b2383400f3abad3455133dc1c9",
+ "max_rel_drift": 1.0538282886955709e-15,
+ "min_density": 0.0,
+ "mix": "swap",
+ "npz_sha256": "275719f702412327bb6e8b1d4db537b3e87de0239374c614549d6615ee146589",
+ "numpy": "2.5.5",
+ "pair_exchange": {
+  "ccw": {
+   "budget_after": [
+    283.9559924354022,
+    3330.293465537319,
+    1.5831352643129649e-15
+   ],
+   "budget_before": [
+    279.4308186450466,
+    3334.8186393276746,
+    2.5968179938599073e-18
+   ],
+   "reassigned_fraction": 0.010846395599663746
+  },
+  "channel_residual": [
+   0.0,
+   0.0,
+   3.944304526105059e-31
+  ],
+  "cw": {
+   "budget_after": [
+    275.47594860252514,
+    3339.6851455786436,
+    5.447859685656756e-17
+   ],
+   "budget_before": [
+    280.00112239288075,
+    3335.1599717882877,
+    1.6350170431756728e-15
+   ],
+   "reassigned_fraction": 0.010843660460979135
+  },
+  "max_site_residual": 4.440892098500626e-16
+ },
+ "practice": false,
+ "probe": "ramp",
+ "python": "3.14.10",
+ "schema": 1,
+ "seconds": 384.64377188100025,
+ "seed": 102,
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/mutation.py": "e39a50eb75af617a904dc4b3f27706d692b8480917505d413c258304f7ac4404",
+  "engine/neural_field.py": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "c6496efaedc9c6d85f32b0b9ab85f6dc372f4988d43c6afa71cfa9d78ea7a87e",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "6128842c6ea4f2fd712209a4d7270e7acd229490b8d786f7956adea69e0af14f",
+  "study/loop_body_map/run_loop.py": "ea79a2c51dca073a9363060e097f31887d2d85c31780f3e3fbc1625d62d58bb9",
+  "study/loop_body_map/score.py": "d99a2b0228bcfa77cea207f80034c9b3611e473999ff90841c7b96dbef7cabd7",
+  "study/turn/run.py": "983cb56509ff298d741e6fd146d26672f54f33412a91b280ee682bd8ffd5be65"
+ },
+ "start_sha256": "9e36d74570a0cffef8d647ef89a686348c263ededb0d6eea1d41ce7652ab7986",
+ "state_sha256": "4ad3fb8a43704bb9632cadac0bf2408248d8e7ec28c27c43c176ea7403152f64",
+ "steady_seconds": 367.3198013799997,
+ "steps": 12000,
+ "transplant": {
+  "budget": [
+   275.47594860252514,
+   3339.6851455786436,
+   5.447859685656756e-17
+  ],
+  "budget_residual": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cells_with_residual": 47,
+  "empty_donor_cells": 0,
+  "empty_donor_mass": 0.0,
+  "lost_channel_cells": 0,
+  "mass_residual": -4.547473508864641e-13,
+  "max_site_residual": 2.220446049250313e-16,
+  "reassigned_fraction": 0.010843660460979135
+ },
+ "valid": true
+}

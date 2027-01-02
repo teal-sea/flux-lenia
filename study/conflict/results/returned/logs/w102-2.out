@@ -1,0 +1,17 @@
+READY world=102 stage=conflict lane=2 condition=live seconds=4.3
+START world=102 stage=conflict lane=2 condition=live host=cw arm=self
+DONE world=102 stage=conflict lane=2 condition=live host=cw arm=self seconds=393.3 total=393.5
+START world=102 stage=conflict lane=2 condition=live host=cw arm=one
+DONE world=102 stage=conflict lane=2 condition=live host=cw arm=one seconds=409.9 total=410.1
+START world=102 stage=conflict lane=2 condition=live host=cw arm=two
+DONE world=102 stage=conflict lane=2 condition=live host=cw arm=two seconds=439.4 total=439.6
+START world=102 stage=conflict lane=2 condition=live host=cw arm=both
+DONE world=102 stage=conflict lane=2 condition=live host=cw arm=both seconds=401.3 total=401.4
+START world=102 stage=conflict lane=2 condition=live host=ccw arm=self
+DONE world=102 stage=conflict lane=2 condition=live host=ccw arm=self seconds=399.4 total=399.5
+START world=102 stage=conflict lane=2 condition=live host=ccw arm=one
+DONE world=102 stage=conflict lane=2 condition=live host=ccw arm=one seconds=424.2 total=424.3
+START world=102 stage=conflict lane=2 condition=live host=ccw arm=two
+DONE world=102 stage=conflict lane=2 condition=live host=ccw arm=two seconds=407.0 total=407.1
+START world=102 stage=conflict lane=2 condition=live host=ccw arm=both
+DONE world=102 stage=conflict lane=2 condition=live host=ccw arm=both seconds=364.8 total=364.9
