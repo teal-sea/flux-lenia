@@ -1,0 +1,1601 @@
+{
+ "discarded_rule": "copy proportions",
+ "exchange_rule": "shared-mass-v1",
+ "input_audit_sha256": "f806eb98b846d1c8d8e54e603ccc6fb8773ea82e12229387eccca30df8eed4ba",
+ "kind": "time zero edits, no update was run",
+ "page_sha256": "fc9dfba3e5ced00c370d33ed0da7082f71d8d8ff683d23762d59320a6e18d65f",
+ "run_py_sha256": "983cb56509ff298d741e6fd146d26672f54f33412a91b280ee682bd8ffd5be65",
+ "schema": 1,
+ "seeds": {
+  "101": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       2280.851439026089,
+       1259.0430000930166,
+       0.12365202494951717
+      ],
+      "channel_before": [
+       2349.237123564979,
+       1190.7809675790766,
+       6.980081348942676e-14
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2172,
+      "minimum": 0.0,
+      "moved_from_host": 0.034578442085368116,
+      "nearly_empty_share_of_change": 0.1689588172873809,
+      "negative_entries_new": 0,
+      "peak": [
+       18,
+       24
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "7c7c2099a6f0eefd057a1c76cdc16b08a32f58dfcb2f115d3db606129aab2d3a",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      18,
+      24
+     ],
+     "seed": 101,
+     "shared": {
+      "channel_after": [
+       2321.618240097392,
+       1218.399851046663,
+       7.041289718980391e-14
+      ],
+      "channel_before": [
+       2349.237123564979,
+       1190.7809675790766,
+       6.980081348942676e-14
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 52,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.011356502780618102,
+      "nearly_empty_share_of_change": 3.383442136858064e-10,
+      "negative_entries_new": 0,
+      "peak": [
+       64,
+       13
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "fefdcc22bc39f3205e4e0750bef91412f404a0dc0873187a9c269fca10f10f7a",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       2487.2290142037828,
+       1037.5371011108837,
+       4.367666913827618
+      ],
+      "channel_before": [
+       2435.282095975172,
+       1093.851686253322,
+       7.25809562696219e-14
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2099,
+      "minimum": 1.2445729910314683e-289,
+      "moved_from_host": 0.033845366074670744,
+      "nearly_empty_share_of_change": 0.22582613731096263,
+      "negative_entries_new": 0,
+      "peak": [
+       64,
+       31
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "3569b2900027cd933d9fbf1894d58903e26333641083ce9290fc7f8bada815f9",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      64,
+      31
+     ],
+     "seed": 101,
+     "shared": {
+      "channel_after": [
+       2462.900979442759,
+       1066.2328027857354,
+       7.196887256924475e-14
+      ],
+      "channel_before": [
+       2435.282095975172,
+       1093.851686253322,
+       7.25809562696219e-14
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 58,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 4.999033876721541e-281,
+      "moved_from_host": 0.011391527716506653,
+      "nearly_empty_share_of_change": 1.331914103401052e-08,
+      "negative_entries_new": 0,
+      "peak": [
+       64,
+       13
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "a4be4ef824bbebd48e20617fbbe5829783a65dff29d1b267b8b0565b72978b81",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      4768.080453229872,
+      2296.5801012039,
+      4.491318938777136
+     ],
+     "channel_before": [
+      4784.519219540151,
+      2284.6326538323983,
+      1.4238176975904863e-13
+     ],
+     "channel_shift_share": 0.0023254227104950666,
+     "max_cell_channel_residual": 0.9051482779236549,
+     "max_scaled_residual": 0.9051482779236549
+    },
+    "shared": {
+     "channel_after": [
+      4784.519219540151,
+      2284.6326538323983,
+      1.4238176975904863e-13
+     ],
+     "channel_before": [
+      4784.519219540151,
+      2284.6326538323983,
+      1.4238176975904863e-13
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 1.9460544685865865e-16
+    }
+   },
+   "seed": 101
+  },
+  "102": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       287.98534039059905,
+       3325.9274964803617,
+       0.3366211017605189
+      ],
+      "channel_before": [
+       279.4308186450466,
+       3334.8186393276746,
+       2.5968179938599073e-18
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 1507,
+      "minimum": 0.0,
+      "moved_from_host": 0.013159784071864218,
+      "nearly_empty_share_of_change": 0.015909830940906998,
+      "negative_entries_new": 0,
+      "peak": [
+       67,
+       64
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "685ac7a45abc8950934f1087b1d59e67fde56e976fe8a4b166462c9706c9d3af",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      67,
+      64
+     ],
+     "seed": 102,
+     "shared": {
+      "channel_after": [
+       283.9559924354022,
+       3330.293465537319,
+       1.5831352643129649e-15
+      ],
+      "channel_before": [
+       279.4308186450466,
+       3334.8186393276746,
+       2.5968179938599073e-18
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 42,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.010846395599663746,
+      "nearly_empty_share_of_change": 8.891943221214258e-19,
+      "negative_entries_new": 0,
+      "peak": [
+       105,
+       98
+      ],
+      "site_residual": 2.0199985161608967e-16,
+      "state_sha256": "4b97ec8bc47945382f2115bb9cd7600e7644189bd951200e372fe947a95a1345",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       280.55551020608357,
+       3334.2141796078204,
+       0.3914043672642562
+      ],
+      "channel_before": [
+       280.00112239288075,
+       3335.1599717882877,
+       1.6350170431756728e-15
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 1489,
+      "minimum": 0.0,
+      "moved_from_host": 0.013148898366174427,
+      "nearly_empty_share_of_change": 0.013348246280605285,
+      "negative_entries_new": 0,
+      "peak": [
+       65,
+       50
+      ],
+      "site_residual": 2.1945695488569906e-16,
+      "state_sha256": "f8bc1e4825b54d1016d274d41d3cf1f3e08fae72d506e098039342a85a124a34",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      65,
+      50
+     ],
+     "seed": 102,
+     "shared": {
+      "channel_after": [
+       275.47594860252514,
+       3339.6851455786436,
+       5.447859685656756e-17
+      ],
+      "channel_before": [
+       280.00112239288075,
+       3335.1599717882877,
+       1.6350170431756728e-15
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 47,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.010843660460979135,
+      "nearly_empty_share_of_change": 6.904753865150991e-10,
+      "negative_entries_new": 0,
+      "peak": [
+       105,
+       98
+      ],
+      "site_residual": 1.8091832833863539e-16,
+      "state_sha256": "4ad3fb8a43704bb9632cadac0bf2408248d8e7ec28c27c43c176ea7403152f64",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      568.5408505966827,
+      6660.141676088183,
+      0.7280254690247752
+     ],
+     "channel_before": [
+      559.4319410379273,
+      6669.978611115963,
+      1.637613861169533e-15
+     ],
+     "channel_shift_share": 0.001360682860215935,
+     "max_cell_channel_residual": 0.8109629972544838,
+     "max_scaled_residual": 0.8109629972544838
+    },
+    "shared": {
+     "channel_after": [
+      559.4319410379273,
+      6669.978611115963,
+      1.6376138611695327e-15
+     ],
+     "channel_before": [
+      559.4319410379273,
+      6669.978611115963,
+      1.637613861169533e-15
+     ],
+     "channel_shift_share": 1.363978604358662e-35,
+     "max_cell_channel_residual": 4.440892098500626e-16,
+     "max_scaled_residual": 2.17489823038561e-16
+    }
+   },
+   "seed": 102
+  },
+  "103": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       2807.374653871264,
+       346.05260778302954,
+       21.39815571147279
+      ],
+      "channel_before": [
+       2799.6679567891715,
+       375.15612449095994,
+       0.001336085634515109
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 4333,
+      "minimum": 2.767510001521341e-304,
+      "moved_from_host": 0.019128518599310883,
+      "nearly_empty_share_of_change": 0.5659907173752684,
+      "negative_entries_new": 0,
+      "peak": [
+       123,
+       34
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "0405a1655ac41f482ae5af9130f4c1870eb6f0a68486ae2f7d3bf75589f676f8",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      123,
+      34
+     ],
+     "seed": 103,
+     "shared": {
+      "channel_after": [
+       2804.3567492851234,
+       370.46736602742607,
+       0.0013020532173385548
+      ],
+      "channel_before": [
+       2799.6679567891715,
+       375.15612449095994,
+       0.001336085634515109
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 145,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 1.2106323368265343e-297,
+      "moved_from_host": 0.0017001100316672057,
+      "nearly_empty_share_of_change": 2.1558592018009361e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       127,
+       54
+      ],
+      "site_residual": 1.3877787807814457e-17,
+      "state_sha256": "ce3dc724e9ee40b281c3daf7ae6cedad27c3518268946d2bbfe1ac30bbea301f",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       2485.142090867087,
+       754.2724030086881,
+       5.287676194311438
+      ],
+      "channel_before": [
+       2441.8202998934685,
+       802.8805895681709,
+       0.0012806084474950431
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 4530,
+      "minimum": 0.0,
+      "moved_from_host": 0.022479356877229725,
+      "nearly_empty_share_of_change": 0.17859051756828007,
+      "negative_entries_new": 0,
+      "peak": [
+       1,
+       58
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "41b5c78ec17073316ab51e89c1b8e2ad09eb1c00db49ed3f5ba0c3ef7bc14f50",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      103,
+      65
+     ],
+     "seed": 103,
+     "shared": {
+      "channel_after": [
+       2437.131507397517,
+       807.569348031705,
+       0.0013146408646715973
+      ],
+      "channel_before": [
+       2441.8202998934685,
+       802.8805895681709,
+       0.0012806084474950431
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 136,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 1.388207779335955e-237,
+      "moved_from_host": 0.001663497066277418,
+      "nearly_empty_share_of_change": 2.0959992445077184e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       127,
+       54
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "19e41296ea571303ce33f51617ecf1814a169027d1d69e12119bc1aea8e7728a",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      5292.516744738352,
+      1100.3250107917174,
+      26.685831905784227
+     ],
+     "channel_before": [
+      5241.48825668264,
+      1178.0367140591309,
+      0.002616694082010152
+     ],
+     "channel_shift_share": 0.012105517455756292,
+     "max_cell_channel_residual": 1.0909464544018612,
+     "max_scaled_residual": 1.0909373697516236
+    },
+    "shared": {
+     "channel_after": [
+      5241.48825668264,
+      1178.0367140591309,
+      0.002616694082010152
+     ],
+     "channel_before": [
+      5241.48825668264,
+      1178.0367140591309,
+      0.002616694082010152
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.220446049250313e-16
+    }
+   },
+   "seed": 103
+  },
+  "104": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       3475.8242689868725,
+       283.04090651062245,
+       31.939307515022104
+      ],
+      "channel_before": [
+       3599.1040948843383,
+       191.70038812817822,
+       8.258670113542464e-15
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2224,
+      "minimum": 0.0,
+      "moved_from_host": 0.034226463318726495,
+      "nearly_empty_share_of_change": 0.606031686244564,
+      "negative_entries_new": 0,
+      "peak": [
+       55,
+       64
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "ed6e72f7402e47cfa8b7c0f53032d8e0584fac797dc885c432fb7fffc47e794e",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      55,
+      64
+     ],
+     "seed": 104,
+     "shared": {
+      "channel_after": [
+       3598.9980488903607,
+       191.80643412215596,
+       8.362139745965443e-15
+      ],
+      "channel_before": [
+       3599.1040948843383,
+       191.70038812817822,
+       8.258670113542464e-15
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 27,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 0.0,
+      "moved_from_host": 6.198679671422293e-05,
+      "nearly_empty_share_of_change": 2.0396890432143637e-05,
+      "negative_entries_new": 0,
+      "peak": [
+       62,
+       104
+      ],
+      "site_residual": 1.3877787807814457e-17,
+      "state_sha256": "46014f6ade034fe460bb3f63ff7b56dae60e34259fd76b200b96dec95c0561f1",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       3270.5008341874786,
+       588.7103182485937,
+       0.7024605743893353
+      ],
+      "channel_before": [
+       3216.4817962569437,
+       643.4318167535184,
+       8.427423027617328e-15
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2259,
+      "minimum": 1.0097490031486671e-234,
+      "moved_from_host": 0.014600067740580787,
+      "nearly_empty_share_of_change": 0.12103350044530108,
+      "negative_entries_new": 0,
+      "peak": [
+       30,
+       39
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "a08f122de07c665f1aba708fe16944a419284ce70237d7538f5e9256ae2285d4",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      30,
+      39
+     ],
+     "seed": 104,
+     "shared": {
+      "channel_after": [
+       3216.5878422509213,
+       643.3257707595405,
+       8.32395339519435e-15
+      ],
+      "channel_before": [
+       3216.4817962569437,
+       643.4318167535184,
+       8.427423027617328e-15
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 26,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 1.2797589991639032e-233,
+      "moved_from_host": 6.0876965246016116e-05,
+      "nearly_empty_share_of_change": 3.253856633471239e-06,
+      "negative_entries_new": 0,
+      "peak": [
+       62,
+       104
+      ],
+      "site_residual": 2.168404344971009e-19,
+      "state_sha256": "067f0cdc3cba2440f321cbf73e91529e2d0751fe9570c8e57d2a9cac087c3223",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      6746.325103174351,
+      871.751224759216,
+      32.64176808941144
+     ],
+     "channel_before": [
+      6815.5858911412815,
+      835.1322048816966,
+      1.6686093141159792e-14
+     ],
+     "channel_shift_share": 0.00905284799382871,
+     "max_cell_channel_residual": 0.8664038777871169,
+     "max_scaled_residual": 0.8664038777871169
+    },
+    "shared": {
+     "channel_after": [
+      6815.5858911412815,
+      835.1322048816966,
+      1.6686093141159792e-14
+     ],
+     "channel_before": [
+      6815.5858911412815,
+      835.1322048816966,
+      1.6686093141159792e-14
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.1536102882665734e-16
+    }
+   },
+   "seed": 104
+  },
+  "105": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       2372.3103073784287,
+       625.1243997848131,
+       13.75979786115698
+      ],
+      "channel_before": [
+       2654.1393286001794,
+       357.05517642416544,
+       5.381371876893646e-11
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 3701,
+      "minimum": 2.978098143206032e-242,
+      "moved_from_host": 0.09979900147445407,
+      "nearly_empty_share_of_change": 0.10867236488302504,
+      "negative_entries_new": 0,
+      "peak": [
+       13,
+       119
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "9690544e65c688ab50630cbab4c04e9a52a0ee446007a649cae761c2318deba3",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      11,
+      121
+     ],
+     "seed": 105,
+     "shared": {
+      "channel_after": [
+       2506.8081209589127,
+       504.3863840624616,
+       3.024686213799898e-09
+      ],
+      "channel_before": [
+       2654.1393286001794,
+       357.05517642416544,
+       5.381371876893646e-11
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 47,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 4.009012501618234e-242,
+      "moved_from_host": 0.05052412335079791,
+      "nearly_empty_share_of_change": 9.372633530198462e-11,
+      "negative_entries_new": 0,
+      "peak": [
+       16,
+       114
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "05644edadc759e8a8b1f286b60c5c39feebfe5d5b8cfe5b0bb547e6ccd42d7a0",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       2525.8662178467084,
+       495.6145679886449,
+       3.722050512432611
+      ],
+      "channel_before": [
+       2203.9012500500703,
+       821.3015862938404,
+       3.8760233164179844e-09
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 3618,
+      "minimum": 0.0,
+      "moved_from_host": 0.11780688148692108,
+      "nearly_empty_share_of_change": 0.0866661383153911,
+      "negative_entries_new": 0,
+      "peak": [
+       20,
+       101
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "e9b674dd54f76cd3516e0502d7ed96b018ab153f920ebcf412add9a64f5965a4",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      21,
+      101
+     ],
+     "seed": 105,
+     "shared": {
+      "channel_after": [
+       2351.232457691337,
+       673.9703786555442,
+       9.051508213870237e-10
+      ],
+      "channel_before": [
+       2203.9012500500703,
+       821.3015862938404,
+       3.8760233164179844e-09
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 41,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.05029016923333577,
+      "nearly_empty_share_of_change": 3.8591652259303494e-08,
+      "negative_entries_new": 0,
+      "peak": [
+       16,
+       114
+      ],
+      "site_residual": 5.551115123125783e-17,
+      "state_sha256": "d78957215d8e4d151e8f155f858515f73d7e57e58b15e4c9e50cd21983ff27a0",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      4898.176525225138,
+      1120.7389677734582,
+      17.48184837358959
+     ],
+     "channel_before": [
+      4858.04057865025,
+      1178.356762718006,
+      3.929837035186921e-09
+     ],
+     "channel_shift_share": 0.00954506333598151,
+     "max_cell_channel_residual": 0.8075718588178974,
+     "max_scaled_residual": 0.8075718588178974
+    },
+    "shared": {
+     "channel_after": [
+      4858.04057865025,
+      1178.356762718006,
+      3.929837035186921e-09
+     ],
+     "channel_before": [
+      4858.04057865025,
+      1178.356762718006,
+      3.929837035186921e-09
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.220446049250313e-16
+    }
+   },
+   "seed": 105
+  },
+  "106": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       1279.9687636193971,
+       2672.0118405705616,
+       46.703877227755136
+      ],
+      "channel_before": [
+       1523.9542813521414,
+       2474.7302000655727,
+       4.8455569545407246e-23
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 1149,
+      "minimum": 0.0,
+      "moved_from_host": 0.28671032448214345,
+      "nearly_empty_share_of_change": 0.2409367300284486,
+      "negative_entries_new": 0,
+      "peak": [
+       4,
+       119
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "889ab0cad5601a7d6905aeef67c727f5ae0bed387c3bc8832900e3868c317b9b",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      4,
+      119
+     ],
+     "seed": 106,
+     "shared": {
+      "channel_after": [
+       1414.2289977568487,
+       2584.4554836608645,
+       1.629862190914648e-21
+      ],
+      "channel_before": [
+       1523.9542813521414,
+       2474.7302000655727,
+       4.8455569545407246e-23
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 68,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.1279328220846422,
+      "nearly_empty_share_of_change": 1.5813232143130174e-09,
+      "negative_entries_new": 0,
+      "peak": [
+       10,
+       20
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "65b24f68d195b93c116f202e037609917ee2b0019565200ca1577c6551ebbd18",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       1431.9269950485325,
+       2543.269388760212,
+       10.26047569859426
+      ],
+      "channel_before": [
+       1561.707083447684,
+       2423.7497760596543,
+       2.9184529905766316e-21
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 1332,
+      "minimum": 0.0,
+      "moved_from_host": 0.21438614350565144,
+      "nearly_empty_share_of_change": 0.07416105511010247,
+      "negative_entries_new": 0,
+      "peak": [
+       61,
+       122
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "4ad57ca1d50ac1c8ff732b3cc9d13f96d19ceab31d085f579c9e6e4e8fc43b78",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      59,
+      122
+     ],
+     "seed": 106,
+     "shared": {
+      "channel_after": [
+       1671.4323670429765,
+       2314.0244924643625,
+       1.33704636920739e-21
+      ],
+      "channel_before": [
+       1561.707083447684,
+       2423.7497760596543,
+       2.9184529905766316e-21
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 46,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.12835742760920735,
+      "nearly_empty_share_of_change": 3.496835889175631e-09,
+      "negative_entries_new": 0,
+      "peak": [
+       10,
+       20
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "d15c26efaab7dc051fd6fdcf057e7affac14dc047ca4c4b552d45dac38cd9c0d",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      2711.8957586679294,
+      5215.281229330773,
+      56.96435292634939
+     ],
+     "channel_before": [
+      3085.6613647998256,
+      4898.479976125227,
+      2.9669085601220386e-21
+     ],
+     "channel_shift_share": 0.04681350068492037,
+     "max_cell_channel_residual": 1.205431159381602,
+     "max_scaled_residual": 1.2054309408417985
+    },
+    "shared": {
+     "channel_after": [
+      3085.6613647998256,
+      4898.479976125227,
+      2.9669085601220386e-21
+     ],
+     "channel_before": [
+      3085.6613647998256,
+      4898.479976125227,
+      2.9669085601220386e-21
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.139014752029969e-16
+    }
+   },
+   "seed": 106
+  },
+  "107": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       1888.7724265616332,
+       964.399908491336,
+       6.043890686381154
+      ],
+      "channel_before": [
+       1916.3587238151567,
+       942.8574679318693,
+       3.3992323864505935e-05
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 4031,
+      "minimum": 4.829016508139314e-250,
+      "moved_from_host": 0.014366253739959157,
+      "nearly_empty_share_of_change": 0.3715598417719478,
+      "negative_entries_new": 0,
+      "peak": [
+       31,
+       88
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "02895cc2ecf76f0299ff112e249aa22ceadcadfc28346359d06d5dd517611638",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      31,
+      88
+     ],
+     "seed": 107,
+     "shared": {
+      "channel_after": [
+       1916.5206114140583,
+       942.6956090857038,
+       5.239587745891857e-06
+      ],
+      "channel_before": [
+       1916.3587238151567,
+       942.8574679318693,
+       3.3992323864505935e-05
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 79,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 4.829016508139314e-250,
+      "moved_from_host": 0.0006606898068906497,
+      "nearly_empty_share_of_change": 1.2158555093568393e-06,
+      "negative_entries_new": 0,
+      "peak": [
+       48,
+       123
+      ],
+      "site_residual": 1.3877787807814457e-17,
+      "state_sha256": "fbb3fda9868872dd125f6c068496c204ce264fa86a96857cf64d11650fe9df7f",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       1638.331337298731,
+       1222.5713386861403,
+       8.040888269311338
+      ],
+      "channel_before": [
+       1629.4381699012706,
+       1239.5053895105466,
+       4.842365238511731e-06
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 4127,
+      "minimum": 0.0,
+      "moved_from_host": 0.009072539176094895,
+      "nearly_empty_share_of_change": 0.4806509877815238,
+      "negative_entries_new": 0,
+      "peak": [
+       120,
+       90
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "4c5bb088413af7f20f39844f7039594db7912764127ac92ed4559d4f9d668b7e",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      120,
+      90
+     ],
+     "seed": 107,
+     "shared": {
+      "channel_after": [
+       1629.2762823023693,
+       1239.667248356712,
+       3.359510135712581e-05
+      ],
+      "channel_before": [
+       1629.4381699012706,
+       1239.5053895105466,
+       4.842365238511731e-06
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 104,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.0006584496954137282,
+      "nearly_empty_share_of_change": 3.4444154264255513e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       48,
+       123
+      ],
+      "site_residual": 2.7755575615628914e-17,
+      "state_sha256": "b89c96fac74cb7cebe06e1703a88aa7fe187eb2d593561bea7c5c1b665fb97c7",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      3527.1037638603634,
+      2186.9712471774765,
+      14.084778955692492
+     ],
+     "channel_before": [
+      3545.796893716428,
+      2182.3628574424156,
+      3.883468910301767e-05
+     ],
+     "channel_shift_share": 0.003263374371769304,
+     "max_cell_channel_residual": 0.8177390319828095,
+     "max_scaled_residual": 0.8177390319828095
+    },
+    "shared": {
+     "channel_after": [
+      3545.796893716428,
+      2182.3628574424156,
+      3.883468910301767e-05
+     ],
+     "channel_before": [
+      3545.796893716428,
+      2182.3628574424156,
+      3.883468910301767e-05
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.220446049250313e-16
+    }
+   },
+   "seed": 107
+  },
+  "108": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       898.3772240892584,
+       1440.6840557361252,
+       34.565379370538594
+      ],
+      "channel_before": [
+       343.58193187173816,
+       2030.044727324184,
+       2.1303831324472048e-23
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2261,
+      "minimum": 1.6941068358414373e-197,
+      "moved_from_host": 0.2717831748849917,
+      "nearly_empty_share_of_change": 0.8551801253872349,
+      "negative_entries_new": 0,
+      "peak": [
+       70,
+       47
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "7fd1c4cf46fb3912edc987bdbce1c77d9e0c6350aa7053d3220c16bbae5721f4",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      70,
+      47
+     ],
+     "seed": 108,
+     "shared": {
+      "channel_after": [
+       361.88429115921736,
+       2011.7423680367049,
+       3.54072503377611e-23
+      ],
+      "channel_before": [
+       343.58193187173816,
+       2030.044727324184,
+       2.1303831324472048e-23
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 22,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 1.6941068358414373e-197,
+      "moved_from_host": 0.013561803949573927,
+      "nearly_empty_share_of_change": 5.72435654562883e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       123,
+       59
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "1931c7780f2d8a1a5e9db1765af35ecd33013327deadf789f9d5f74d5ce48064",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       985.4227165523263,
+       1326.9313678779586,
+       46.65500831898098
+      ],
+      "channel_before": [
+       383.43031568244487,
+       1975.578777066821,
+       3.562080388445362e-21
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2251,
+      "minimum": 1.2374434009316185e-158,
+      "moved_from_host": 0.3418568572461643,
+      "nearly_empty_share_of_change": 0.8243531049692655,
+      "negative_entries_new": 0,
+      "peak": [
+       4,
+       59
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "7d47d7dd5d34964e81f6337a55ca1dfe7b38a7835b8bcc17839f9ec705ca9da6",
+      "total_residual": 1.927704951558651e-16
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      4,
+      59
+     ],
+     "seed": 108,
+     "shared": {
+      "channel_after": [
+       365.12795639496574,
+       1993.8811363543,
+       3.547976969432073e-21
+      ],
+      "channel_before": [
+       383.43031568244487,
+       1975.578777066821,
+       3.562080388445362e-21
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 25,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 1.2374434009316185e-158,
+      "moved_from_host": 0.013645839475752585,
+      "nearly_empty_share_of_change": 3.816304117999122e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       123,
+       59
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "54fa4498685dc2329866ae668aaf5c8794848fd3651a9893075e42b9fb5bf99f",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      1883.799940641585,
+      2767.6154236140837,
+      81.22038768951958
+     ],
+     "channel_before": [
+      727.012247554183,
+      4005.623504391005,
+      3.583384219769833e-21
+     ],
+     "channel_shift_share": 0.2615895550947652,
+     "max_cell_channel_residual": 1.3112409230943494,
+     "max_scaled_residual": 1.3112409230943494
+    },
+    "shared": {
+     "channel_after": [
+      727.012247554183,
+      4005.623504391005,
+      3.5833842197698325e-21
+     ],
+     "channel_before": [
+      727.012247554183,
+      4005.623504391005,
+      3.583384219769833e-21
+     ],
+     "channel_shift_share": 7.948175434978806e-41,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.1811518373698773e-16
+    }
+   },
+   "seed": 108
+  },
+  "109": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       1822.6210281621552,
+       1543.8844265366986,
+       1.1954645526555934
+      ],
+      "channel_before": [
+       1825.1507239214952,
+       1542.5501952965567,
+       3.345770153258398e-08
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 3415,
+      "minimum": 0.0,
+      "moved_from_host": 0.0017118203095803678,
+      "nearly_empty_share_of_change": 0.3305474351920961,
+      "negative_entries_new": 0,
+      "peak": [
+       82,
+       57
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "1676f8a052e881d337358932b0ac3cfd248aced9cfb917074b277a734ed5aa20",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      82,
+      57
+     ],
+     "seed": 109,
+     "shared": {
+      "channel_after": [
+       1825.1328395295864,
+       1542.5680796901224,
+       3.180028970944117e-08
+      ],
+      "channel_before": [
+       1825.1507239214952,
+       1542.5501952965567,
+       3.345770153258398e-08
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 70,
+      "max_gap_to_second_formula": 2.220446049250313e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.00014568266197140432,
+      "nearly_empty_share_of_change": 1.4319108417423715e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       102,
+       21
+      ],
+      "site_residual": 6.938893903907228e-18,
+      "state_sha256": "987d610c948c01e35782642b53bc48e335cf50a787b8636e8a778321f9ec1db5",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       1759.795426452019,
+       1590.5083687809836,
+       0.669765779519802
+      ],
+      "channel_before": [
+       1771.8952064017785,
+       1579.0783545789327,
+       3.181089664542339e-08
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 3492,
+      "minimum": 0.0,
+      "moved_from_host": 0.007257045666441305,
+      "nearly_empty_share_of_change": 0.279400704473627,
+      "negative_entries_new": 0,
+      "peak": [
+       99,
+       24
+      ],
+      "site_residual": 2.220446049250313e-16,
+      "state_sha256": "75cafc951f501c265e7b26f226c2bcb67328d2dbc56b6d3b572fd8fdfab47523",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      99,
+      24
+     ],
+     "seed": 109,
+     "shared": {
+      "channel_after": [
+       1771.913090793687,
+       1579.060470185367,
+       3.34683084685662e-08
+      ],
+      "channel_before": [
+       1771.8952064017785,
+       1579.0783545789327,
+       3.181089664542339e-08
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 85,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 0.0,
+      "moved_from_host": 0.00014640987931037556,
+      "nearly_empty_share_of_change": 2.723706415466483e-07,
+      "negative_entries_new": 0,
+      "peak": [
+       102,
+       21
+      ],
+      "site_residual": 1.3877787807814457e-17,
+      "state_sha256": "6841b123f8cf3f426c2493aa5a0f2d38e7ab0a9f9adb54969be729bb503d36c1",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      3582.416454614174,
+      3134.392795317682,
+      1.8652303321753951
+     ],
+     "channel_before": [
+      3597.0459303232738,
+      3121.6285498754887,
+      6.526859817800736e-08
+     ],
+     "channel_shift_share": 0.002177434812785421,
+     "max_cell_channel_residual": 0.6899356647118523,
+     "max_scaled_residual": 0.6899356647118523
+    },
+    "shared": {
+     "channel_after": [
+      3597.0459303232738,
+      3121.6285498754887,
+      6.526859817800736e-08
+     ],
+     "channel_before": [
+      3597.0459303232738,
+      3121.6285498754887,
+      6.526859817800736e-08
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.220446049250313e-16
+    }
+   },
+   "seed": 109
+  },
+  "110": {
+   "hosts": {
+    "ccw": {
+     "copy": {
+      "channel_after": [
+       440.9409342213454,
+       2815.8555115520007,
+       17.63619263132242
+      ],
+      "channel_before": [
+       438.6743177653914,
+       2835.7583206392774,
+       3.954657513256843e-14
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2093,
+      "minimum": 0.0,
+      "moved_from_host": 0.03557178561340015,
+      "nearly_empty_share_of_change": 0.26962354493961627,
+      "negative_entries_new": 0,
+      "peak": [
+       47,
+       80
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "f71ae23d70608a14c142b710b5cb936c5afcd8f6929ffe36e6a7974ba0ea05c1",
+      "total_residual": 0.0
+     },
+     "host": "ccw",
+     "rules_differ_most": [
+      48,
+      80
+     ],
+     "seed": 110,
+     "shared": {
+      "channel_after": [
+       440.40287732227034,
+       2834.0297610823927,
+       4.9432534627200154e-12
+      ],
+      "channel_before": [
+       438.6743177653914,
+       2835.7583206392774,
+       3.954657513256843e-14
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 70,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 1.3334505326327347e-265,
+      "moved_from_host": 0.01043741618276031,
+      "nearly_empty_share_of_change": 2.0281995745086375e-08,
+      "negative_entries_new": 0,
+      "peak": [
+       47,
+       62
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "94a4c912383c7f6483fc31d3f18b35e0951ca00347f60d8e9dfbafd8f424e2ca",
+      "total_residual": 0.0
+     }
+    },
+    "cw": {
+     "copy": {
+      "channel_after": [
+       522.2065822284401,
+       2746.281450279155,
+       5.32412847582882
+      ],
+      "channel_before": [
+       541.3114396295905,
+       2732.5007213538224,
+       1.0854297667137464e-11
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 2213,
+      "minimum": 8.201640293171437e-265,
+      "moved_from_host": 0.03075163351526361,
+      "nearly_empty_share_of_change": 0.2228468404889689,
+      "negative_entries_new": 0,
+      "peak": [
+       51,
+       63
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "30eafb420a418f9604733e95c55d543db6f57e3eecb2fd78492832ded2b11ec9",
+      "total_residual": 0.0
+     },
+     "host": "cw",
+     "rules_differ_most": [
+      43,
+      61
+     ],
+     "seed": 110,
+     "shared": {
+      "channel_after": [
+       539.5828800727116,
+       2734.2292809107066,
+       5.9505907795500165e-12
+      ],
+      "channel_before": [
+       541.3114396295905,
+       2732.5007213538224,
+       1.0854297667137464e-11
+      ],
+      "finite": true,
+      "float32_pixels_differing": 0,
+      "float64_sites_differing": 51,
+      "max_gap_to_second_formula": 1.1102230246251565e-16,
+      "minimum": 8.201640293171437e-265,
+      "moved_from_host": 0.010439394360114138,
+      "nearly_empty_share_of_change": 1.4138514010925056e-08,
+      "negative_entries_new": 0,
+      "peak": [
+       47,
+       62
+      ],
+      "site_residual": 1.1102230246251565e-16,
+      "state_sha256": "22c93aa537a85dfb57d60dd051cc69aa8d5afb3dc99a5c4e710798a72712cdda",
+      "total_residual": 0.0
+     }
+    }
+   },
+   "pair": {
+    "copy": {
+     "channel_after": [
+      963.1475164497853,
+      5562.136961831156,
+      22.960321107151238
+     ],
+     "channel_before": [
+      979.9857573949819,
+      5568.259041993099,
+      1.0893844242270033e-11
+     ],
+     "channel_shift_share": 0.0035063321257148916,
+     "max_cell_channel_residual": 0.8335850106374735,
+     "max_scaled_residual": 0.8335850106374735
+    },
+    "shared": {
+     "channel_after": [
+      979.9857573949819,
+      5568.259041993099,
+      1.0893844242270033e-11
+     ],
+     "channel_before": [
+      979.9857573949819,
+      5568.259041993099,
+      1.0893844242270033e-11
+     ],
+     "channel_shift_share": 0.0,
+     "max_cell_channel_residual": 2.220446049250313e-16,
+     "max_scaled_residual": 2.1623129112309265e-16
+    }
+   },
+   "seed": 110
+  }
+ }
+}
