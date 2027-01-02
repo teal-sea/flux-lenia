@@ -1,0 +1,5 @@
+READY stage=1 lane=0 arm=self seconds=3.4
+START stage=1 lane=0 arm=self host=cw
+DONE stage=1 lane=0 arm=self host=cw seconds=168.7 total=169.1
+START stage=1 lane=0 arm=self host=ccw
+DONE stage=1 lane=0 arm=self host=ccw seconds=168.5 total=168.8

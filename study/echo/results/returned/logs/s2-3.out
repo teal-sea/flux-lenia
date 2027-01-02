@@ -1,0 +1,5 @@
+READY stage=2 lane=3 arm=reverse seconds=3.8
+START stage=2 lane=3 arm=reverse host=cw
+DONE stage=2 lane=3 arm=reverse host=cw seconds=153.0 total=153.3
+START stage=2 lane=3 arm=reverse host=ccw
+DONE stage=2 lane=3 arm=reverse host=ccw seconds=164.3 total=164.5

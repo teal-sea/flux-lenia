@@ -1,0 +1,78 @@
+{
+ "arm": "tiny",
+ "cpu": "AMD EPYC",
+ "edit": {
+  "regions": [
+   {
+    "half_l1": 3.708699838498409,
+    "mass_residual": 0.0,
+    "max_share_residual": 3.622271631530685e-71,
+    "region": 0,
+    "shuffle_cosine": 0.05908799913188352
+   },
+   {
+    "half_l1": 7.9238920859362425,
+    "mass_residual": 1.1368683772161603e-13,
+    "max_share_residual": 2.1382117680737565e-50,
+    "region": 1,
+    "shuffle_cosine": 0.011877173336925546
+   },
+   {
+    "half_l1": 4.560493281907202,
+    "mass_residual": 0.0,
+    "max_share_residual": 6.256509672447191e-148,
+    "region": 2,
+    "shuffle_cosine": 0.05551215535633158
+   },
+   {
+    "half_l1": 7.573251091946129,
+    "mass_residual": 1.1368683772161603e-13,
+    "max_share_residual": 1.7516230804060213e-46,
+    "region": 3,
+    "shuffle_cosine": 0.004836317217538512
+   },
+   {
+    "half_l1": 7.318320790108808,
+    "mass_residual": 0.0,
+    "max_share_residual": 1.4836824602749686e-67,
+    "region": 6,
+    "shuffle_cosine": 0.027563454951063684
+   }
+  ]
+ },
+ "end_sha256": "d25299c2f145a46e574fc162ae605b4db6724c2bb6e6c71c6f9f84e3ea9144b2",
+ "finite": true,
+ "host": "cw",
+ "input_start_sha256": "9e36d74570a0cffef8d647ef89a686348c263ededb0d6eea1d41ce7652ab7986",
+ "jax": "0.12.1",
+ "lane": 5,
+ "map_sha256": "7797a775fd970439f3f0c6ae8150f1bebd1f27b2383400f3abad3455133dc1c9",
+ "max_rel_drift": 8.19644224541e-16,
+ "min_density": 0.0,
+ "npz_sha256": "e2d850b42af470e9a84433f5a29a8ed690b88afbeb3abf982c96bcf129d7173b",
+ "numpy": "2.5.5",
+ "parent_arm": "self",
+ "parent_npz_sha256": "9991a42b40dcd8466854308cbea955270e662e3cbfbd271dae8a62c570ca78ad",
+ "python": "3.14.10",
+ "schema": "echo-v1",
+ "seconds": 156.67889986800014,
+ "seed": 102,
+ "source_sha256": {
+  "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine/mutation.py": "e39a50eb75af617a904dc4b3f27706d692b8480917505d413c258304f7ac4404",
+  "engine/neural_field.py": "4d4f45213c2e2ce7c34a9c132e6951d172cd2e884947d4ff95a2c783f1f945e1",
+  "engine/novelty_oracle.py": "2c76f16f6bdcfa214ed54244945f4a05e3821ab6bc40401516a09c1f3739b99b",
+  "engine/nutrient.py": "c6496efaedc9c6d85f32b0b9ab85f6dc372f4988d43c6afa71cfa9d78ea7a87e",
+  "outputs/species/SPECIES_001_OSCILLIS_genome.json": "c5f81ab67ae9b646e0d21f51684a42d94e1bbe8c73a97fbdc7b68e9acaa2f3cb",
+  "scripts/food_selection.py": "6128842c6ea4f2fd712209a4d7270e7acd229490b8d786f7956adea69e0af14f",
+  "study/echo/run.py": "138aab321e4e994ca60468dec6081725605ff5c8b0e288acb1fe00a8b39c656b",
+  "study/loop_body_map/run_loop.py": "ea79a2c51dca073a9363060e097f31887d2d85c31780f3e3fbc1625d62d58bb9",
+  "study/loop_body_map/score.py": "d99a2b0228bcfa77cea207f80034c9b3611e473999ff90841c7b96dbef7cabd7",
+  "study/turn/run.py": "983cb56509ff298d741e6fd146d26672f54f33412a91b280ee682bd8ffd5be65"
+ },
+ "stage": 2,
+ "start_sha256": "6a81c5f96e144a074f04924f3af7a93d66cacbf0bc598b8c1586059bd2bb40b0",
+ "steps": 12000,
+ "target_npz_sha256": "05686a75c2bb57628eb9037782b8d089d50f457125750e9ed7c80aec0487a3e7",
+ "valid": true
+}

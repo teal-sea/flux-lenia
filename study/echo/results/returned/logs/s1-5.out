@@ -1,0 +1,5 @@
+READY stage=1 lane=5 arm=tiny seconds=3.6
+START stage=1 lane=5 arm=tiny host=cw
+DONE stage=1 lane=5 arm=tiny host=cw seconds=175.5 total=175.8
+START stage=1 lane=5 arm=tiny host=ccw
+DONE stage=1 lane=5 arm=tiny host=ccw seconds=167.9 total=168.1
