@@ -13,7 +13,7 @@ A formed OSCILLIS body in world 102 carries two region settings, and its leftove
 ## Verdicts under the frozen rules
 
 - World 102: **live_reference_not_stable**. In the 22,000 to 24,000 update decision window, none of the 16 region settings on the bodies' own live food met the rule for staying as formed (0 kept, 16 mixed). The rule then gives no verdict on body against food: neither a hit nor a miss. The secondary window fixed in advance (updates 4,000 to 6,000) does not rescue it: 5 of 16 kept on live food.
-- World 106: **gate stop after 8 runs**. 0 of 16 region settings are readable after forming (6 mixed, 10 unreadable). The forming runs did not establish the matching region settings required by the gate, so no food-swap runs were made in world 106. Nothing further ran on it.
+- World 106: **gate stop after 8 runs**. None of the 16 region cells met the forming rule (0 kept, 6 mixed, 10 unreadable). The forming runs did not establish the matching region settings required by the gate, so no food-swap runs were made in world 106. Nothing further ran on it.
 
 ## Descriptive findings from the 48 runs
 
@@ -60,7 +60,7 @@ The table above reads each body against bodies from the other trip, so a reading
 - The [protocol](PROTOCOL.md) records the frozen rules at study commit `2cbb5126`.
 - The [returned files](results/returned/) include the [checksum list](results/returned/SHA256SUMS). The original tar archive was 1,880,463,360 bytes and was preserved privately.
 - The [world 102 score](results/host-score-102-replay.json) and the [world 106 gate](results/host-gate-106.json) record the host rescoring.
-- The [readout script](verification/readout.py) makes the [descriptive readout](results/readout.json), and the [chart script](verification/chart.py) draws the [chart](results/World-102-conflict.html). The chart shows the first readout. The [within-trip table](results/within.txt), made by the [within-trip script](verification/within.py), is the more careful reading of how fast the settings fade. In the last block of that text, each count is the number of regions, in swapped-food runs, that are nearer a same-setting body than any flipped-setting body from the same trip on live food.
+- The [readout script](verification/readout.py) makes the [descriptive readout](results/readout.json), and the [chart script](verification/chart.py) draws the [chart](results/World-102-conflict.html). The chart shows the first readout. The [within-trip table](results/within.txt), made by the [within-trip script](verification/within.py), is the more careful reading of how fast the settings fade. The last block reports targeted and bystander regions from the food-swap runs, followed by regions from the untouched live-food runs. In every row, the numerator counts regions nearer a same-setting body than either opposite-setting body from the same trip on live food. The caption mentions a separate nearer-flipped count, but none is reported.
 
 ## Reproduce offline
 
